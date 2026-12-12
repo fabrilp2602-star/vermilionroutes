@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next';
 import { mockTours } from '@/data/mock';
 import { BLOG_POSTS } from '@/data/blogData';
 import { DESTINATIONS } from '@/data/destinationsData';
+import { ACTIVITY_PAGES } from '@/data/galapagosActivityPages';
 
 const BASE_URL = 'https://www.vermilionroutes.com';
 const LOCALES = ['en', 'es', 'fr', 'de', 'zh', 'it', 'pt', 'ja'];
@@ -14,6 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '',
     '/about',
     '/destinations',
+    '/galapagos',
+    '/ambassadors',
     '/tours',
     '/blog',
     '/booking',
@@ -22,6 +25,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/family-friendly-ecuador',
     '/wildlife-photography-expeditions',
     '/galapagos-activities',
+    '/cancellation',
+    '/manifiesto',
     '/privacy-policy',
     '/terms',
   ];
@@ -112,7 +117,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // 5. All Blog Articles
+  // 5. Curated Galapagos activity landing pages
+  for (const activity of ACTIVITY_PAGES) {
+    const activityPath = `/galapagos-activities/${activity.slug}`;
+    for (const locale of LOCALES) {
+      sitemapEntries.push({
+        url: `${BASE_URL}/${locale}${activityPath}`,
+        changeFrequency: 'monthly',
+        priority: 0.85,
+        alternates: getLanguageAlternates(activityPath),
+      });
+    }
+  }
+
+  // 6. All Blog Articles
   for (const post of BLOG_POSTS) {
     const blogPath = `/blog/${post.slug}`;
     for (const locale of LOCALES) {

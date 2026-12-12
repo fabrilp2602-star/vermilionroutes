@@ -1,0 +1,61 @@
+{
+  "_notas": [
+    "Un solo post de Pagina/Instagram se publica UNA vez y lo ve todo el mundo al mismo tiempo;",
+    "no existe 'un horario distinto por pais' para el mismo post. Lo que si se puede hacer es",
+    "elegir los horarios UTC que caen en horas pico para la mayor cantidad de mercados prioritarios",
+    "a la vez (EEUU, Canada, Reino Unido, Australia). Esta plantilla usa 2 bloques por dia:",
+    "  Bloque 1 (manana/tarde America+UK): cubre desayuno UK, manana ET, manana PT.",
+    "  Bloque 2 (noche US / manana Australia): cubre tarde-noche US y manana Australia (AEDT, UTC+11).",
+    "Ajusta las horas exactas segun lo que midas en Meta Business Suite > Estadisticas (cuando tu",
+    "audiencia real esta mas activa) una vez que tengas datos."
+  ],
+  "posts": [
+    {
+      "video_name": "Vermilion_Galapagos_Exclusivo_9x16 (EN)",
+      "platform": "facebook",
+      "video_url": "https://vermilionroutes.com/social/Vermilion_Galapagos_Exclusivo_9x16.mp4",
+      "caption": "TEXTO EN INGLES AQUI",
+      "scheduled_utc": "2026-12-09T12:00:00",
+      "status": "pending",
+      "_target": "07:00 ET / 12:00 UK - desayuno EEUU Este + Reino Unido"
+    },
+    {
+      "video_name": "Vermilion_Galapagos_Exclusivo_9x16 (EN)",
+      "platform": "instagram",
+      "video_url": "https://vermilionroutes.com/social/Vermilion_Galapagos_Exclusivo_9x16.mp4",
+      "caption": "TEXTO EN INGLES AQUI",
+      "is_reel": true,
+      "scheduled_utc": "2026-12-09T12:05:00",
+      "status": "pending",
+      "_target": "mismo bloque que el post de Facebook de arriba"
+    },
+    {
+      "video_name": "Vermilion_B2B_English_Master_9x16",
+      "platform": "facebook",
+      "video_url": "https://vermilionroutes.com/social/vermilion_b2b_english_master_9x16.mp4",
+      "caption": "TEXTO EN INGLES AQUI (B2B travel advisors)",
+      "scheduled_utc": "2026-12-09T16:00:00",
+      "status": "pending",
+      "_target": "08:00 PT / 11:00 ET - manana EEUU Oeste y media manana Este"
+    },
+    {
+      "video_name": "Galapagos_Santuario_9-16 (EN)",
+      "platform": "instagram",
+      "video_url": "https://vermilionroutes.com/social/9-16_reel_galapagos_santuario_en.mp4",
+      "caption": "TEXTO EN INGLES AQUI",
+      "is_reel": true,
+      "scheduled_utc": "2026-12-10T00:00:00",
+      "status": "pending",
+      "_target": "19:00 ET / 16:00 PT - noche EEUU (hora pico redes)"
+    },
+    {
+      "video_name": "Galapagos_Santuario_9-16 (EN)",
+      "platform": "facebook",
+      "video_url": "https://vermilionroutes.com/social/9-16_reel_galapagos_santuario_en.mp4",
+      "caption": "TEXTO EN INGLES AQUI",
+      "scheduled_utc": "2026-12-09T21:00:00",
+      "status": "pending",
+      "_target": "08:00 AEDT (dia siguiente) - manana Australia Este"
+    }
+  ]
+}
