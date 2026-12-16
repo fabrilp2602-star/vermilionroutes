@@ -164,7 +164,7 @@ export default async function DestinationPage({
       )}
 
       {/* PORTADA */}
-      <section className="relative flex items-end min-h-[740px] h-[calc(100svh-40px)] md:h-[92vh] md:min-h-[720px] lg:min-h-[780px] w-full overflow-hidden">
+      <section className="relative flex items-end min-h-[660px] h-[calc(90svh-40px)] md:h-[82vh] md:min-h-[640px] lg:min-h-[700px] w-full overflow-hidden">
         <Image
           src={dest.image}
           alt={name}
@@ -194,7 +194,7 @@ export default async function DestinationPage({
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/35" />
 
-        <div className="relative z-10 w-full max-w-5xl mx-auto px-5 sm:px-6 pt-36 sm:pt-44 pb-24 sm:pb-32">
+        <div className="relative z-10 w-full max-w-5xl mx-auto px-5 sm:px-6 pt-32 sm:pt-40 pb-20 sm:pb-28">
           <Link
             href={`/${locale}/tours`}
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300 hover:text-emerald-200 transition-colors mb-4"
