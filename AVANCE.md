@@ -39,3 +39,10 @@
 **Skills usadas/modificadas:** modularidad-archivos; registrar-avance.
 **Próximos pasos:** Publicar el commit en el remoto autorizado y revisar la página en producción.
 **Archivos modificados:** C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/_components/ItinerarioTimeline.tsx; C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/_lib/ui.ts; C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/_lib/jsonld.ts; C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/page.tsx; C:/dev/proyectos/vermilion/public/images/tours/landmarks/el-panecillo-quito.jpg; C:/dev/proyectos/vermilion/public/images/tours/landmarks/mitad-del-mundo.jpg; C:/dev/proyectos/vermilion/docs/estudios-image-attributions.md; C:/dev/proyectos/vermilion/AVANCE.md
+
+## [2026-12-16] - Vermilion - Codex
+**Qué se hizo:** Se publicó el trabajo de la página de estudios, sus recursos, la mejora SEO y las imágenes atribuidas en `origin/master`.
+**Resultado:** GitHub confirmó `master` en `065f705` y el árbol de trabajo conserva únicamente las dos capturas temporales sin seguimiento.
+**Skills usadas/modificadas:** registrar-avance.
+**Próximos pasos:** Revisar la URL de producción cuando Vercel termine el despliegue.
+**Archivos modificados:** C:/dev/proyectos/vermilion/AVANCE.md
