@@ -8,7 +8,7 @@ import { getLocalizedText } from '@/utils/i18nHelper';
 import { TourItineraryHeader } from './itinerary/TourItineraryHeader';
 import { TourItineraryDay } from './itinerary/TourItineraryDay';
 import type { ItineraryChip } from './itinerary/TourItineraryChips';
-import { resolveDayImage } from './itinerary/itineraryImages';
+import { resolveDayImages } from './itinerary/itineraryImages';
 import { removeRepeatedDayPrefix, resolveDayText, splitParagraphs } from './itinerary/itineraryHelpers';
 import { useTimelineProgress } from './itinerary/useItineraryMotion';
 
@@ -73,7 +73,7 @@ export function TourItinerary({ itinerary, tourTitle, tourId }: TourItineraryPro
               highlightsLabel={t('highlights')}
               highlights={highlights}
               chips={chips}
-              image={resolveDayImage(item, title, description) || undefined}
+              images={resolveDayImages(item, title, description)}
               imageSide={index % 2 === 0 ? 'left' : 'right'}
               revealed={index < reachedCount}
             />

@@ -127,10 +127,23 @@ export function drawLinesJustified(doc: any, lines: string[], x: number, y: numb
   lines.forEach((line, i) => {
     // La ultima linea de cada parrafo va alineada a la izquierda
     const isLast = i === lines.length - 1;
-    if (isLast) {
+    const words = line.trim().split(/\s+/).filter(Boolean);
+    if (isLast || words.length < 2) {
       doc.text(line, x, y + i * lineH);
     } else {
-      doc.text(line, x, y + i * lineH, { align: 'justify', maxWidth: maxW });
+      // jsPDF no justifica de forma fiable cuando se le entrega una linea
+      // individual con align:'justify'. Distribuimos manualmente el espacio
+      // entre palabras para que el resultado sea realmente justificado.
+      const lineWidth = doc.getTextWidth(line);
+      const extraSpace = Math.max(0, (maxW - lineWidth) / (words.length - 1));
+      let cursorX = x;
+      words.forEach((word: string, wordIndex: number) => {
+        doc.text(word, cursorX, y + i * lineH);
+        cursorX += doc.getTextWidth(word);
+        if (wordIndex < words.length - 1) {
+          cursorX += doc.getTextWidth(' ') + extraSpace;
+        }
+      });
     }
   });
 }

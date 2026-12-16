@@ -46,3 +46,17 @@
 **Skills usadas/modificadas:** registrar-avance.
 **Próximos pasos:** Revisar la URL de producción cuando Vercel termine el despliegue.
 **Archivos modificados:** C:/dev/proyectos/vermilion/AVANCE.md
+
+## [2026-12-16] - Vermilion - Codex
+**Qué se hizo:** Se corrigió la justificación real de los párrafos en los generadores de PDF, distribuyendo el espacio entre palabras y conservando la última línea de cada párrafo con alineación normal. Se regeneraron las seis variantes de los PDF de estudios.
+**Resultado:** Las páginas interiores y la descripción inicial de los PDF en español quedan justificadas sin palabras pegadas, desbordamientos ni cambios de contenido. `npm run estudios:pdf` y `npm run build` con Turbopack (540 páginas) pasaron. El chequeo independiente de TypeScript mantiene tres errores previos de tipado en los datos localizados de estudios.
+**Skills usadas/modificadas:** pdf; pdf-profesional-verificado; registrar-avance.
+**Próximos pasos:** Revisar en navegador la descarga final si Pablo quiere validar otra modalidad o idioma.
+**Archivos modificados:** C:/dev/proyectos/vermilion/lib/pdfGenerator.ts; C:/dev/proyectos/vermilion/scripts/generate-all-pdfs.ts; C:/dev/proyectos/vermilion/scripts/generate-single-pdf.ts; C:/dev/proyectos/vermilion/scripts/pdf/pdf-days.ts; C:/dev/proyectos/vermilion/scripts/pdf/pdf-layout.ts; C:/dev/proyectos/vermilion/public/estudios/Vermilion_Estudios_Ecuador_economico_es.pdf; C:/dev/proyectos/vermilion/public/estudios/Vermilion_Estudios_Ecuador_economico_zh.pdf; C:/dev/proyectos/vermilion/public/estudios/Vermilion_Estudios_Ecuador_lujo_es.pdf; C:/dev/proyectos/vermilion/public/estudios/Vermilion_Estudios_Ecuador_lujo_zh.pdf; C:/dev/proyectos/vermilion/public/estudios/Vermilion_Estudios_Ecuador_valor_es.pdf; C:/dev/proyectos/vermilion/public/estudios/Vermilion_Estudios_Ecuador_valor_zh.pdf; C:/dev/proyectos/vermilion/AVANCE.md
+
+## [2026-12-16] - Vermilion - Codex
+**Qué se hizo:** Se corrigió exclusivamente la experiencia móvil de ambas secciones: los tours individuales ahora siguen `día/título → imagen → texto → chips`; estudios recupera su línea de tiempo móvil y muestra cada bloque como `título del día → imagen del lugar → texto`, intercalando la segunda imagen cuando corresponde.
+**Resultado:** Se conserva la alternancia y composición de escritorio, se respetan las proporciones nativas de las imágenes y los colores propios de estudios. `npm run build` con Turbopack (540 páginas) y lint dirigido pasaron.
+**Skills usadas/modificadas:** modularidad-archivos; registrar-avance.
+**Próximos pasos:** Publicar el commit en el remoto autorizado y revisar las dos rutas en móvil.
+**Archivos modificados:** C:/dev/proyectos/vermilion/components/tours/TourItinerary.tsx; C:/dev/proyectos/vermilion/components/tours/itinerary/TourItineraryDay.tsx; C:/dev/proyectos/vermilion/components/tours/itinerary/itineraryImages.ts; C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/_components/ItinerarioTimeline.tsx; C:/dev/proyectos/vermilion/AVANCE.md

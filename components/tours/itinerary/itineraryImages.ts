@@ -27,3 +27,12 @@ export function resolveDayImage(item: ItineraryDay, title: string, desc: string)
   if (combined.includes('guayaquil')) return '';
   return '';
 }
+
+/** Devuelve todas las fotos declaradas para el día, conservando la proporción nativa. */
+export function resolveDayImages(item: ItineraryDay, title: string, desc: string): string[] {
+  const declared = (item.images ?? []).filter(Boolean);
+  if (declared.length > 0) return declared;
+
+  const primary = resolveDayImage(item, title, desc);
+  return primary ? [primary] : [];
+}

@@ -146,39 +146,95 @@ function imagesForDay(day: Dia, usedImages: Set<string>): DayImage[] {
   return selected;
 }
 
-function DayText({ day, lang, ui }: { day: Dia; lang: PageLang; ui: UiStrings }) {
-  const text = day[lang];
+function DayMeta({ day, lang, ui }: { day: Dia; lang: PageLang; ui: UiStrings }) {
   const zone = zonaDelDia(day);
+  return (
+    <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-white/8 pb-4">
+      <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C9A84C]">
+        {lang === 'zh' ? `第 ${day.day} 天` : `${ui.day} ${day.day}`}
+      </span>
+      <span className="text-[11px] tracking-wide text-[#6B6B6B]">{day.date}</span>
+      <span className="ml-auto text-[10px] uppercase tracking-[0.16em] text-[#8A8A8A]">{ui.zonas[zone]}</span>
+    </header>
+  );
+}
+
+function DayTitles({ day, lang }: { day: Dia; lang: PageLang }) {
+  return (
+    <div className="space-y-3">
+      {day[lang].bloques.map((block, index) => (
+        <h3 key={`${day.day}-title-${index}`} className="font-serif text-base font-semibold leading-snug text-[#E8D9A6] md:text-lg">
+          {block.titulo}
+        </h3>
+      ))}
+    </div>
+  );
+}
+
+function DayBody({ day, lang }: { day: Dia; lang: PageLang }) {
+  return (
+    <div className="space-y-7">
+      {day[lang].bloques.map((block, index) => (
+        <p key={`${day.day}-body-${index}`} className="hyphens-auto text-[13px] leading-6 text-[#CFCFCF] [text-align:justify] md:text-[15px] md:leading-7" lang={lang}>
+          {block.texto}
+        </p>
+      ))}
+    </div>
+  );
+}
+
+function DayImageFigure({ image, ui }: { image: DayImage; ui: UiStrings }) {
+  return (
+    <figure className="overflow-hidden rounded-xl border border-white/10 bg-[#111118]">
+      <Image src={image.src} alt={image.alt} width={image.width ?? 1600} height={image.height ?? 900} sizes="(min-width: 768px) 42vw, 100vw" className="block h-auto w-full object-contain" />
+      {image.credit && (
+        <figcaption className="px-2 pb-2 pt-1 text-[10px] leading-4 text-[#8A8A8A]">
+          {ui.photoCredit}: <a href={image.credit.authorUrl} target="_blank" rel="noopener noreferrer" className="text-[#C9A84C] underline-offset-2 hover:underline">{image.credit.author}</a>{' · '}
+          <a href={image.credit.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-[#C9A84C] underline-offset-2 hover:underline">Wikimedia Commons</a>{' · '}
+          <a href={image.credit.licenseUrl} target="_blank" rel="noopener noreferrer" className="text-[#C9A84C] underline-offset-2 hover:underline">{image.credit.license}</a>
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
+function DayMobileContent({ day, lang, images, ui }: { day: Dia; lang: PageLang; images: DayImage[]; ui: UiStrings }) {
+  return (
+    <div className="space-y-5 md:hidden">
+      {day[lang].bloques.map((block, index) => (
+        <section key={`${day.day}-mobile-block-${index}`} className="space-y-3">
+          {images[index] && <DayImageFigure image={images[index]} ui={ui} />}
+          <p className="hyphens-auto text-[13px] leading-6 text-[#CFCFCF] [text-align:justify]" lang={lang}>{block.texto}</p>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function DayChips({ day, lang, ui }: { day: Dia; lang: PageLang; ui: UiStrings }) {
+  const text = day[lang];
   const lodging = text.alojamiento && text.alojamiento !== '—' ? text.alojamiento : null;
   const meals = text.comidas && text.comidas !== '—' ? text.comidas : null;
+  const chipClass = 'inline-flex max-w-full items-start gap-1.5 rounded-full border border-[#C9A84C]/20 bg-[#C9A84C]/[0.06] px-3 py-1.5 text-[11px] leading-4';
 
   return (
-    <article className="min-w-0 rounded-2xl border border-white/8 bg-[#0d0d12] p-5 shadow-[0_16px_50px_rgba(0,0,0,0.18)] sm:p-7">
-      <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-white/8 pb-4">
-        <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C9A84C]">
-          {lang === 'zh' ? `第 ${day.day} 天` : `${ui.day} ${day.day}`}
-        </span>
-        <span className="text-[11px] tracking-wide text-[#6B6B6B]">{day.date}</span>
-        <span className="ml-auto text-[10px] uppercase tracking-[0.16em] text-[#8A8A8A]">{ui.zonas[zone]}</span>
-      </header>
+    <dl className="mt-6 flex flex-wrap gap-2 border-t border-white/8 pt-4">
+      {lodging && <div className={chipClass}><dt className="shrink-0 text-[#C9A84C]">{ui.lodgingLabel}:</dt><dd className="text-[#A9A9A9]">{lodging}</dd></div>}
+      {meals && <div className={chipClass}><dt className="shrink-0 text-[#C9A84C]">{ui.mealsLabel}:</dt><dd className="text-[#A9A9A9]">{meals}</dd></div>}
+      <div className={chipClass}><dt className="shrink-0 text-[#C9A84C]">{ui.transportLabel}:</dt><dd className="text-[#A9A9A9]">{ui.transportValue}</dd></div>
+    </dl>
+  );
+}
 
-      <div className="mt-6 space-y-7">
-        {text.bloques.map((block, index) => (
-          <section key={`${day.day}-${index}`} className="space-y-3">
-            <h3 className="font-serif text-lg font-semibold leading-snug text-[#E8D9A6]">{block.titulo}</h3>
-            <p className="hyphens-auto text-[15px] leading-7 text-[#CFCFCF] [text-align:justify]" lang={lang}>
-              {block.texto}
-            </p>
-          </section>
-        ))}
+function DayText({ day, lang, ui }: { day: Dia; lang: PageLang; ui: UiStrings }) {
+  return (
+    <article className="min-w-0 rounded-2xl border border-white/8 bg-[#0d0d12] p-4 shadow-[0_16px_50px_rgba(0,0,0,0.18)] md:p-7">
+      <DayMeta day={day} lang={lang} ui={ui} />
+      <div className="mt-6">
+        <DayTitles day={day} lang={lang} />
+        <DayBody day={day} lang={lang} />
       </div>
-
-      {(lodging || meals) && (
-        <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-2 border-t border-white/8 pt-4 text-xs leading-relaxed">
-          {lodging && <div className="flex gap-2"><dt className="text-[#C9A84C]">{ui.lodgingLabel}:</dt><dd className="text-[#A9A9A9]">{lodging}</dd></div>}
-          {meals && <div className="flex gap-2"><dt className="text-[#C9A84C]">{ui.mealsLabel}:</dt><dd className="text-[#A9A9A9]">{meals}</dd></div>}
-        </dl>
-      )}
+      <DayChips day={day} lang={lang} ui={ui} />
     </article>
   );
 }
@@ -187,8 +243,8 @@ export function ItinerarioTimeline({ modalidad, lang, ui }: Props) {
   const usedImages = new Set<string>();
 
   return (
-    <ol key={modalidad.id} className="relative space-y-10 py-4 md:space-y-16">
-      <span aria-hidden="true" className="pointer-events-none absolute bottom-8 left-4 top-8 w-px bg-[#C9A84C]/30 md:left-1/2" />
+    <ol key={modalidad.id} className="relative space-y-8 py-3 md:space-y-16 md:py-4">
+      <span aria-hidden="true" className="pointer-events-none absolute bottom-8 left-3.5 top-8 block w-px bg-[#C9A84C]/30 md:left-1/2" />
       {modalidad.dias.map((day, index) => {
         const imageLeft = index % 2 === 0;
         const images = imagesForDay(day, usedImages);
@@ -202,24 +258,15 @@ export function ItinerarioTimeline({ modalidad, lang, ui }: Props) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.22, margin: '-8% 0px -8% 0px' }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="relative grid grid-cols-1 gap-5 pl-12 md:grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)] md:items-center md:gap-0 md:pl-0"
+            className="relative grid grid-cols-1 gap-4 pl-10 pt-5 md:grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)] md:items-center md:gap-0 md:pl-0 md:pt-0"
           >
-            <span aria-hidden="true" className="absolute left-0 top-6 z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#0A0A0F] bg-[#C9A84C] text-xs font-black text-[#0A0A0F] md:left-1/2 md:-translate-x-1/2">
+            <span aria-hidden="true" className="absolute left-2 top-0 z-10 flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#0A0A0F] bg-[#C9A84C] text-[10px] font-black text-[#0A0A0F] md:left-1/2 md:top-6 md:h-8 md:w-8 md:-translate-x-1/2 md:text-xs">
               {day.day}
             </span>
-            <div className={`self-center overflow-hidden rounded-2xl border border-white/10 bg-[#111118] shadow-[0_18px_45px_rgba(0,0,0,0.25)] ${images.length > 1 ? 'grid grid-cols-1 gap-2 p-2' : ''} ${imageSlot}`}>
+            <div className={`hidden w-full self-center overflow-hidden rounded-2xl border border-white/10 bg-[#111118] shadow-[0_18px_45px_rgba(0,0,0,0.25)] md:row-start-1 md:block ${images.length > 1 ? 'grid grid-cols-1 gap-2 p-2' : ''} ${imageSlot}`}>
               {images.length > 0 ? (
                 images.map((image) => (
-                  <figure key={image.src} className="min-w-0">
-                    <Image src={image.src} alt={image.alt} width={image.width ?? 1600} height={image.height ?? 900} sizes="(min-width: 768px) 42vw, 100vw" className="block h-auto w-full rounded-xl object-contain" />
-                    {image.credit && (
-                      <figcaption className="px-1 pb-1 pt-1 text-[10px] leading-4 text-[#8A8A8A]">
-                        {ui.photoCredit}: <a href={image.credit.authorUrl} target="_blank" rel="noopener noreferrer" className="text-[#C9A84C] underline-offset-2 hover:underline">{image.credit.author}</a>{' · '}
-                        <a href={image.credit.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-[#C9A84C] underline-offset-2 hover:underline">Wikimedia Commons</a>{' · '}
-                        <a href={image.credit.licenseUrl} target="_blank" rel="noopener noreferrer" className="text-[#C9A84C] underline-offset-2 hover:underline">{image.credit.license}</a>
-                      </figcaption>
-                    )}
-                  </figure>
+                  <DayImageFigure key={image.src} image={image} ui={ui} />
                 ))
               ) : (
                 <div className="flex min-h-40 flex-col items-center justify-center gap-3 px-6 py-10 text-center text-[#C9A84C]">
@@ -228,9 +275,21 @@ export function ItinerarioTimeline({ modalidad, lang, ui }: Props) {
                 </div>
               )}
             </div>
-            <div className={`md:row-start-1 ${textSlot}`}>
+            <div className={`hidden md:row-start-1 md:block ${textSlot}`}>
               <DayText day={day} lang={lang} ui={ui} />
             </div>
+            <div className="order-1 min-w-0 rounded-2xl border border-white/8 bg-[#0d0d12] p-4 shadow-[0_16px_50px_rgba(0,0,0,0.18)] md:hidden">
+              <div className="pl-10">
+                <DayMeta day={day} lang={lang} ui={ui} />
+                <div className="mt-4">
+                  <DayTitles day={day} lang={lang} />
+                </div>
+              </div>
+            </div>
+            <article className="order-2 min-w-0 rounded-2xl border border-white/8 bg-[#0d0d12] p-4 shadow-[0_16px_50px_rgba(0,0,0,0.18)] md:hidden">
+              <DayMobileContent day={day} lang={lang} images={images} ui={ui} />
+              <DayChips day={day} lang={lang} ui={ui} />
+            </article>
           </motion.li>
         );
       })}

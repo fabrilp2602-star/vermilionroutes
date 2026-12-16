@@ -325,6 +325,40 @@ function drawPdfMetadataLine(
 }
 
 /**
+ * jsPDF no expande de forma consistente una linea individual con
+ * align:'justify'. Dibujamos cada palabra con el espacio extra necesario y
+ * dejamos la ultima linea del parrafo con alineacion normal.
+ */
+function drawJustifiedPdfLines(
+  doc: jsPDF,
+  lines: string[],
+  x: number,
+  y: number,
+  lineHeight: number,
+  maxWidth: number,
+): void {
+  lines.forEach((line, lineIndex) => {
+    const words = line.trim().split(/\s+/).filter(Boolean);
+    const lineY = y + lineIndex * lineHeight;
+    if (lineIndex === lines.length - 1 || words.length < 2) {
+      doc.text(line, x, lineY);
+      return;
+    }
+
+    const lineWidth = doc.getTextWidth(line);
+    const extraSpace = Math.max(0, (maxWidth - lineWidth) / (words.length - 1));
+    let cursorX = x;
+    words.forEach((word, wordIndex) => {
+      doc.text(word, cursorX, lineY);
+      cursorX += doc.getTextWidth(word);
+      if (wordIndex < words.length - 1) {
+        cursorX += doc.getTextWidth(' ') + extraSpace;
+      }
+    });
+  });
+}
+
+/**
  * Loads an image from a URL and converts it to Base64 (preserves PNG transparency)
  */
 async function loadImageAsBase64(url: string, forcePng: boolean = false): Promise<string | null> {
@@ -743,7 +777,7 @@ export async function generateTourPDF(
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9.0);
     doc.setTextColor(51, 65, 85);
-    doc.text(description, marginX + paddingX + 1, yPos + 5.8, { maxWidth: descTextWidth, align: 'justify' });
+    drawJustifiedPdfLines(doc, splitDesc, marginX + paddingX + 1, yPos + 5.8, 4.2, descTextWidth);
 
     yPos += descBoxHeight + 8;
   }
@@ -869,7 +903,7 @@ export async function generateTourPDF(
         doc.setFontSize(9.0);
         doc.setTextColor(51, 65, 85);
         let descY = yPos + 17;
-        doc.text(rawDayDesc, marginX + 6, descY, { maxWidth: contentWidth - 14, align: 'justify' });
+        drawJustifiedPdfLines(doc, splitDayDesc, marginX + 6, descY, 4.2, contentWidth - 14);
         descY += (splitDayDesc.length * 4.2);
 
         if (dayMeals || dayTrans || dayAct) {
@@ -943,9 +977,8 @@ export async function generateTourPDF(
           doc.setFontSize(9.0);
           doc.setTextColor(51, 65, 85);
           for (let pIdx = 0; pIdx < paragraphs.length; pIdx++) {
-            const paraStr = paragraphs[pIdx];
             const paraLines = wrappedParagraphs[pIdx];
-            doc.text(paraStr, textX, descY, { maxWidth: textWidth, align: 'justify' });
+            drawJustifiedPdfLines(doc, paraLines, textX, descY, 4.2, textWidth);
             descY += (paraLines.length * 4.2) + 2.6;
           }
 
@@ -981,9 +1014,8 @@ export async function generateTourPDF(
           doc.setFontSize(9.0);
           doc.setTextColor(51, 65, 85);
           for (let pIdx = 0; pIdx < paragraphs.length; pIdx++) {
-            const paraStr = paragraphs[pIdx];
             const paraLines = wrappedParagraphs[pIdx];
-            doc.text(paraStr, textX, descY, { maxWidth: textWidth, align: 'justify' });
+            drawJustifiedPdfLines(doc, paraLines, textX, descY, 4.2, textWidth);
             descY += (paraLines.length * 4.2) + 2.6;
           }
 

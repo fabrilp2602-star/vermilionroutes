@@ -81,6 +81,35 @@ function getLocalized(obj: any, locale: string = 'es'): string {
   return obj[locale] || obj['es'] || obj['en'] || Object.values(obj)[0] || '';
 }
 
+function drawJustifiedPdfLines(
+  doc: any,
+  lines: string[],
+  x: number,
+  y: number,
+  lineHeight: number,
+  maxWidth: number,
+): void {
+  lines.forEach((line, lineIndex) => {
+    const words = line.trim().split(/\s+/).filter(Boolean);
+    const lineY = y + lineIndex * lineHeight;
+    if (lineIndex === lines.length - 1 || words.length < 2) {
+      doc.text(line, x, lineY);
+      return;
+    }
+
+    const lineWidth = doc.getTextWidth(line);
+    const extraSpace = Math.max(0, (maxWidth - lineWidth) / (words.length - 1));
+    let cursorX = x;
+    words.forEach((word: string, wordIndex: number) => {
+      doc.text(word, cursorX, lineY);
+      cursorX += doc.getTextWidth(word);
+      if (wordIndex < words.length - 1) {
+        cursorX += doc.getTextWidth(' ') + extraSpace;
+      }
+    });
+  });
+}
+
 function isFunctionalDay(title: string, desc: string): boolean {
   const t = title.toLowerCase();
   if (/crater|cráter|gemelos|primicias|tortuga|tortoise|tintoreras|lobería|loberia|grietas|waterfall|cascada|pailón|pailon|volcan|volcán|cotopaxi|quilotoa|chimborazo|yanacocha|amazon|rainforest|equator|mitad del mundo|city tour|panecillo|otavalo|papallacta|mindo|antisana|cajas|ingapirca/i.test(t)) {
@@ -333,7 +362,7 @@ function renderTourIntoDoc(doc: any, tour: Tour, isFirstTour: boolean = false, l
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9.0);
     doc.setTextColor(51, 65, 85);
-    doc.text(description, marginX + paddingX + 1, yPos + 5.8, { maxWidth: descTextWidth, align: 'justify' });
+    drawJustifiedPdfLines(doc, splitDesc, marginX + paddingX + 1, yPos + 5.8, 4.2, descTextWidth);
 
     yPos += descBoxHeight + 8;
   }
@@ -443,7 +472,7 @@ function renderTourIntoDoc(doc: any, tour: Tour, isFirstTour: boolean = false, l
         doc.setFontSize(9.0);
         doc.setTextColor(51, 65, 85);
         let descY = yPos + 17;
-        doc.text(rawDayDesc, marginX + 6, descY, { maxWidth: contentWidth - 14, align: 'justify' });
+        drawJustifiedPdfLines(doc, splitDayDesc, marginX + 6, descY, 4.2, contentWidth - 14);
         descY += (splitDayDesc.length * 4.2);
 
         if (dayMeals || dayTrans || dayAct) {
@@ -514,9 +543,8 @@ function renderTourIntoDoc(doc: any, tour: Tour, isFirstTour: boolean = false, l
           doc.setFontSize(9.0);
           doc.setTextColor(51, 65, 85);
           for (let pIdx = 0; pIdx < paragraphs.length; pIdx++) {
-            const paraStr = paragraphs[pIdx];
             const paraLines = wrappedParagraphs[pIdx];
-            doc.text(paraStr, textX, descY, { maxWidth: textWidth, align: 'justify' });
+            drawJustifiedPdfLines(doc, paraLines, textX, descY, 4.2, textWidth);
             descY += (paraLines.length * 4.2) + 2.6;
           }
 
@@ -589,9 +617,8 @@ function renderTourIntoDoc(doc: any, tour: Tour, isFirstTour: boolean = false, l
           doc.setFontSize(9.0);
           doc.setTextColor(51, 65, 85);
           for (let pIdx = 0; pIdx < paragraphs.length; pIdx++) {
-            const paraStr = paragraphs[pIdx];
             const paraLines = wrappedParagraphs[pIdx];
-            doc.text(paraStr, textX, descY, { maxWidth: textWidth, align: 'justify' });
+            drawJustifiedPdfLines(doc, paraLines, textX, descY, 4.2, textWidth);
             descY += (paraLines.length * 4.2) + 2.6;
           }
 

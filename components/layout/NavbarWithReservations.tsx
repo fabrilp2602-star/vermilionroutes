@@ -30,7 +30,6 @@ import { useSettings } from '@/hooks/useSettings';
 import Image from 'next/image';
 import { getLocalizedText } from '@/utils/i18nHelper';
 import { useCurrency, CURRENCIES, CurrencyCode } from '@/context/CurrencyContext';
-import { BrandLogo } from '@/components/ui/BrandLogo';
 import { PromoBanner } from '@/components/promotions/PromoBanner';
 import { useActivePromotion } from '@/hooks/useActivePromotion';
 import { openPlanTrip } from '@/data/planTrip';
@@ -481,57 +480,8 @@ export function NavbarWithReservations({ solid = false }: { solid?: boolean } = 
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-b border-zinc-200/80 dark:border-white/10 bg-white dark:bg-zinc-950 mt-2 shadow-2xl max-h-[calc(100vh-5rem)] overflow-y-auto">
-            {/* Brand header */}
-            <div className="flex items-center gap-3 px-5 py-5 border-b border-zinc-100 dark:border-zinc-800">
-              <div className="w-11 h-11 rounded-full bg-emerald-50 dark:bg-emerald-900/30 flex items-center justify-center overflow-hidden flex-shrink-0">
-                <BrandLogo variant="icon-only" height={26} />
-              </div>
-              <div className="min-w-0">
-                <p className="font-serif text-lg font-bold text-zinc-900 dark:text-white truncate">Vermilion Routes</p>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 truncate">Expediciones a medida en Ecuador y Galápagos</p>
-              </div>
-            </div>
-
+          <div className="md:hidden border-b border-zinc-200/80 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto">
             <div className="px-3 py-3 space-y-3">
-              <button
-                type="button"
-                onClick={() => { setMobileMenuOpen(false); openPlanTrip(); }}
-                data-lead-placement="mobile_menu_plan_trip"
-                className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-red-500 px-4 py-3.5 text-sm font-extrabold uppercase tracking-wider text-white shadow-lg"
-              >
-                <Sparkles className="w-5 h-5" />
-                {tPlan('cta')}
-              </button>
-              {/* Mis Reservas — expands inline, no popup */}
-              <div className="rounded-xl overflow-hidden bg-emerald-50 dark:bg-emerald-900/20">
-                <button
-                  onClick={() => setReservationModalOpen((v) => !v)}
-                  aria-haspopup="true"
-                  aria-expanded={reservationModalOpen}
-                  aria-label={tRoot('myReservations') || 'Mis Reservas'}
-                  className="w-full flex items-center gap-3 px-4 py-3.5 text-base font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 transition-colors"
-                >
-                  <BookOpen className="w-5 h-5 flex-shrink-0" />
-                  <span className="flex-1 text-left">{tRoot('myReservations') || 'Mis Reservas'}</span>
-                  <ChevronDown className={`w-4 h-4 flex-shrink-0 transition-transform duration-200 ${reservationModalOpen ? 'rotate-180' : ''}`} />
-                </button>
-                {reservationModalOpen && (
-                  <div className="px-4 pb-4">
-                    <ReservationDropdown
-                      isOpen={reservationModalOpen}
-                      onClose={() => setReservationModalOpen(false)}
-                      variant="inline"
-                      onReservationFound={(reservation) => {
-                        setMobileMenuOpen(false);
-                        setReservationModalOpen(false);
-                        router.push(`/${locale}/tours/${reservation.tourId}?reservation=${reservation.reservationNumber}`);
-                      }}
-                    />
-                  </div>
-                )}
-              </div>
-
               {/* Navigation */}
               <nav className="flex flex-col gap-0.5">
                 {navLinks.map((link) => {
@@ -570,6 +520,54 @@ export function NavbarWithReservations({ solid = false }: { solid?: boolean } = 
                   );
                 })}
               </nav>
+
+              {/* Botones después del menú principal */}
+              <button
+                type="button"
+                onClick={() => { setMobileMenuOpen(false); openPlanTrip(); }}
+                data-lead-placement="mobile_menu_plan_trip"
+                className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-red-500 px-4 py-3.5 text-sm font-extrabold uppercase tracking-wider text-white shadow-lg"
+              >
+                <Sparkles className="w-5 h-5" />
+                {tPlan('cta')}
+              </button>
+              <Link
+                href={`/${locale}/estudios-ecuador`}
+                onClick={() => { setMobileMenuOpen(false); setDestinationsOpen(false); }}
+                className="w-full flex items-center gap-3 rounded-xl border border-amber-300/30 bg-amber-50/70 px-4 py-3.5 text-base font-semibold text-amber-800 transition-colors hover:bg-amber-100 dark:border-amber-300/20 dark:bg-amber-950/30 dark:text-amber-200 dark:hover:bg-amber-950/50"
+              >
+                <BookOpen className="w-5 h-5 flex-shrink-0" />
+                <span className="flex-1">{tNav('studyPrograms')}</span>
+                <ChevronRight className="w-4 h-4 opacity-60" />
+              </Link>
+              {/* Mis Reservas — expands inline, no popup */}
+              <div className="rounded-xl overflow-hidden bg-emerald-50 dark:bg-emerald-900/20">
+                <button
+                  onClick={() => setReservationModalOpen((v) => !v)}
+                  aria-haspopup="true"
+                  aria-expanded={reservationModalOpen}
+                  aria-label={tRoot('myReservations') || 'Mis Reservas'}
+                  className="w-full flex items-center gap-3 px-4 py-3.5 text-base font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 transition-colors"
+                >
+                  <BookOpen className="w-5 h-5 flex-shrink-0" />
+                  <span className="flex-1 text-left">{tRoot('myReservations') || 'Mis Reservas'}</span>
+                  <ChevronDown className={`w-4 h-4 flex-shrink-0 transition-transform duration-200 ${reservationModalOpen ? 'rotate-180' : ''}`} />
+                </button>
+                {reservationModalOpen && (
+                  <div className="px-4 pb-4">
+                    <ReservationDropdown
+                      isOpen={reservationModalOpen}
+                      onClose={() => setReservationModalOpen(false)}
+                      variant="inline"
+                      onReservationFound={(reservation) => {
+                        setMobileMenuOpen(false);
+                        setReservationModalOpen(false);
+                        router.push(`/${locale}/tours/${reservation.tourId}?reservation=${reservation.reservationNumber}`);
+                      }}
+                    />
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Footer: contact */}

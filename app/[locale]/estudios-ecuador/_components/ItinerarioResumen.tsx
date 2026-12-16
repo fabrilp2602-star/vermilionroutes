@@ -47,17 +47,17 @@ export function ItinerarioResumen({ modalidad: m, lang, ui }: Props) {
   const c = COLOR[m.archivo];
 
   return (
-    <div className="relative mb-6 rounded-2xl border border-white/8 bg-[#0d0d12] px-6 py-7 sm:px-8">
+    <div className="relative mb-5 rounded-2xl border border-white/8 bg-[#0d0d12] px-4 py-5 md:mb-6 md:px-8 md:py-7">
       {/* Degradado de fondo según modalidad */}
       <div className={`pointer-events-none absolute inset-0 rounded-2xl opacity-[0.04] bg-gradient-to-br ${c.grad} to-transparent`} />
 
-      <div className="relative flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+      <div className="relative flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
 
         {/* ── Columna de texto ── */}
         <div className="min-w-0 flex-1">
 
           {/* Badge modalidad */}
-          <div className="mb-4 flex flex-wrap items-center gap-3">
+          <div className="mb-3 flex flex-wrap items-center gap-2 md:mb-4 md:gap-3">
             <span className={`flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] ${c.badge}`}>
               {ICON_MAP[m.archivo]}
               {m.nombre[lang]}
@@ -69,12 +69,12 @@ export function ItinerarioResumen({ modalidad: m, lang, ui }: Props) {
           </div>
 
           {/* Tagline principal */}
-          <p className={`font-serif text-lg font-bold leading-snug sm:text-xl bg-gradient-to-r ${c.grad} bg-clip-text text-transparent`}>
+          <p className={`font-serif text-base font-bold leading-snug md:text-xl bg-gradient-to-r ${c.grad} bg-clip-text text-transparent`}>
             {m.tagline[lang]}
           </p>
 
           {/* Resumen técnico */}
-          <p className="mt-2.5 text-sm leading-relaxed text-[#8A8A8A]">{m.resumen[lang]}</p>
+          <p className="mt-2 text-[13px] leading-6 text-[#8A8A8A] md:mt-2.5 md:text-sm md:leading-relaxed">{m.resumen[lang]}</p>
 
           {/* Chip de crucero */}
           {m.crucero && (
@@ -102,12 +102,21 @@ export function ItinerarioResumen({ modalidad: m, lang, ui }: Props) {
         </div>
 
         {/* ── Precio destacado ── */}
-        <div className={`shrink-0 self-end rounded-xl border border-white/8 bg-white/[0.03] px-4 py-3.5 text-right shadow-lg ${c.glow} sm:pl-6`}>
-          <p className="text-[9px] uppercase tracking-[0.2em] text-[#6B6B6B]">{ui.priceFrom}</p>
-          <p className={`mt-1 font-serif text-lg font-bold leading-tight bg-gradient-to-r ${c.grad} bg-clip-text text-transparent`}>
-            {formatUsd(m.precioUSD)}
-          </p>
-          <p className="mt-0.5 text-[9px] text-[#5A5A5A]">{ui.pricePerPerson}</p>
+        <div className={`shrink-0 self-center rounded-xl border border-white/8 bg-white/[0.03] px-3 py-3 text-center shadow-lg ${c.glow} md:self-end md:pl-6 md:pr-4 md:py-3.5 md:text-right`}>
+          <div className="md:hidden">
+            <p className="font-serif text-base font-bold leading-tight">
+              <span className="text-[9px] uppercase tracking-[0.2em] text-[#6B6B6B]">{ui.priceFrom}</span>{' '}
+              <span className={`bg-gradient-to-r ${c.grad} bg-clip-text text-transparent`}>{formatUsd(m.precioUSD)}</span>
+            </p>
+            <p className="mt-0.5 text-[9px] text-[#5A5A5A]">{ui.pricePerPerson}</p>
+          </div>
+          <div className="hidden md:block">
+            <p className="text-[9px] uppercase tracking-[0.2em] text-[#6B6B6B]">{ui.priceFrom}</p>
+            <p className={`mt-1 font-serif text-lg font-bold leading-tight bg-gradient-to-r ${c.grad} bg-clip-text text-transparent`}>
+              {formatUsd(m.precioUSD)}
+            </p>
+            <p className="mt-0.5 text-[9px] text-[#5A5A5A]">{ui.pricePerPerson}</p>
+          </div>
         </div>
       </div>
     </div>

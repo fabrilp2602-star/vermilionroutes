@@ -7,6 +7,7 @@ import { EstudiosProgram } from './_components/EstudiosProgram';
 import { construirJsonLd } from './_lib/jsonld';
 
 const PATH = '/estudios-ecuador';
+const STUDY_SOCIAL_IMAGE = 'https://www.vermilionroutes.com/intro-hero-bg.webp';
 
 const SEO: Record<string, { title: string; description: string }> = {
   es: {
@@ -31,8 +32,20 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: seo.title,
     description: seo.description,
     alternates: getSeoAlternates(PATH, locale),
-    openGraph: buildOpenGraph({ locale, path: PATH, title: seo.title, description: seo.description }),
-    twitter: { card: 'summary_large_image', title: seo.title, description: seo.description },
+    openGraph: buildOpenGraph({
+      locale,
+      path: PATH,
+      title: seo.title,
+      description: seo.description,
+      image: STUDY_SOCIAL_IMAGE,
+      imageAlt: 'Viaje de estudios a Ecuador y Galápagos: Quito, Amazonía y Galápagos',
+    }),
+    twitter: {
+      card: 'summary_large_image',
+      title: seo.title,
+      description: seo.description,
+      images: [STUDY_SOCIAL_IMAGE],
+    },
     robots: { index: true, follow: true },
   };
 }

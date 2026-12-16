@@ -66,19 +66,19 @@ export function EstudiosProgram({ modalidades, lang, ui, notice }: Props) {
   }, []);
 
   return (
-    <div className="space-y-20">
-      <section aria-labelledby="estudios-itinerario" className="rounded-3xl border border-white/8 bg-white/[0.02] p-6 sm:p-8 lg:p-10">
+    <div className="space-y-12 md:space-y-20">
+      <section aria-labelledby="estudios-itinerario" className="rounded-none border-0 bg-transparent p-0 md:rounded-3xl md:border md:border-white/8 md:bg-white/[0.02] md:p-8 lg:p-10">
         {/* Cabecera: título + 3 mini-tarjetas de modalidad siempre visibles */}
-        <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+        <div className="mb-6 flex flex-col gap-4 md:mb-8 md:flex-row md:items-start md:justify-between">
           <div className="space-y-1.5">
-            <h2 id="estudios-itinerario" className="font-serif text-3xl font-bold tracking-tight text-[#D4D4D4] sm:text-4xl">
+            <h2 id="estudios-itinerario" className="font-serif text-2xl font-bold tracking-tight text-[#D4D4D4] md:text-4xl">
               {ui.itineraryTitle}
             </h2>
-            <p className="text-sm text-[#A9A9A9]">{ui.itineraryHint}</p>
+            <p className="text-xs text-[#A9A9A9] md:text-sm">{ui.itineraryHint}</p>
           </div>
 
           {/* Selector: tres botones compactos, sin precios ni tarjetas agrupadas */}
-          <div className="grid shrink-0 grid-cols-3 gap-2 sm:gap-3">
+          <div className="grid w-full shrink-0 grid-cols-1 gap-2 md:w-auto md:grid-cols-3 md:gap-3">
             {modalidades.map((m) => {
               const mc = MINI_COLOR[m.archivo];
               const active = m.id === selectedId;
@@ -89,7 +89,7 @@ export function EstudiosProgram({ modalidades, lang, ui, notice }: Props) {
                   key={m.id}
                   type="button"
                   onClick={() => setSelectedId(m.id)}
-                  className={`group flex min-w-[112px] items-center justify-center gap-2 rounded-xl border px-3 py-3 text-center transition-all duration-200 sm:px-4
+                  className={`group flex min-h-12 w-full min-w-0 items-center justify-center gap-1 rounded-xl border px-3 py-2.5 text-center transition-all duration-200 md:min-w-[112px] md:w-auto md:gap-2 md:px-4 md:py-3
                     ${mc.border}
                     ${active ? `${mc.activeBg} ring-2 ring-offset-1 ring-offset-[#0A0A0F] ${mc.ring}` : mc.inactiveBg}`}
                 >
@@ -100,7 +100,7 @@ export function EstudiosProgram({ modalidades, lang, ui, notice }: Props) {
                       {ICON_MAP[m.archivo]}
                     </span>
                   )}
-                  <span className={`text-[10px] font-black uppercase tracking-[0.14em] ${active && (isLuxury || isPremium) ? 'text-[#0A0A0F]' : `bg-gradient-to-r ${mc.grad} bg-clip-text text-transparent`}`}>
+                  <span className={`text-[9px] font-black uppercase tracking-[0.08em] md:text-[10px] md:tracking-[0.14em] ${active && (isLuxury || isPremium) ? 'text-[#0A0A0F]' : `bg-gradient-to-r ${mc.grad} bg-clip-text text-transparent`}`}>
                     {m.nombre[lang]}
                   </span>
                 </button>

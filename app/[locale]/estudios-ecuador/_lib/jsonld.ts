@@ -5,6 +5,12 @@ import type { PageLang, UiStrings } from './ui';
 /** Precios vigentes 2026-2027: fecha limite de la oferta para buscadores. */
 const PRECIO_VALIDO_HASTA = '2027-12-31';
 
+const KEYWORDS: Record<PageLang, string[]> = {
+  es: ['viaje de estudios Ecuador', 'viaje de estudios Galápagos', 'programa académico Ecuador', 'itinerario Ecuador 22 días', 'Quito Amazonía Galápagos'],
+  en: ['Ecuador study trip', 'Galapagos study program', 'academic travel Ecuador', '22-day Ecuador itinerary', 'Quito Amazon Galapagos'],
+  zh: ['厄瓜多尔游学', '加拉帕戈斯游学', '厄瓜多尔研学旅行', '22天厄瓜多尔行程', '基多亚马逊加拉帕戈斯'],
+};
+
 function etiquetaDia(dia: Dia, lang: PageLang, ui: UiStrings): string {
   return lang === 'zh' ? `第 ${dia.day} 天` : `${ui.day} ${dia.day}`;
 }
@@ -24,6 +30,7 @@ export function construirJsonLd(modalidades: Modalidad[], lang: PageLang, ui: Ui
         url,
         name: ui.h1,
         description: ui.intro,
+        keywords: KEYWORDS[lang],
         inLanguage: lang,
         isPartOf: { '@type': 'WebSite', name: 'Vermilion Routes', url: BASE_CANONICAL_URL },
       },
@@ -40,6 +47,7 @@ export function construirJsonLd(modalidades: Modalidad[], lang: PageLang, ui: Ui
       '@id': `${url}#${m.id}`,
       name: `${ui.checkoutTitle} · ${m.nombre[lang]}`,
       description: m.resumen[lang],
+      keywords: KEYWORDS[lang],
       url,
       inLanguage: lang,
       touristType: 'Students',

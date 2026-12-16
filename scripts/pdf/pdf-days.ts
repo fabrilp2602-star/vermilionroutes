@@ -118,7 +118,7 @@ export function drawCardDayBlock(ctx: PdfCtx, headerText: string, title: string,
   doc.setFontSize(9.0);
   doc.setTextColor(51, 65, 85);
   const descY = top + 17;
-  drawLines(doc, descLines, ctx.marginX + 6, descY, 4.2);
+  drawLinesJustified(doc, descLines, ctx.marginX + 6, descY, 4.2, width);
 
   if (metaLines.length) {
     doc.setFont(ctx.family, 'bold');

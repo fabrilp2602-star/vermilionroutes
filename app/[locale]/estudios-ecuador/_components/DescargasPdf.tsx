@@ -23,7 +23,7 @@ const DOWNLOAD_STYLE = {
 /** Un PDF por modalidad, visible en la propia seccion. */
 export function DescargasPdf({ modalidades, lang, ui }: { modalidades: Modalidad[]; lang: PageLang; ui: UiStrings }) {
   return (
-    <div className="grid grid-cols-3 gap-3">
+    <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
       {modalidades.map((m) => (
         (() => {
           const style = DOWNLOAD_STYLE[m.archivo];

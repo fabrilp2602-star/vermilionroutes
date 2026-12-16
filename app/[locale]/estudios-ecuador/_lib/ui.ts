@@ -18,6 +18,8 @@ export interface UiStrings {
   dayCountMany: string;
   lodgingLabel: string;
   mealsLabel: string;
+  transportLabel: string;
+  transportValue: string;
   zonas: Record<'quito' | 'otavalo' | 'amazonia' | 'galapagos', string>;
   servicesTitle: string;
   included: string;
@@ -66,6 +68,8 @@ export const UI: Record<PageLang, UiStrings> = {
     dayCountMany: 'días',
     lodgingLabel: 'Alojamiento',
     mealsLabel: 'Comidas incluidas',
+    transportLabel: 'Transporte',
+    transportValue: 'Según itinerario',
     zonas: {
       quito: 'Quito y alrededores',
       otavalo: 'Otavalo y La Calera',
@@ -117,6 +121,8 @@ export const UI: Record<PageLang, UiStrings> = {
     dayCountMany: '天',
     lodgingLabel: '入住酒店',
     mealsLabel: '膳食',
+    transportLabel: '交通',
+    transportValue: '按行程安排',
     zonas: {
       quito: '基多及周边',
       otavalo: '奥塔瓦洛与拉卡莱拉',
@@ -168,6 +174,8 @@ export const UI: Record<PageLang, UiStrings> = {
     dayCountMany: 'days',
     lodgingLabel: 'Accommodation',
     mealsLabel: 'Meals',
+    transportLabel: 'Transport',
+    transportValue: 'As scheduled',
     zonas: {
       quito: 'Quito and surroundings',
       otavalo: 'Otavalo and La Calera',

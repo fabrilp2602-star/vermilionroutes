@@ -9,7 +9,7 @@ import {
   PdfImage, ImageUsage, loadPdfImage, drawImageCover, safeAddImage,
   COVER_IMAGE_OPTS, DAY_IMAGE_OPTS, LOGO_IMAGE_OPTS,
 } from './pdf/pdf-images';
-import { createCtx, drawSectionTitle, drawTwoColumnList, drawLines } from './pdf/pdf-layout';
+import { createCtx, drawSectionTitle, drawTwoColumnList, drawLines, drawLinesJustified } from './pdf/pdf-layout';
 import { drawDayBlock, drawCardDayBlock } from './pdf/pdf-days';
 
 // Salida: por defecto la carpeta de produccion. Para pruebas usar PDF_OUTPUT_DIR.
@@ -213,7 +213,7 @@ export async function buildPDFForTour(tour: Tour, locale: string = 'es'): Promis
     doc.setLineWidth(0.3);
     doc.rect(marginX, ctx.y, contentWidth, descBoxHeight, 'D');
     doc.setTextColor(51, 65, 85);
-    drawLines(doc, splitDesc, marginX + paddingX + 1, ctx.y + 5.8, 4.2);
+    drawLinesJustified(doc, splitDesc, marginX + paddingX + 1, ctx.y + 5.8, 4.2, contentWidth - paddingX * 2);
     ctx.y += descBoxHeight + 8;
   }
 
