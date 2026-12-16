@@ -164,16 +164,17 @@ export default async function DestinationPage({
       )}
 
       {/* PORTADA */}
-      <section className="relative h-[calc(100svh-56px)] min-h-[620px] md:h-[70vh] md:min-h-[400px] sm:min-h-[650px] w-full">        <Image
-        src={dest.image}
-        alt={name}
-        fill
-        priority
-        fetchPriority="high"
-        quality={100}
-        sizes="100vw"
-        className="object-cover hidden md:block"
-      />
+      <section className="relative flex items-end min-h-[740px] h-[calc(100svh-40px)] md:h-[92vh] md:min-h-[720px] lg:min-h-[780px] w-full overflow-hidden">
+        <Image
+          src={dest.image}
+          alt={name}
+          fill
+          priority
+          fetchPriority="high"
+          quality={100}
+          sizes="100vw"
+          className="object-cover hidden md:block"
+        />
         <Image
           src={dest.mobileImage || dest.image}
           alt={name}
@@ -191,15 +192,16 @@ export default async function DestinationPage({
             className="absolute inset-0"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/35" />
 
-        <div className="absolute inset-x-0 bottom-[72px] sm:bottom-24 max-w-5xl mx-auto px-5 sm:px-6 pb-6 sm:pb-12">          <Link
-          href={`/${locale}/tours`}
-          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300 hover:text-emerald-200 transition-colors mb-4"
-        >
-          <MapPin className="w-3.5 h-3.5" />
-          {ui('allDestinations')}
-        </Link>
+        <div className="relative z-10 w-full max-w-5xl mx-auto px-5 sm:px-6 pt-36 sm:pt-44 pb-24 sm:pb-32">
+          <Link
+            href={`/${locale}/tours`}
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300 hover:text-emerald-200 transition-colors mb-4"
+          >
+            <MapPin className="w-3.5 h-3.5" />
+            {ui('allDestinations')}
+          </Link>
           <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-3 hero-title-shadow">
             {name}
           </h1>

@@ -55,7 +55,7 @@ export async function generateMetadata({
       type: 'website',
       images: [
         {
-          url: 'https://www.vermilionroutes.com/images/tours/16-9/galapagos-tortuga-gigante-rostro-16-9.webp',
+          url: 'https://www.vermilionroutes.com/images/og-vermilion.jpg',
           width: 1200,
           height: 675,
           alt: 'Vermilion Routes Ambassador Portal',
@@ -66,7 +66,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title,
       description,
-      images: ['https://www.vermilionroutes.com/images/tours/16-9/galapagos-tortuga-gigante-rostro-16-9.webp'],
+      images: ['https://www.vermilionroutes.com/images/og-vermilion.jpg'],
     },
     robots: {
       index: true,
