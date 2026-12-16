@@ -1,0 +1,127 @@
+{
+  "id": "lujo",
+  "archivo": "lujo",
+  "precioUSD": 18600,
+  "nombre": {
+    "es": "VIP",
+    "zh": "奢华"
+  },
+  "terminoChino": "奢华",
+  "tagline": {
+    "es": "Vive la experiencia VIP en los mejores hoteles de Quito, Baños y Galápagos, con crucero de 7 días.",
+    "zh": "尊享基多、巴尼奥斯与加拉帕戈斯顶级酒店，搭乘7日豪华游轮。"
+  },
+  "resumen": {
+    "es": "Hoteles VIP en Quito, Baños y Galápagos con crucero ECO Galaxy de 7 días.",
+    "zh": "基多、巴尼奥斯与加拉帕戈斯均为豪华住宿，搭乘银河游轮（ECO Galaxy）7日游。"
+  },
+  "crucero": {
+    "es": "ECO Galaxy, 7 días (días 16–21)",
+    "zh": "银河游轮（ECO Galaxy）7日游"
+  },
+  "hoteles": [
+    "Dann Carlton",
+    "Ikala GPS",
+    "ECO Galaxy",
+    "Suchipakari",
+    "Samari",
+    "La Andaluza"
+  ],
+  "incluidos": {
+    "es": {
+      "continental": [
+        "Alojamiento en habitaciones dobles o triples.",
+        "Transporte privado durante el recorrido, con conductor de habla española.",
+        "Guía de habla inglesa.",
+        "Comidas indicadas en el itinerario.",
+        "Actividades y excursiones indicadas.",
+        "Impuestos hoteleros."
+      ],
+      "galapagos": [
+        "Vuelos Quito–Galápagos–Quito.",
+        "Todos los traslados entre aeropuertos y crucero.",
+        "Crucero ECO Galaxy de 7 días: camarote doble con baño privado, tres comidas diarias según itinerario, visitas guiadas, guía naturalista bilingüe (inglés/español) y equipo de esnórquel.",
+        "Una noche en Hotel Ikala (Santa Cruz), habitación doble/triple, con actividades ambientales y educativas y tres comidas diarias indicadas."
+      ],
+      "amazonia": [
+        "Traslados Quito–Tena–Quito.",
+        "Una noche en Suchipakari, habitación doble/triple (en el original de inclusiones figura «Suchioakari»).",
+        "Comidas indicadas, guía naturalista bilingüe (inglés/español), excursiones y visitas previstas."
+      ]
+    },
+    "zh": {
+      "continental": [
+        "双人间住宿/三人间住宿",
+        "全程由会说西班牙语的司机提供私人交通服务",
+        "英语导游",
+        "行程中所列的膳食",
+        "行程中所列的活动和旅游",
+        "酒店税"
+      ],
+      "galapagos": [
+        "基多–加拉帕戈斯–基多机票",
+        "所有机场/邮轮接送",
+        "银河游轮（ECO Galaxy）7日游：带私人浴室的双人舱，每天三餐，引导访问站点，博物学家双语指南（英语/西班牙语），浮潜装备",
+        "圣克鲁斯岛（Santa Cruz）停留：伊卡拉酒店（Hotel Ikala）住宿1晚（双人间/三人间），环境与教育活动，每天三餐，双语司机/导游陪同进出"
+      ],
+      "amazonia": [
+        "基多–特纳–基多接送",
+        "苏奇帕卡里酒店（Suchipakari）住宿1晚（双人间/三人间）",
+        "行程中所列的膳食",
+        "博物学家双语指南（英语/西班牙语）",
+        "根据行程安排的行程和参观"
+      ]
+    }
+  },
+  "excluidos": {
+    "es": {
+      "continental": [
+        "Comidas no indicadas, bebidas adicionales y alcohólicas.",
+        "Actividades no especificadas, gastos personales y propinas.",
+        "Entradas a museos y actividades enumeradas (según el original)."
+      ],
+      "galapagos": [
+        "Entrada al Parque Nacional Galápagos: USD 100 por persona.",
+        "Tarjeta de tránsito: USD 20 por persona.",
+        "Comidas no indicadas, actividades no especificadas, refrescos y bebidas alcohólicas.",
+        "Trajes de neopreno del crucero Galaxy.",
+        "Seguro de viaje y de salud (recomendado). Propinas y gastos personales."
+      ],
+      "amazonia": [
+        "Comidas no indicadas, actividades no especificadas, gastos personales y propinas.",
+        "Botas de caucho de talla superior a US 43.",
+        "Equipo personal: linterna, impermeable, etc."
+      ]
+    },
+    "zh": {
+      "continental": [
+        "行程中未列餐点",
+        "额外的饮料，酒精饮料",
+        "行程中未列出的活动",
+        "个人支出",
+        "小费",
+        "博物馆、列出的活动入场费"
+      ],
+      "galapagos": [
+        "加拉帕戈斯国家公园入场费每人 USD 100",
+        "交通卡每人 USD 20",
+        "行程中未列餐点；行程中未列出的活动",
+        "软饮料和酒精饮料",
+        "银河游轮潜水服",
+        "旅游和健康保险（推荐）",
+        "小费和个人开支"
+      ],
+      "amazonia": [
+        "行程中未列餐点；行程中未列出的活动",
+        "个人开支；小费",
+        "43 US 码以上的橡胶靴",
+        "个人装备：手电筒、雨衣等"
+      ]
+    }
+  },
+  "notasPendientes": [
+    "Día 2 y día 3: el itinerario detallado describe la comunidad de Otavalo y La Calera; la tabla resumen coincide.",
+    "Inclusiones: el original escribe «Suchioakari»; en la web se usa Suchipakari.",
+    "Zh: el original escribe «La Andaliza»; en la web se usa La Andaluza."
+  ]
+}

@@ -15,7 +15,7 @@ import { drawDayBlock, drawCardDayBlock } from './pdf/pdf-days';
 // Salida: por defecto la carpeta de produccion. Para pruebas usar PDF_OUTPUT_DIR.
 const DEFAULT_OUTPUT_DIR = 'C:/Users/pablo/hermes/projects/vermilion/tours-pdf';
 const OUTPUT_DIR = path.resolve(process.env.PDF_OUTPUT_DIR || DEFAULT_OUTPUT_DIR);
-const CJK_FONT_PATH = 'C:/Users/pablo/hermes/projects/vermilion/tours-pdf/_fonts/simsun-subset.ttf';
+const CJK_FONT_PATH = 'C:/Windows/Fonts/simsunb.ttf';
 
 function registerCjkFont(doc: any) {
   const b64 = fs.readFileSync(CJK_FONT_PATH).toString('base64');
@@ -32,15 +32,15 @@ function getLocalized(obj: any, locale: string = 'es'): string {
 
 function isFunctionalDay(title: string, desc: string): boolean {
   const t = title.toLowerCase();
-  if (/crater|cráter|gemelos|primicias|tortuga|tortoise|tintoreras|lobería|loberia|grietas|waterfall|cascada|pailón|pailon|volcan|volcán|cotopaxi|quilotoa|chimborazo|yanacocha|amazon|rainforest|equator|mitad del mundo|city tour|panecillo|otavalo|papallacta|mindo|antisana|cajas|ingapirca/i.test(t)) {
+  if (/crater|cráter|gemelos|primicias|tortuga|tortoise|tintoreras|lobería|loberia|grietas|waterfall|cascada|pailón|pailon|volcan|volcán|cotopaxi|quilotoa|chimborazo|yanacocha|amazon|rainforest|equator|mitad del mundo|city tour|panecillo|otavalo|papallacta|mindo|antisana|cajas|ingapirca|亚马逊|火山|钦博拉索|科托帕希|瀑布|面包山|奥塔瓦洛|赤道|特纳/i.test(t)) {
     return false;
   }
-  return /libre|free day|vuelo de retorno|departure.*flight|salida internacional|international departure/i.test(t);
+  return /libre|free day|vuelo de retorno|departure.*flight|salida internacional|international departure|自由/i.test(t);
 }
 
 function isGalapagosRegion(title: string, desc: string): boolean {
   const combined = `${title} ${desc}`.toLowerCase();
-  return /galápagos|galapagos|baltra|santa cruz|isabela|san cristóbal|san cristobal|tintoreras/i.test(combined);
+  return /galápagos|galapagos|baltra|santa cruz|isabela|san cristóbal|san cristobal|tintoreras|加拉帕戈斯|圣克鲁|伊莎贝拉|费尔南迪|圣克里斯托瓦尔|圣地亚哥|达芙妮|黑龟/i.test(combined);
 }
 
 // Asigna a cada dia SU foto: primero la del itinerario; si no tiene (o ya se uso), la de la galeria
@@ -157,6 +157,20 @@ export async function buildPDFForTour(tour: Tour, locale: string = 'es'): Promis
     doc.setTextColor(71, 85, 105);
     doc.text(t.fixedPriceSub, pageWidth - marginRight - 6, ctx.y + 9.5, { align: 'right' });
     ctx.y += 22;
+  } else if (tour.pdfPriceLabel) {
+    // Tarifa unica (p. ej. viajes de estudios): una sola tarjeta a ancho completo
+    const cardHeight = 17;
+    doc.setFillColor(240, 253, 244);
+    doc.setDrawColor(167, 243, 208);
+    doc.roundedRect(marginX, ctx.y, contentWidth, cardHeight, 2, 2, 'FD');
+    doc.setFont(family, 'bold');
+    doc.setFontSize(8);
+    doc.setTextColor(22, 101, 52);
+    doc.text(getLocalized(tour.pdfPriceLabel, locale).toUpperCase(), marginX + 6, ctx.y + 5.5);
+    doc.setFontSize(12);
+    doc.setTextColor(4, 120, 87);
+    doc.text(`$${singlePrice} USD`, marginX + 6, ctx.y + 12.5);
+    ctx.y += cardHeight + 8;
   } else {
     const cardWidth = (contentWidth - 6) / 2;
     const cardHeight = 17;
@@ -232,7 +246,7 @@ export async function buildPDFForTour(tour: Tour, locale: string = 'es'): Promis
     const hasAndes = itinerary.some(d => {
       const tText = getLocalized(d.title, locale).toLowerCase();
       const dText = getLocalized(d.description, locale).toLowerCase();
-      return /quito|baños|banos|amazon|tena|puyo|quilotoa|cotopaxi|cuenca|otavalo/i.test(`${tText} ${dText}`);
+      return /quito|baños|banos|amazon|tena|puyo|quilotoa|cotopaxi|cuenca|otavalo|基多|巴尼奥斯|特纳|奥塔瓦洛|科托帕希|钦博拉索|亚马逊/i.test(`${tText} ${dText}`);
     });
     const hasGalapagos = itinerary.some(d => isGalapagosRegion(getLocalized(d.title, locale), getLocalized(d.description, locale)));
     const isMultiRegionCombo = hasAndes && hasGalapagos;
@@ -393,7 +407,10 @@ async function main() {
   process.exit(0);
 }
 
-main().catch(err => {
-  console.error('Fatal error generating PDFs:', err);
-  process.exit(1);
-});
+// Solo se ejecuta como CLI; asi otros scripts pueden importar buildPDFForTour sin disparar la generacion de tours.
+if (process.argv[1]?.replace(/\\/g, '/').toLowerCase().endsWith('generate-all-pdfs.ts')) {
+  main().catch(err => {
+    console.error('Fatal error generating PDFs:', err);
+    process.exit(1);
+  });
+}

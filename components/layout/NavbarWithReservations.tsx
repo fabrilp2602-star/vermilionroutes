@@ -47,7 +47,7 @@ const ReservationDropdown = dynamic(
   { ssr: false }
 );
 
-export function NavbarWithReservations() {
+export function NavbarWithReservations({ solid = false }: { solid?: boolean } = {}) {
   const [isScrolled, setIsScrolled] = useState(false);
   const activePromo = useActivePromotion();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -210,7 +210,7 @@ export function NavbarWithReservations() {
         className={`transition-all duration-300 border-b ${
           isSubNavRoute && isSubNavScrolled
             ? 'pt-0 border-none bg-transparent shadow-none'
-            : isScrolled || mobileMenuOpen
+            : solid || isScrolled || mobileMenuOpen
             ? 'pt-2 sm:pt-2.5 shadow-md bg-white/80 dark:bg-black/80 backdrop-blur-xl border-zinc-200/80 dark:border-white/10'
             : 'pt-2.5 sm:pt-3 bg-transparent border-transparent shadow-none backdrop-blur-none'
         }`}

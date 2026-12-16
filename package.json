@@ -21,6 +21,7 @@
                     "seed":  "tsx scripts/seed.ts",
                     "seed:root":  "node scripts/seed-root-affiliate.mjs",
                     "indexnow":  "node scripts/indexnow.mjs",
+                    "estudios:pdf":  "tsx scripts/generate-estudios-pdfs.ts",
                     "optimize":  "tsx scripts/optimize-images.ts",
                     "ops:blog":  "node scripts/ops/addBlog.cjs",
                     "ops:titles":  "node scripts/ops/fixTitles.cjs",

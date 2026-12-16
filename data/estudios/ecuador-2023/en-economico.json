@@ -1,0 +1,332 @@
+{
+  "nombre": "Economy",
+  "tagline": "Comfortable accommodation throughout, with a full land program on the Galápagos Islands.",
+  "resumen": "Wyndham Garden and Sangay, with a 7-day land program in Galápagos. No cruise.",
+  "crucero": null,
+  "incluidos": {
+    "continental": [
+      "Accommodation in double or triple rooms.",
+      "Private transportation throughout the route, with a Spanish-speaking driver.",
+      "English-speaking guide.",
+      "Meals indicated in the itinerary.",
+      "Activities and excursions indicated.",
+      "Hotel taxes."
+    ],
+    "galapagos": [
+      "Round-trip airline tickets Quito–Galápagos–Quito.",
+      "All transfers between airports and boats.",
+      "7-day land program: double/twin room, meals indicated (breakfast, lunch or lunch box on outdoor activities), transfers to the airport and public or shared boat, English-speaking naturalist guide, activities and tours indicated."
+    ],
+    "amazonia": [
+      "Transfers Quito–Tena–Quito.",
+      "One night at Suchipakari Lodge, double/triple room.",
+      "All meals indicated, bilingual naturalist guide (English/Spanish), activities and visits according to the program."
+    ]
+  },
+  "excluidos": {
+    "continental": [
+      "Meals not indicated, additional and alcoholic beverages.",
+      "Unspecified activities, personal expenses and tips.",
+      "Museum admissions and listed activities."
+    ],
+    "galapagos": [
+      "Galápagos National Park entrance fee: USD 100 per person.",
+      "Transit card: USD 20 per person.",
+      "Meals not indicated, unspecified activities, soft drinks and alcoholic beverages.",
+      "Travel and health insurance (recommended). Tips and personal expenses."
+    ],
+    "amazonia": [
+      "Meals not indicated, unspecified activities, personal expenses and tips.",
+      "Rubber boots larger than US size 43.",
+      "Personal equipment: flashlight, raincoat, etc."
+    ]
+  },
+  "dias": [
+    {
+      "day": 1,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Arrival in Quito / reception at the airport / transfer to accommodation",
+            "texto": "Welcome to Ecuador! Today you will arrive at Mariscal Sucre International Airport, located in Tababela, in the Quito area. Our friendly driver will wait for you in the international arrivals area with a sign to identify the group. You will be transferred to your hotel in Quito. Take some time to rest and get ready to begin your adventure in Ecuador."
+          }
+        ],
+        "alojamiento": "Hotel Wyndham Garden",
+        "comidas": "— / — / dinner"
+      }
+    },
+    {
+      "day": 2,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "School exchange, day 1 / colonial center, churches and El Panecillo",
+            "texto": "In the morning, students will attend a secondary school to take part in the scheduled activities. After a local lunch, they will take a half-day visit to the colonial center of Quito. The capital of Ecuador was founded in 1534 on the ruins of an Inca city. In 1978, UNESCO declared it a World Cultural Heritage Site for its historic center, one of the best preserved in South America. The tour includes the Basilica of the National Vow, Plaza Grande, the Church of La Compañía de Jesús, San Francisco Square —where they will hear the legend of Cantuña— and La Ronda. El Panecillo is a natural hill about 3,000 meters high, named for its resemblance to a small loaf of bread. It is located in the center of Quito and is one of its most visited attractions. From there you can admire the layout of the city and its historic center. El Panecillo is crowned by the large aluminum sculpture of the Virgin of Quito, created in 1975. It is made up of 7,400 numbered pieces, assembled like a jigsaw puzzle. According to the original description, it is one of the largest aluminum works in the world and ranks 58th among the tallest sculptures and images, even surpassing Brazil's Christ the Redeemer. Return to the hotel."
+          }
+        ],
+        "alojamiento": "Hotel Wyndham Garden (mid-range category)",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 3,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "School exchange, day 2 / half-day museum visit",
+            "texto": "In the morning, students will take part in activities at a secondary school. This day we will learn about local culture, history and customs through museums. We will visit the Central Bank Museum, which exhibits archaeological finds, ceramics, colonial objects and works of art from the republican and contemporary periods. Among its most outstanding pieces is the Golden Sun of the La Tolita culture, a symbol of the Central Bank of Ecuador, as well as works by Legarda, Caspicara and Samaniego. Afterwards we will visit the Capilla del Hombre, the great project created by the Ibero-American painter Oswaldo Guayasamín. This space invites reflection on history from a Latin American perspective, from Mexico to Patagonia, and from ancient cultures to contemporary mestizaje. It is a world reference point for looking at the past and thinking about the future. Return to the hotel."
+          }
+        ],
+        "alojamiento": "Hotel Wyndham Garden",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 4,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "School exchange, day 3 / Mitad del Mundo and indigenous communities",
+            "texto": "In the morning, students will take part in school activities. In the afternoon we will visit Mitad del Mundo. There they can observe the Pululahua volcano crater, one of the few inhabited craters on the planet, located within an important geobotanical reserve. Afterwards they will tour the complex of the official monument to the equator line, where they can take photos with one foot in each hemisphere. Next, they will visit the Museo Intiñan, where they can carry out various experiments related to the equator line and the forces acting in both hemispheres. The order of activities may vary depending on the weather. If you would like a special equator stamp in your passport, don't forget to bring it. Return to the hotel."
+          }
+        ],
+        "alojamiento": "Hotel Wyndham Garden",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 5,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Otavalo / market / woodworking workshop / community accommodation",
+            "texto": "After breakfast we will begin a full-day excursion. The trip to Otavalo takes about two and a half hours. On the way we will stop in Cayambe to try the delicious sponge cakes, dulce de leche and queso de hoja. Upon arriving in Otavalo we will visit local workshops where we can observe weaving and the making of musical instruments, the Peguche waterfall and the Otavalo craft market, one of the largest in South America. After the usual tour, we will head to an indigenous community in Otavalo, where they will spend the night with a host family and learn about their way of life, customs and traditions."
+          }
+        ],
+        "alojamiento": "Community accommodation (mid-range / upscale category)",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 6,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Community activities / return to Quito",
+            "texto": "Today you will experience a typical day in the La Calera community. The children will be able to interact and, above all, learn through hands-on activities and enjoy a traditional community lunch. After breakfast, the students will take part in farm work, help with plowing with oxen and learn different cultivation techniques. Afterwards we will visit small community enterprises: a botanical garden, seed jewelry workshops, embroidery, weaving and handmade footwear. At the end of the activities we will enjoy a traditional lunch cooked over firewood at a restaurant run by women from the community, where we will taste dishes with cuy, the well-known Andean animal. Return to Quito."
+          }
+        ],
+        "alojamiento": "Hotel Wyndham Garden",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 7,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Excursion for one day to Parque Nacional Cotopaxi",
+            "texto": "After breakfast we will set out on a full-day excursion, a drive of about two hours to Parque Nacional Cotopaxi. The Cotopaxi volcano, 5,897 meters high, is one of the most beautiful in Ecuador. It is located in the eastern cordillera of the Andes, approximately 60 km south of Quito. At the foot of this impressive active volcano we will visit the Limpiopungo lagoon. We will walk through a landscape of chuquiraga plants up to about 4,200 meters of altitude, from where we can admire and photograph the volcano and the lagoon. We will then walk toward the José Rivas refuge, located at about 4,800 meters. This experience will allow us to enjoy the tranquility of the volcanic landscape and get closer to rural life in the Ecuadorian Andes. Return to Quito."
+          }
+        ],
+        "alojamiento": "Hotel Wyndham Garden",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 8,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Free day to explore the city",
+            "texto": "The group coordinator will gather the participants and give them a detailed explanation. They may carry out safe activities in Quito on their own. This will be your free time to explore the city."
+          }
+        ],
+        "alojamiento": "Hotel Wyndham Garden",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 9,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Tena, day 1 / jungle walk / Gran Cacique route: kapok trees and plants",
+            "texto": "medicinal plants. Today we will travel to the Ecuadorian Amazon, to the Tena area, located about four hours by road from Quito. On arrival, the guide will present six trails of different difficulty levels, with walks lasting between half an hour and four hours. These paths cross dense tropical forest, connect rivers and lagoons and pass through muddy terrain, where there is always the chance to observe the region's elusive wildlife. We will discover the secrets of this territory, its vegetation, the techniques used in biodynamic cultivation and the effects of some medicinal plants on other species. Each species has its own history and legacy. It will be a living visit, in which plants, fruits, flowers and animals follow their biological cycles. Optional activity: night walk, when the frogs' song announces the life that stirs in the forest at nightfall. Don't forget to bring a flashlight: we may observe nocturnal animals such as monkeys, owls, snakes, amphibians and caimans. It is also an excellent place to observe stars and constellations."
+          }
+        ],
+        "alojamiento": "Suchipakari Lodge",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 10,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Tena, day 2 / Umbini trail, Playa de los Monos, gold panning and visit to the",
+            "texto": "Kichwa community. Today we will get to know up close the way of life of an indigenous family and its connection to the forest. We will witness ceremonies that combine plants, crops, language and traditional practices. We will test our skill with the blowgun to find out whether we have the aptitude to become community leaders. In the Kichwa kitchen we will learn traditional recipes which, according to the program description, help strengthen the immune system. We believe sustainable tourism is possible and that each family develops its own enterprises. You will be able to take home natural souvenirs, such as handicrafts, utensils, ceramic pieces or balsa wood carvings."
+          }
+        ],
+        "alojamiento": "Suchipakari Lodge",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 11,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Tena, day 3 / making and tasting artisan chocolate / transfer to",
+            "texto": "Baños. This day will change the way you see chocolate. The experience begins with a visit to the cacao trees. During the tour of the fine aroma cacao plantations we will learn about tasting the fruit, planting, harvesting, careful fermentation and drying. We will learn to make and taste chocolate and learn about its natural benefits for the body, according to the program's explanation. At the end of the visit we will travel to the city of Baños."
+          }
+        ],
+        "alojamiento": "Hotel Samari",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 12,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Baños / waterfalls / transfer to Riobamba",
+            "texto": "This morning you will have more time to rest and enjoy a delicious breakfast. Afterwards we will get in the vehicle to explore the waterfalls around Baños. We will begin with the Pailón del Diablo, one of the most famous waterfalls in the region, known for its size and the force of its waters. The trail allows you to approach the upper part of the waterfall, from where the views are impressive. Then we will visit the Columpio del Fin del Mundo, where you can take extraordinary photographs and enjoy panoramic views. Located on top of a hill in the valley, it gives the sensation of swinging on the edge of the world. Afterwards we will head to the city of Riobamba."
+          }
+        ],
+        "alojamiento": "Hostería La Andaluza",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 13,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Excursion for one day to Chimborazo / return to Quito",
+            "texto": "Chimborazo is a volcano and the highest mountain in Ecuador. Its summit is the point on the Earth's surface farthest from the center of the Earth, at 6,263.47 meters above sea level. We will make an immersive visit to the volcano and its interpretation center. We will also walk toward the snow zone while the guide shares information about vicuñas, alpacas, foxes and the elusive Andean bear. In the afternoon we will return to Quito."
+          }
+        ],
+        "alojamiento": "Hotel Wyndham Garden",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 14,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Free day to explore the city",
+            "texto": "The coordinator will gather the group and provide detailed explanations. You may carry out safe activities in Quito on your own. It is a free day to discover the city."
+          }
+        ],
+        "alojamiento": "Hotel Wyndham Garden",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 15,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Galápagos, day 1 / upper Santa Cruz and Charles Darwin Station",
+            "texto": "Upon arriving at Baltra we will begin the journey to Puerto Ayora, traveling by pickup truck or bus up to the highlands of Santa Cruz. During a walk we will get to know the natural habitat of endemic species such as giant tortoises, finches and pájaros brujos, as well as singular and abundant vegetation. We will have lunch at a local restaurant. After an unforgettable encounter with Galápagos tortoises we will visit the Charles Darwin Station. This center houses tortoises ranging in size from about three inches, in the case of newborns, to four feet. Different subspecies live there; some older tortoises are accustomed to people and poke their heads out for photos. The young remain under care until about four years of age, when they are strong enough to survive on their own. You will also receive an interesting explanation of Darwin's theory of evolution. Return to the hotel."
+          }
+        ],
+        "alojamiento": "Hotel Ikala",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 16,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Galápagos, day 2 / Isabela and Tintoreras islet / free bicycle tour",
+            "texto": "The day begins at Gus Angermeyer dock, where we will board a fast boat to Isabela. The trip lasts about three hours and can be rough; it is advisable to bring seasickness medication and a waterproof jacket. Upon arrival, our team will accompany you to the hotel. Afterwards we will visit Tintoreras islet, one of Isabela's most attractive spots. There you can see sea lions, marine iguanas, blue-footed boobies, Sally Lightfoot crabs, green sea turtles, pelicans and Galápagos penguins. It is also one of the main breeding areas for marine iguanas and an excellent place to observe them up close. After walking around the islet, we will return to the boat to snorkel in nearby waters. Swimming among colorful fish, starfish, sea urchins, rays, sharks and sea lions will be one of the highlights of the trip. In the afternoon you can explore the town freely on bicycles reserved in advance. An ideal activity for those who enjoy adventure!"
+          }
+        ],
+        "alojamiento": "Hotel Ikala",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 17,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Galápagos, day 3 / snorkeling at Los Túneles / free afternoon",
+            "texto": "The trip to Los Túneles takes about an hour and a half to two hours. Once there, the fast boat will cruise through various points inside and around the lava tunnels. You will have the opportunity to take a short walk to observe the landscape and local wildlife. A box lunch will be served on board. The excursion lasts about five hours and includes snorkeling equipment. Our guide will pick you up and take you back to the hotel. Upon arrival you will have the afternoon free to enjoy the rest of the day."
+          }
+        ],
+        "alojamiento": "Hotel Isamar",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 18,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Galápagos, day 4 / hike to the Sierra Negra volcano",
+            "texto": "Early in the morning, at about 7:00, after breakfast, we will visit the Sierra Negra volcano. Located 13 miles from Puerto Villamil, it has, according to the original program, the second largest volcanic crater in the world, about six miles wide and 300 feet deep. To reach this impressive place we will travel about 45 minutes by bus to Galápagos National Park and then begin the hike to the volcano. The hike will last about four hours. We will start at about 870 meters of altitude and reach 1,040 meters at the top of the crater. Before returning to the hotel we will stop for lunch."
+          }
+        ],
+        "alojamiento": "Hotel Isamar",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 19,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Galápagos, day 5 / navigation to Santa Cruz",
+            "texto": "Free morning. In the afternoon we will travel to Santa Cruz. Check-in at the accommodation and dinner."
+          }
+        ],
+        "alojamiento": "Hotel Ikala",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 20,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Galápagos, day 6 / one-day excursion to another island",
+            "texto": "Get ready today for a new adventure! Transfer to the dock to begin a fantastic full-day excursion to an uninhabited island: Seymour Norte / Floreana / Bartolomé / Plazas and Santa Fe. The destination will be determined by the trip dates."
+          }
+        ],
+        "alojamiento": "Hotel Ikala",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 21,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Galápagos, day 7 / Baltra airport / return to Quito",
+            "texto": "Early in the morning you will leave the hotel to begin the return to Baltra. You will reach the dock and take a fast boat to Baltra to head to the airport, where you will board your flight. Return flight to Quito and transfer to the hotel."
+          }
+        ],
+        "alojamiento": "Hotel Wyndham Garden",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 22,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Departure on international flight",
+            "texto": "See you soon, Ecuador! On-time transfer to the airport to take the flight home."
+          }
+        ],
+        "alojamiento": null,
+        "comidas": "breakfast / — / —"
+      }
+    }
+  ]
+}

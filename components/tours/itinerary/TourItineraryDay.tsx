@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
+import { Compass } from 'lucide-react';
 import { TourItineraryChips, type ItineraryChip } from './TourItineraryChips';
 
 export interface TourItineraryDayProps {
@@ -80,20 +81,24 @@ export function TourItineraryDay({
         <TourItineraryChips items={chips} />
       </div>
 
-      {/* Miniatura: 4:3 en móvil; en escritorio ocupa la altura del bloque de texto (grid stretch) */}
-      {image && (
-        <div
-          className={`relative mt-5 md:mt-0 aspect-[4/3] md:aspect-auto md:self-stretch md:min-h-56 w-[17.5rem] max-w-full overflow-hidden rounded-2xl border border-zinc-200/80 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 md:row-start-1 md:mx-auto ${imageColumn}`}
-        >
+      {/* La imagen conserva su proporción y no se estira para igualar la altura del texto. */}
+      <div className={`relative mt-5 w-[17.5rem] max-w-full self-start overflow-hidden rounded-2xl border border-zinc-200/80 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 md:row-start-1 md:mx-auto md:mt-0 md:self-center ${imageColumn}`}>
+        {image ? (
           <Image
             src={image}
             alt={title}
-            fill
-            sizes="280px"
-            className="object-cover"
+            width={image.includes('/9-16/') || image.includes('-9-16') ? 900 : image.includes('4-3') ? 1200 : 1600}
+            height={image.includes('/9-16/') || image.includes('-9-16') ? 1600 : 900}
+            sizes="(min-width: 768px) 280px, 100vw"
+            className="block h-auto w-full object-contain"
           />
-        </div>
-      )}
+        ) : (
+          <div className="flex min-h-40 flex-col items-center justify-center gap-3 px-5 py-8 text-center text-emerald-700 dark:text-emerald-400">
+            <Compass className="h-8 w-8" aria-hidden="true" />
+            <span className="text-[10px] font-bold uppercase tracking-wider">{title}</span>
+          </div>
+        )}
+      </div>
     </li>
   );
 }

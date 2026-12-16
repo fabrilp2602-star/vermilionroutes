@@ -1,0 +1,119 @@
+{
+  "id": "economico",
+  "archivo": "economico",
+  "precioUSD": 11800,
+  "nombre": {
+    "es": "Económico",
+    "zh": "经济"
+  },
+  "terminoChino": "经济",
+  "tagline": {
+    "es": "Alojamiento cómodo en todas las etapas, con programa terrestre completo en las islas Galápagos.",
+    "zh": "全程舒适住宿，加拉帕戈斯7日陆上深度探索，不含游轮。"
+  },
+  "resumen": {
+    "es": "Wyndham Garden y Sangay, con programa terrestre de 7 días en Galápagos. Sin crucero.",
+    "zh": "Wyndham Garden酒店与Sangay酒店，加拉帕戈斯为7日陆上行程，不含游轮。"
+  },
+  "crucero": null,
+  "hoteles": [
+    "Wyndham Garden",
+    "Sangay",
+    "La Andaluza",
+    "Ikala o similar",
+    "Suchipakari"
+  ],
+  "incluidos": {
+    "es": {
+      "continental": [
+        "Alojamiento en habitaciones dobles o triples.",
+        "Transporte privado durante el recorrido, con conductor hispanohablante.",
+        "Guía de habla inglesa.",
+        "Comidas indicadas en el itinerario.",
+        "Actividades y excursiones indicadas.",
+        "Impuestos hoteleros."
+      ],
+      "galapagos": [
+        "Boletos aéreos Quito–Galápagos–Quito.",
+        "Todos los traslados entre aeropuertos y embarcaciones.",
+        "Programa terrestre de 7 días: habitación doble/twin, comidas indicadas (desayuno, almuerzo o lunch box en actividades al aire libre), traslados al aeropuerto y lancha pública o compartida, guía naturalista de habla inglesa, actividades y tours indicados."
+      ],
+      "amazonia": [
+        "Traslados Quito–Tena–Quito.",
+        "Una noche en Suchipakari Lodge, habitación doble/triple.",
+        "Todas las comidas indicadas, guía naturalista bilingüe (inglés/español), actividades y visitas según el programa."
+      ]
+    },
+    "zh": {
+      "continental": [
+        "双人间住宿/三人间住宿",
+        "全程由会说西班牙语的司机提供私人交通服务",
+        "英语导游",
+        "行程中所列的膳食",
+        "行程中所列的活动和旅游",
+        "酒店税"
+      ],
+      "galapagos": [
+        "基多–加拉帕戈斯–基多机票",
+        "所有机场/邮轮接送",
+        "加拉帕戈斯7天陆上包含项目：双人间/双床间住宿；行程中提到的膳食（早餐、午餐或户外活动的盒饭）；机场接送及公共快艇/共享服务；讲英语的博物学家指南；行程中所列的活动和旅游"
+      ],
+      "amazonia": [
+        "基多–特纳–基多接送",
+        "入住Suchipakari Lodge双人间/三人间",
+        "根据行程安排的所有餐点",
+        "博物学家双语指南（英语/西班牙语）",
+        "根据行程安排的活动和参观"
+      ]
+    }
+  },
+  "excluidos": {
+    "es": {
+      "continental": [
+        "Comidas no indicadas, bebidas adicionales y alcohólicas.",
+        "Actividades no especificadas, gastos personales y propinas.",
+        "Entradas a museos y actividades enumeradas."
+      ],
+      "galapagos": [
+        "Entrada al Parque Nacional Galápagos: USD 100 por persona.",
+        "Tarjeta de tránsito: USD 20 por persona.",
+        "Comidas no indicadas, actividades no especificadas, refrescos y bebidas alcohólicas.",
+        "Seguro de viaje y de salud (recomendado). Propinas y gastos personales."
+      ],
+      "amazonia": [
+        "Comidas no indicadas, actividades no especificadas, gastos personales y propinas.",
+        "Botas de caucho de talla superior a US 43.",
+        "Equipo personal: linterna, impermeable, etc."
+      ]
+    },
+    "zh": {
+      "continental": [
+        "行程中未列餐点",
+        "额外的饮料，酒精饮料",
+        "行程中未列出的活动",
+        "个人支出",
+        "小费",
+        "博物馆、列出的活动入场费"
+      ],
+      "galapagos": [
+        "加拉帕戈斯国家公园入场费每人 USD 100",
+        "交通卡每人 USD 20",
+        "行程中未列餐点；行程中未列出的活动",
+        "软饮料和酒精饮料",
+        "旅游和健康保险（推荐）",
+        "小费和个人开支"
+      ],
+      "amazonia": [
+        "行程中未列餐点；行程中未列出的活动",
+        "个人开支；小费",
+        "43 US 码以上的橡胶靴",
+        "个人装备：手电筒、雨衣等"
+      ]
+    }
+  },
+  "notasPendientes": [
+    "Fechas: el programa económico empieza el 25/07/2023 (los otros dos el 21/07/2023).",
+    "El zh económico menciona «银河游轮潜水服» en exclusiones de Galápagos, aunque el programa no incluye crucero; no se reproduce y queda pendiente de confirmar.",
+    "Día 15 a 21: la versión zh describe Galápagos día a día con Ikala o similar; coincide con el ES."
+  ]
+}

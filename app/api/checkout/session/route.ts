@@ -2,8 +2,13 @@ import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { withValidation } from '@/lib/apiHandler';
 import { checkoutSchema } from '@/lib/validation';
+import { requireAdmin } from '@/lib/adminAuth';
 
+// Solo el admin genera enlaces de pago con montos libres. Sin sesion de admin no se crea ninguna sesion de cobro.
 export const POST = withValidation(checkoutSchema, async (request, _ctx, data) => {
+  const admin = await requireAdmin(request);
+  if ('response' in admin) return admin.response;
+
   const {
     tourId,
     tourTitle,

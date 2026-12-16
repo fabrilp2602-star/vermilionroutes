@@ -1,0 +1,554 @@
+[
+  {
+    "day": 1,
+    "date": "21/07/2023",
+    "es": {
+      "bloques": [
+        {
+          "titulo": "Llegada a Quito / recepción y traslado",
+          "texto": "¡Bienvenidos a Ecuador! Llegada al Aeropuerto Internacional Mariscal Sucre, en Tababela, Quito. Nuestro amable conductor los esperará en llegadas internacionales con un letrero de identificación del grupo y los trasladará al hotel. Tiempo para descansar antes de iniciar la aventura."
+        }
+      ],
+      "alojamiento": "Hotel Dann Carlton",
+      "comidas": "— / — / cena"
+    },
+    "zh": {
+      "bloques": [
+        {
+          "titulo": "抵达基多（Quito）/机场接机/送往住处",
+          "texto": "欢迎来到厄瓜多尔！今天您将抵达塔巴贝拉（Tababela）地区的基多（Quito）的苏克雷元帅国 际机场（Sucre InternationalAirport）。 我们友善的司机将在国际到达处等候您，并举着识别团体的标志。您将被送到您在基多的酒 店。请花些时间休息一下，准备好开始厄瓜多尔的冒险吧！"
+        }
+      ],
+      "alojamiento": "丹·卡尔顿酒店 Hotel Dann Carlton",
+      "comidas": "-/-/晚餐"
+    }
+  },
+  {
+    "day": 2,
+    "date": "22/07/2023",
+    "es": {
+      "bloques": [
+        {
+          "titulo": "Otavalo / mercado / talleres / comunidad",
+          "texto": "Después del desayuno, excursión de día completo con un trayecto de 2,5 horas a Otavalo. Parada en Cayambe para degustar bizcochos con dulce de leche y queso de hoja. En Otavalo visitaremos talleres locales para observar tejidos y fabricación de instrumentos, la cascada de Peguche y el mercado artesanal, uno de los mayores de Sudamérica. Al terminar, traslado a una comunidad indígena de Otavalo para pasar la noche con una familia anfitriona y conocer su vida, costumbres y tradiciones."
+        }
+      ],
+      "alojamiento": "comunidad (categoría media)",
+      "comidas": "desayuno / almuerzo / cena"
+    },
+    "zh": {
+      "bloques": [
+        {
+          "titulo": "奥塔瓦洛（Otavalo）之旅/市场/参观木匠工坊/居住在社区",
+          "texto": "早餐后 ，您将 开始全天游 览，驱车 2.5 小 时到 达奥 塔 瓦洛（Otavalo ） 市。 前往 奥塔 瓦 洛 （Otavalo）的途中，您将在Cayambe 停留，在那里您可以品尝到美味的“Bizchochos”以及“Dulce deleche”和“QuesoHoja”。 抵达奥塔瓦洛（Otavalo）后，我们将参观迷人的当地作坊，观看编织和制作乐器，Peguche 瀑布，和探索奥塔瓦洛（Otavalo）的工匠市场——南美洲最大的手工艺品市场之一。 在常规的一日游之后，您将被转移到奥塔瓦洛（Otavalo）的土著社区，您将在寄宿家庭度过夜 晚，了解他们的生活方式、习俗和传统。"
+        }
+      ],
+      "alojamiento": "社区（中档）/（奢华）",
+      "comidas": "早餐/午餐/晚餐"
+    }
+  },
+  {
+    "day": 3,
+    "date": "23/07/2023",
+    "es": {
+      "bloques": [
+        {
+          "titulo": "Comunidad La Calera / regreso a Quito",
+          "texto": "Viviremos una jornada típica en la comunidad La Calera, donde los estudiantes interactuarán y aprenderán mediante actividades prácticas. Después del desayuno participarán en labores de arado con bueyes y conocerán técnicas de cultivo. Visitaremos pequeños emprendimientos: jardín botánico, joyería de semillas, talleres de bordado, tejido y calzado artesanal. Almuerzo tradicional preparado a leña por mujeres de la comunidad, con degustación de cuy. Regreso a Quito."
+        }
+      ],
+      "alojamiento": "Hotel Dann Carlton",
+      "comidas": "desayuno / almuerzo / cena"
+    },
+    "zh": {
+      "bloques": [
+        {
+          "titulo": "社区活动/返回基多（Quito）",
+          "texto": "今天您将体验La Calera 社区典型的一天，孩子们可以在这里互动，最重要的是在实地活动中 学习，了解不同的冒险，并在社区内品尝经典的、精致的当地午餐。 早餐后，孩子们将参与耕地。参与者将提供帮助并成为牛耕活动中的一部分，然后学习一些耕 作方式。 在展示“耕作”后，我们将继续参观不同的小型商业项目，比如植物园，用种子制作的珠宝首饰， 刺绣工坊，编织车间和手工鞋匠铺。 经过一天的活动后，我们将在由社区女性经营的餐厅享用典型的柴火午餐，我们将品尝著名的 安第斯动物“Cuy”（豚鼠）的某些部分。 返回基多（Quito）。"
+        }
+      ],
+      "alojamiento": "丹·卡尔顿酒店 Hotel Dann Carlton",
+      "comidas": "早餐/午餐/晚餐"
+    }
+  },
+  {
+    "day": 4,
+    "date": "24/07/2023",
+    "es": {
+      "bloques": [
+        {
+          "titulo": "Intercambio escolar / centro colonial",
+          "texto": "Por la mañana, actividades de intercambio en un colegio de secundaria. Después del almuerzo local, recorrido por el Quito colonial, capital fundada en 1534 sobre los vestigios de una ciudad inca y declarada Patrimonio Mundial por la UNESCO en 1978. Visitas a la Basílica del Voto Nacional, Plaza Grande, iglesia de La Compañía, plaza de San Francisco (leyenda de Cantuña) y La Ronda."
+        },
+        {
+          "titulo": "Continuación: El Panecillo",
+          "texto": "El Panecillo es una elevación natural de unos 3.000 metros sobre el nivel del mar, situada en el centro de Quito. Desde aquí se contempla la disposición urbana de la capital y su centro histórico. En la cima se encuentra la monumental Virgen de Quito, escultura de aluminio realizada en 1975 y ensamblada con 7.400 piezas numeradas, como un rompecabezas. Regreso al hotel."
+        }
+      ],
+      "alojamiento": "Hotel Dann Carlton",
+      "comidas": "desayuno / almuerzo / cena"
+    },
+    "zh": {
+      "bloques": [
+        {
+          "titulo": "高中校园交流第1 天/基多殖民地/教堂/面包山半日游",
+          "texto": "今天早上孩子们将前往高中校园进行活动。 当地午餐后，您将在基多殖民区进行半日游。基多是厄瓜多尔的首都，它成立于1534 年，位 于一座印加城市的废墟之上。1978 年，因其保存完好的南美历史中心而被联合国教科文组织列为世 界文化遗产。这次旅行将带您深入了解基多，这个拥有一些最美丽和历史悠久景色的地方，例如： 国家誓言大教堂（Basílica del Voto Nacional） – 大广场（Plaza Grande） – 耶稣陪伴教堂（La Compañia church） – 圣弗朗西斯广场（San Francisco Plaza），您将在那里聆听 Cantuña 的传 奇 – LaRonda。 面包山（El Panecillo）是海拔3000 米的天然山脉，因形似小面包而的名。它位于基多中心。 它是该市访问量最大的景点之一。由于其位置，它已经成为城市最重要的自然景点，您可以从这里 欣赏首都的城市布局，从它的历史中心（大广场）向南美两端。 面包山（ElPanecillo）目前由1975 年创作的“基多圣母”的巨型铝制雕像加冕。“基多圣母”由七 千四百个片组成，每一个片都有编号，因此可以像拼图一样拼在一起；这是全世界铝制品的最高杰 作，在世界上最高的雕塑/图像中排名第58 为，甚至比巴西的救主基督像还要高。 返回酒店。"
+        }
+      ],
+      "alojamiento": "丹·卡尔顿酒店 Hotel DannCarlton",
+      "comidas": "早餐/午餐/晚餐"
+    }
+  },
+  {
+    "day": 5,
+    "date": "25/07/2023",
+    "es": {
+      "bloques": [
+        {
+          "titulo": "Intercambio escolar / visita a museos",
+          "texto": "Por la mañana, actividades de intercambio escolar. La jornada permitirá conocer la cultura, la historia y las costumbres a través de museos. Visitaremos el Museo del Banco Central, con piezas arqueológicas, cerámicas, objetos coloniales y arte republicano y contemporáneo. Entre sus obras destaca el Sol de Oro de la cultura La Tolita, símbolo del Banco Central del Ecuador, así como trabajos de Legarda, Caspicara y Samaniego. Continuaremos a la Capilla del Hombre, proyecto del pintor iberoamericano Oswaldo Guayasamín, un espacio para reflexionar sobre la historia de América Latina, desde México hasta la Patagonia y desde las culturas antiguas hasta el mestizaje contemporáneo. Regreso al hotel."
+        }
+      ],
+      "alojamiento": "Hotel Dann Carlton",
+      "comidas": "desayuno / almuerzo / cena"
+    },
+    "zh": {
+      "bloques": [
+        {
+          "titulo": "高中校园交流第2 天/博物馆半日游",
+          "texto": "今天早上孩子们将前往高中校园进行活动。 这一天，我们将从博物馆角度了解文化、历史和生活习俗。 我们将参观中央银行博物馆（MuseoBanco Central），该馆展示以下展品：出土文物、陶瓷、 殖民地物品、共和国时代与当代艺术品。博物馆有许多引人注目的作品，如：黄金太阳（Solde Oro），属于托利塔文化，是厄瓜多尔中央银行的象征；还有Legarda、Caspicara 和Samaniego 的艺术作品。 随后，我们参观Capilladel Hombre 博物馆，这是由“伊比利亚美洲画家”OswaldoGuayasamin 创建的为大项目。这是一个从拉丁美洲的角度来思考历史的地方，从墨西哥到巴塔哥尼亚；从古代 文化到当代的异族通婚。这是一个面向全世界的参考点，让我们回顾过去和展望未来。 返回酒店。"
+        }
+      ],
+      "alojamiento": "丹·卡尔顿酒店 Hotel DannCarlton",
+      "comidas": "早餐/午餐/晚餐"
+    }
+  },
+  {
+    "day": 6,
+    "date": "26/07/2023",
+    "es": {
+      "bloques": [
+        {
+          "titulo": "Intercambio escolar / Mitad del Mundo",
+          "texto": "Por la mañana, intercambio escolar. Por la tarde, visita a la Mitad del Mundo. Observaremos el cráter de Pululahua, uno de los pocos cráteres habitados del planeta y parte de una importante reserva geobotánica. En el complejo del monumento oficial a la línea ecuatorial se pueden tomar fotografías con un pie en cada hemisferio."
+        },
+        {
+          "titulo": "Continuación: Museo Intiñan",
+          "texto": "Visitaremos el Museo Intiñan, donde se realizan experimentos relacionados con los dos hemisferios. El orden de las actividades podrá variar según las condiciones meteorológicas. Si desea obtener un sello ecuatorial especial en su pasaporte, recuerde llevarlo. Regreso al hotel."
+        }
+      ],
+      "alojamiento": "Hotel Dann Carlton",
+      "comidas": "desayuno / almuerzo / cena"
+    },
+    "zh": {
+      "bloques": [
+        {
+          "titulo": "高中校园交流第3 天/赤道纪念碑及印第安部落半日游",
+          "texto": "今天早上孩子们将前往高中校园进行活动。 午 后 ， 我 们 将 带 您 前 往 赤 道 纪 念 碑 （Mitad del Mundo ） ， 您 将 在 那 里 观 察 到 普 鲁 拉 瓦 （Pululahua）火山口，它是世界上为数不多的有人居住的火山口之一，位于该国最重要的地理植物 保护区之一，然后您将参观这个建筑群，在这里您可以找到官方的赤道纪念碑，可以用一只脚在每 个半球拍出完美的照片。 然后您将参观 Intiñan 博物馆，在那里您可以进行不同的实验，让您感受到两个半 球运作的力量。根据天气，活动顺序可能会改变。 如果您想在护照上贴上特殊的赤道章，请不要忘记带上您的护照。 返回酒店。"
+        }
+      ],
+      "alojamiento": "丹·卡尔顿酒店 Hotel Dann Carlton",
+      "comidas": "早餐/午餐/晚餐"
+    }
+  },
+  {
+    "day": 7,
+    "date": "27/07/2023",
+    "es": {
+      "bloques": [
+        {
+          "titulo": "Tena, día 1 / caminata por la selva / ruta Gran Cacique",
+          "texto": "Traslado hacia la selva amazónica, en la región de Tena, a unas cuatro horas de Quito. A la llegada, el guía propondrá seis senderos de distintas dificultades, con caminatas de entre media hora y cuatro horas. Las rutas atraviesan bosque húmedo denso, caminos fangosos y zonas próximas a ríos o lagunas, en busca de la fauna esquiva del lugar. Descubriremos secretos del entorno natural, sus métodos de cultivo biodinámico y la relación entre especies y plantas medicinales. Cada especie tiene su historia y su ciclo biológico; observaremos frutas, plantas, flores y, con suerte, animales silvestres. Actividad opcional: caminata nocturna para escuchar el «concierto» de ranas y descubrir la vida del bosque al anochecer. Lleve linterna para observar posibles animales nocturnos —monos, búhos, serpientes, anfibios y caimanes— y el cielo estrellado."
+        }
+      ],
+      "alojamiento": "Suchipakari",
+      "comidas": "desayuno / almuerzo / cena"
+    },
+    "zh": {
+      "bloques": [
+        {
+          "titulo": "特纳（Tena）第1 天 - 丛林漫步/Gran Cacique 路线：木棉及药用植物",
+          "texto": "今天我们将前往亚马逊雨林，前往距离基多（Quito）4 小时车程的特纳地区。 抵达后，您的导游会带您走6 条小径（难度不同），这些小径可能持续半小时到四小时不等， 蜿蜒穿过连接河流或湖泊的茂密超市的雨林，穿过泥泞的道路，总是能寻找到这个地方行踪不定的 动物群。 探索这片土地的秘密，它的风格，我们的生物动力作物中使用的方法，一些药用植物对其他植 物的影响。每个物种都有它的历史和传承。一场生动的游览，在那里每年由很多物种，水果、植物、 花卉甚至野生动物都遵循着它们自己的生物循环而不断演变着。 可选项： 夜晚漫步——青蛙演唱会宣告着，森林在黑暗中孕育着新生命。 不要忘记带上手电筒，因为在那里我们可以观察到很多夜行动物：如猴子、猫头鹰、蛇、两栖 动物以及短吻鳄。这里也是观察星星和星座的好地方。"
+        }
+      ],
+      "alojamiento": "苏奇帕卡里Suchipakari",
+      "comidas": "早餐/午餐/晚餐"
+    }
+  },
+  {
+    "day": 8,
+    "date": "28/07/2023",
+    "es": {
+      "bloques": [
+        {
+          "titulo": "Tena, día 2 / sendero Umbini / playa de los Monos",
+          "texto": "Conoceremos de cerca el modo de vida de una familia indígena y su vínculo con el bosque. Observaremos rituales que integran plantas, cultivos, lengua y prácticas tradicionales. Probaremos la técnica de la cerbatana y descubriremos si tenemos aptitudes para ser líderes de la comunidad. En la cocina kichwa conoceremos recetas tradicionales que, según la comunidad, contribuyen al bienestar y al sistema inmunitario. La experiencia fomenta el turismo sostenible y apoya emprendimientos familiares. Será posible adquirir recuerdos naturales, artesanías, utensilios, cerámica y tallas en madera de balsa. El programa incluye además búsqueda de oro y visita a la comunidad kichwa, según el título del itinerario."
+        }
+      ],
+      "alojamiento": "Suchipakari",
+      "comidas": "desayuno / almuerzo / cena"
+    },
+    "zh": {
+      "bloques": [
+        {
+          "titulo": "特纳（Tena）第2 天 -Umbini 小径和猴子海滩/淘金/参观Kichuwa",
+          "texto": "今天我们将最零距离地体验并学习土著家庭的生活方式，以及他们与森领的联结。并且见证他 们用植物、农作物、语言和炼金术所结合的仪式。 测试您使用吹箭枪或者称为“Cerbatana”的技术，我们会知道您是否适合成为部落的首领。 Kichuwa 厨房：当您带着增强免疫系统的食谱回家后，您会充满惊喜。 我们坚信可持续的旅行是可实现的，每个家庭都有不同的事业。您将会获得天然的纪念品，例 如：工艺品、器皿、陶瓷或木筏雕刻件。"
+        }
+      ],
+      "alojamiento": "苏奇帕卡里Suchipakari",
+      "comidas": "早餐/午餐/晚餐"
+    }
+  },
+  {
+    "day": 9,
+    "date": "29/07/2023",
+    "es": {
+      "bloques": [
+        {
+          "titulo": "Tena, día 3 / chocolate artesanal / Baños",
+          "texto": "Una experiencia para descubrir el cacao desde el árbol hasta el chocolate. Durante el recorrido agrícola del cacao fino de aroma probaremos el fruto y conoceremos la siembra, la cosecha, la fermentación cuidadosa y el secado. Finalizaremos aprendiendo a elaborar y degustar chocolate, con una explicación de sus beneficios naturales. Después del recorrido, traslado a Baños."
+        }
+      ],
+      "alojamiento": "Hotel Samari",
+      "comidas": "desayuno / almuerzo / cena"
+    },
+    "zh": {
+      "bloques": [
+        {
+          "titulo": "特纳（Tena）第3 天 - 手工巧克力的制作与品尝/前往巴尼奥斯（Baños）",
+          "texto": "这一天，将让您对巧克力有不同的看法。这种体验始于可可树之旅。在我们的“芬芳”可可农业 之旅中体验：品尝果实、播种、收获、精心发酵以及干燥的过程。当然，我们将会在学习巧克力的 制作和品尝，其中包括对食用巧克力对人体的天然益处中结束这一旅程。 巧克力之旅结束后，我们将前往巴尼奥斯（Baños）小镇。"
+        }
+      ],
+      "alojamiento": "萨玛丽酒店Hotel Samari",
+      "comidas": "早餐/午餐/晚餐"
+    }
+  },
+  {
+    "day": 10,
+    "date": "30/07/2023",
+    "es": {
+      "bloques": [
+        {
+          "titulo": "Baños / cascadas / camino a Chimborazo",
+          "texto": "Mañana tranquila para relajarse y desayunar. Después recorreremos las cascadas cercanas a Baños. Comenzaremos por el Pailón del Diablo, una de las cascadas más conocidas, grandes y caudalosas de la región. El sendero permite aproximarse a su parte superior y admirar las impresionantes vistas de la caída de agua."
+        },
+        {
+          "titulo": "Continuación: Columpio del Fin del Mundo",
+          "texto": "Visitaremos el famoso Columpio del Fin del Mundo, situado en lo alto de una colina del valle, para disfrutar de vistas panorámicas y tomar fotografías que dan la sensación de balancearse sobre el borde del mundo. Posteriormente nos dirigiremos a Riobamba."
+        }
+      ],
+      "alojamiento": "Hostería La Andaluza",
+      "comidas": "desayuno / almuerzo / cena"
+    },
+    "zh": {
+      "bloques": [
+        {
+          "titulo": "巴尼奥斯（Baños）/瀑布小镇/前往钦博拉索（Chimborazo）",
+          "texto": "今天早上，您将有更多时间放松并享用美味的早餐。 然后您将上车，开始探索巴尼奥斯（Baños）附近的所有瀑布。 您将从参观Pailon del diablo（魔鬼的大锅）开始，这无疑是该地区最著名的。它是最大的， 也是水压最强的。小径带您尽可能靠近瀑布的上部，下面的景色令人印象深刻！ 然后，您将参观“世界尽头的秋千”，在那里您可以拍摄到最令人惊叹的照片，并欣赏全景。这 个秋千位于山谷中最大的山丘之一的山顶，从这里的景色让您在任何相机上看起来都仿佛真的在世 界的边缘荡秋千。 然后，您将前往里奥班巴（Riobamba）市。"
+        }
+      ],
+      "alojamiento": "安达鲁西亚酒店Hoteria La Andaluza",
+      "comidas": "早餐/午餐/晚餐"
+    }
+  },
+  {
+    "day": 11,
+    "date": "31/07/2023",
+    "es": {
+      "bloques": [
+        {
+          "titulo": "Excursión a Chimborazo / regreso a Quito",
+          "texto": "El Chimborazo es el volcán y la montaña más alta del Ecuador; su cumbre, a 6.263,47 metros de altitud, es el punto de la superficie terrestre más alejado del centro de la Tierra. Realizaremos una visita inmersiva al volcán y su centro de interpretación. Caminaremos hacia la zona de nieve y el guía compartirá información sobre vicuñas, alpacas, zorros y el esquivo oso andino. Por la tarde regresaremos a Quito."
+        }
+      ],
+      "alojamiento": "Hotel Dann Carlton",
+      "comidas": "desayuno / almuerzo / cena"
+    },
+    "zh": {
+      "bloques": [
+        {
+          "titulo": "钦博拉索（Chimborazo）1 日游/返回基多（Quito）",
+          "texto": "钦博拉索（Chimborazo）是厄瓜多尔的火山和最高的山峰，其山顶是地球上距离地心最远的地 点，海拔6263.47 米。 这是对火山、解说中心的沉浸式参观。我们还将徒步到雪线，导游会分享有关骆马、羊驼、狐 狸和难以捉摸的安第斯熊的相关知识。 下午，我们将返回基多（Quito）。"
+        }
+      ],
+      "alojamiento": "丹·卡尔顿酒店 Hotel Dann Carlton",
+      "comidas": "早餐/午餐/晚餐"
+    }
+  },
+  {
+    "day": 12,
+    "date": "01/08/2023",
+    "es": {
+      "bloques": [
+        {
+          "titulo": "Jornada de trabajo social / tarde libre",
+          "texto": "Actividades a elección de los participantes."
+        }
+      ],
+      "alojamiento": "Hotel Dann Carlton",
+      "comidas": "desayuno / almuerzo / cena"
+    },
+    "zh": {
+      "bloques": [
+        {
+          "titulo": "社交工作日/下午自由活动",
+          "texto": "活动可自由选择。"
+        }
+      ],
+      "alojamiento": "丹·卡尔顿酒店 Hotel Dann Carlton",
+      "comidas": "早餐/午餐/晚餐"
+    }
+  },
+  {
+    "day": 13,
+    "date": "02/08/2023",
+    "es": {
+      "bloques": [
+        {
+          "titulo": "Parque Nacional Cotopaxi, día completo",
+          "texto": "Después del desayuno iniciaremos una excursión de día completo, con unas dos horas de viaje hasta el Parque Nacional Cotopaxi. El volcán Cotopaxi (5.897 m), uno de los más bellos del Ecuador, se encuentra en la cordillera Oriental de los Andes, a unos 60 km al sur de Quito. A los pies del volcán visitaremos la laguna de Limpiopungo y realizaremos una caminata por paisajes de chuquiraguas a unos 4.200 m de altitud, con oportunidades de fotografiar la laguna y el volcán. Después caminaremos hacia el refugio José Rivas, situado a unos 4.800 m. La excursión permitirá disfrutar de la tranquilidad del paisaje volcánico y conocer el ambiente rural andino. Regreso a Quito."
+        }
+      ],
+      "alojamiento": "Hotel Dann Carlton",
+      "comidas": "desayuno / almuerzo / cena"
+    },
+    "zh": {
+      "bloques": [
+        {
+          "titulo": "科托帕希（Cotopaxi）国家公园1 日游",
+          "texto": "早餐后，您将开始全天游览，驱车2 小时前往科托帕希（Cotopaxi）国家公园。科托帕希 （Cotopaxi）火山 (5897m) 是厄瓜多尔最美丽的火山之一。它位于厄瓜多尔安第斯山脉的东科迪勒 拉（Cordillera），基多以南 60 公里，到达这座奇妙的活火山脚下，我们将参观 Limpiopungo 泻湖， 通过迷人的徒步旅行将到达chuquirahuas 森林，海拔 4200 米，在这个地方我们可以欣赏风景并拍 摄火山和泻湖的照片。之后我们将徒步前往何塞-里瓦斯庇护所（Jose RivasRefuge）（4800 米）。 这将使我们有机会享受火山周围宁静的乡村，并沉浸在厄瓜多尔安第斯山脉的乡村生活中。 结束后，返回基多（Quito）。"
+        }
+      ],
+      "alojamiento": "丹·卡尔顿酒店 Hotel Dann Carlton",
+      "comidas": "早餐/午餐/晚餐"
+    }
+  },
+  {
+    "day": 14,
+    "date": "03/08/2023",
+    "es": {
+      "bloques": [
+        {
+          "titulo": "Día libre para descubrir la ciudad",
+          "texto": "El coordinador reunirá al grupo y explicará las opciones disponibles. Tiempo libre para explorar Quito por cuenta propia mediante actividades seguras."
+        }
+      ],
+      "alojamiento": "Hotel Dann Carlton",
+      "comidas": "desayuno / almuerzo / cena"
+    },
+    "zh": {
+      "bloques": [
+        {
+          "titulo": "探索城市的自由活动日",
+          "texto": "我们的领队将聚集大家，并向各位详细介绍。 您可以在基多（Quito）独自进行所有安全的活动。这是您的自由探索时间。"
+        }
+      ],
+      "alojamiento": "丹·卡尔顿酒店 Hotel Dann Carlton",
+      "comidas": "早餐/午餐/晚餐"
+    }
+  },
+  {
+    "day": 15,
+    "date": "04/08/2023",
+    "es": {
+      "bloques": [
+        {
+          "titulo": "Galápagos, día 1 / actividades ambientales y comunitarias",
+          "texto": "Por la mañana, traslado al aeropuerto de Quito y vuelo a las islas Galápagos, con llegada a San Cristóbal. Traslado al hotel en Puerto Baquerizo Moreno. Después participaremos en una conversación sobre medioambiente con una organización dedicada a la conservación de las islas."
+        }
+      ],
+      "alojamiento": "Hotel Ikala",
+      "comidas": "desayuno / almuerzo / cena"
+    },
+    "zh": {
+      "bloques": [
+        {
+          "titulo": "加拉帕戈斯群岛（Galapagos）第 1 天 - 环境和社区活动",
+          "texto": "加拉帕戈斯（Galapagos）群岛终于来啦～ 早晨，前往基多机场，搭乘航班启程前往加拉帕戈斯（Galapagos）群岛，抵达巴圣克里斯托 瓦尔（San Cristobal）岛。 抵达后，您将被送往巴克利所莫雷诺（BaquerizoMoreno）的酒店，然后，我们将与加拉帕戈 斯（Galapagos）群岛的保护组织进行环境讨论。"
+        }
+      ],
+      "alojamiento": "伊卡拉酒店Hotel Ikala",
+      "comidas": "早餐/午餐/晚餐"
+    }
+  },
+  {
+    "day": 16,
+    "date": "05/08/2023",
+    "es": {
+      "bloques": [
+        {
+          "titulo": "Crucero ECO Galaxy, día 1 / Baltra y Santa Cruz",
+          "texto": "Mañana: llegada al aeropuerto de Baltra, donde nos recibirá un guía naturalista del Parque Nacional Galápagos. Tarde: visita a la Estación Científica Charles Darwin, organización sin fines de lucro que colabora desde hace décadas con el Parque Nacional en la conservación de la biodiversidad de estas islas. Conoceremos proyectos de protección de especies nativas y eliminación de especies invasoras. Uno de los programas emblemáticos es la reproducción en cautiverio de tortugas gigantes. La visita se desarrolla principalmente al aire libre, entre bosques secos, cactus gigantes y plantas endémicas. Es un buen lugar para observar pinzones de Darwin, papamoscas y sinsontes."
+        }
+      ],
+      "alojamiento": "crucero ECO Galaxy",
+      "comidas": "desayuno / almuerzo / cena"
+    },
+    "zh": {
+      "bloques": [
+        {
+          "titulo": "加拉帕戈斯群岛（Galapagos）第2 天 - 生态银河游轮（ECO Galaxy）第1 天 - 巴尔特",
+          "texto": "拉（Baltra）岛/圣克鲁斯（Santa Cruz）岛（查尔斯·达尔文Charles Darwin 站） 上午：巴尔特拉（Baltra）机场 启程前往加拉帕戈斯（Galapagos）群岛，抵达巴尔特拉（Baltra）机场，我们的国家公园博物 学家导游将在那里等候您。 下午：查尔斯·达尔文（Charles Darwin）站 查 尔 斯 · 达 尔 文 （Charles Darwin ） 站 是 一 个 非 营 利 组 织 ， 几 十 年 来 一 直 与 加 拉 帕 戈 斯 （Galapagos）国家公园合作，以保护这些独特岛屿的生物多样性。在这次访问期间，您将了解这 两个机构共同开展的项目，以保护本地物种并根除威胁加拉帕戈斯（Galapagos）环境的入侵物种。 最重要和最具代表性的项目之一是人工繁殖巨龟。这次参观主要是在户外，再美丽干燥的原始森林 中，那里有巨大的仙人掌和许多其他有趣的本土植物。这里也是寻找数种特有的达尔文雀、捕蝇鸟 和反舌鸟的绝佳去处。"
+        }
+      ],
+      "alojamiento": "银河游轮Galaxy cruise",
+      "comidas": "早餐/午餐/晚餐"
+    }
+  },
+  {
+    "day": 17,
+    "date": "06/08/2023",
+    "es": {
+      "bloques": [
+        {
+          "titulo": "Crucero: Isabela / punta Moreno y bahía Elizabeth",
+          "texto": "Mañana: punta Moreno. La excursión comienza con una navegación junto a la costa rocosa, donde suelen observarse pingüinos de Galápagos y aves costeras. Tras desembarcar, recorreremos un sendero de lava negra irregular, con flujos solidificados, cráteres y pozas de marea rodeadas de manglares."
+        },
+        {
+          "titulo": "Continuación: punta Moreno",
+          "texto": "El paisaje reúne lagunas azules, flamencos rosados, garzas azules y patos de las Bahamas. Entre los manglares pueden verse pelícanos pardos anidando. En las pozas, ocasionalmente, aparecen tortugas marinas verdes, tiburones de punta blanca y peces globo. Este ecosistema es vulnerable a especies introducidas; se sabe que los perros asilvestrados pueden atacar a lobos marinos e iguanas marinas."
+        },
+        {
+          "titulo": "Tarde: bahía Elizabeth",
+          "texto": "La bahía Elizabeth es uno de los pocos lugares de Galápagos donde no se permite desembarcar, tanto por la ausencia de sitios adecuados como para proteger la vegetación y la fauna. En su lugar se pueden realizar actividades acuáticas, incluida la natación, según el programa. Por la noche, reunión con el guía, cena y navegación hacia Fernandina."
+        }
+      ],
+      "alojamiento": "crucero ECO Galaxy",
+      "comidas": "desayuno / almuerzo / cena"
+    },
+    "zh": {
+      "bloques": [
+        {
+          "titulo": "加拉帕戈斯群岛（Galapagos）第2 天 - 生态银河游轮（ECO Galaxy）第1 天 - 伊莎贝",
+          "texto": "拉岛（IsabelaIsland）-莫雷诺角（Moreno Point）/伊丽莎白湾（ElizabethBay） 上午：莫雷诺角（MorenoPoint） 莫雷诺角（Moreno Point） 是加拉帕戈斯（Galapagos）之力创造艺术品的地方。游览从沿着 美丽岩石的海岸开始，乘坐一种巴拿马的独木船，那里经常可以看到加拉帕戈斯（Galapagos）企 鹅和滨鸟。在旱地着陆后，我们将顺着小路穿过锯齿状的黑色熔岩。随着漩涡状的黑色熔岩流，逐 渐形成熔岩坑，一些水晶潮汐池被红树林包围。这是一块充满魅力的吸引蓝色小泻湖、粉红色火烈 鸟、蓝鹭和巴哈马针尾鸭的磁铁。您可以看到褐鹈鹕在红树林的绿叶中筑巢。您可以漫步到熔岩边 缘，直视那些水池，包括偶尔出现的绿海龟、白鳍鲨以及河豚。这个田园诗般的环境有遭受外来物 种侵袭的危险。众所周知，该地区的也够会攻击海狮和海鬣蜥。 下午：伊丽莎白湾（ElizabethBay） 伊丽莎白湾（ElizabethBay） 是加拉帕戈斯（Galapagos）岛上为数不多的禁止登陆的地方之 一。发生这种情况是因为，没有地方可以停留，也需要保护在那里生活的自然植被和动物物种。但 是，您可以游泳和玩一些水上运动作为替代。动物们会很高兴地欢迎您来到这个水上乐园。 晚上：导游会开展聚会，进餐，并前往费尔南迪娜岛（FernandinaIsland）。"
+        }
+      ],
+      "alojamiento": "银河游轮Galaxy cruise",
+      "comidas": "早餐/午餐/晚餐"
+    }
+  },
+  {
+    "day": 18,
+    "date": "07/08/2023",
+    "es": {
+      "bloques": [
+        {
+          "titulo": "Crucero, día 3 / bahía Urbina y caleta Tagus",
+          "texto": "Mañana: bahía Urbina, conocida por el espectacular levantamiento geológico ocurrido en la década de 1950, que dejó al descubierto terrenos antes sumergidos. En el sendero pueden observarse pequeñas conchas y corales, testimonio de su pasado submarino. Podremos ver iguanas terrestres y, en determinadas temporadas, tortugas gigantes. Los gavilanes de Galápagos anidan en esta zona y a menudo se observan en vuelo o posados en árboles. Tarde: caleta Tagus, visitada por Charles Darwin durante sus exploraciones del archipiélago."
+        },
+        {
+          "titulo": "Continuación: caleta Tagus",
+          "texto": "Un sendero atraviesa un bosque seco de palo santo, donde es posible encontrar pinzones de Darwin y sinsontes. Disfrutaremos de vistas del lago Darwin y los grandes volcanes del norte de Isabela. En un recorrido costero en embarcación podremos observar pingüinos, cormoranes, iguanas marinas y una especie muy particular y amenazada: el martín de Galápagos."
+        }
+      ],
+      "alojamiento": "crucero ECO Galaxy",
+      "comidas": "desayuno / almuerzo / cena"
+    },
+    "zh": {
+      "bloques": [
+        {
+          "titulo": "加拉帕戈斯（Galapagos）群岛第 4 天 - 生态银河游轮（ECOGalaxy）第3 天 - 伊莎贝",
+          "texto": "拉岛（IsabelaIsland）- 乌尔维纳湾（Urbina Bay）/塔霍湖（Tagus Cove） 上午：乌尔维纳湾（UrbinaBay） 这个地方以1950 年代发生的戏剧性提升而闻名。海岸 的很大一部分被推高，暴露出许多年前被淹没的土地。沿着 步道仔细看，您会发现小贝壳和珊瑚，这是六十多年前该地 区在水下的证明。这条小径将会让您有机会看岛到陆鬣蜥， 在 某 些 季 节 还 可 以 看 到 巨 型 陆 龟 。 加 拉 帕 戈 斯 （Galapagos）鹰在该地区筑巢，经常可以看到它们飞翔或 栖息在树上。 下午：塔霍湖（TagusCove） 塔霍湖是查尔斯·达尔文（Charles Darwin）在探索加拉帕戈斯 （Galapagos）群岛期间到访的地方之一。一 条小径将会带您穿过干燥的帕洛桑托森林（Palo Santo Forest），在那里您可以看到达尔文雀和反 舌鸟。您将欣赏到达尔文湖和伊莎贝拉北部的大型火山的美景。 沿着海岸，沉船游览，您将有机会看到企鹅、鸬鹚、海鬣蜥和一种非常福特的物种：加拉帕戈 斯马丁（Galapagosmartin）——一种小型的特殊鸟类，是岛上最濒危的物种之一。"
+        }
+      ],
+      "alojamiento": "银河游轮Galaxy cruise",
+      "comidas": "早餐/午餐/晚餐"
+    }
+  },
+  {
+    "day": 19,
+    "date": "08/08/2023",
+    "es": {
+      "bloques": [
+        {
+          "titulo": "Crucero, día 4 / Fernandina e Isabela",
+          "texto": "Mañana: punta Espinoza, al pie de uno de los volcanes más activos de Galápagos. Al desembarcar estaremos rodeados por numerosas iguanas marinas, ya que aquí se encuentra una de sus colonias más grandes. Los lobos marinos descansan en la playa y sus crías juegan en las pozas. A lo largo de la costa se observan cormoranes no voladores, restringidos al oeste del archipiélago. Las aguas frías y ricas en plancton albergan garzas, pelícanos, tortugas marinas y aves costeras. Conviene mirar los manglares, donde suele posarse el gavilán de Galápagos. Tarde: punta Vicente Roca, rodeada de algunos de los acantilados más altos del archipiélago. No hay sendero de desembarque, pero una navegación en bote permite observar de cerca pelícanos, cormoranes no voladores, tortugas, piqueros, lobos finos e iguanas marinas. También es una buena zona para avistar ballenas y delfines."
+        }
+      ],
+      "alojamiento": "crucero ECO Galaxy",
+      "comidas": "desayuno / almuerzo / cena"
+    },
+    "zh": {
+      "bloques": [
+        {
+          "titulo": "加拉帕戈斯群岛（Galapagos）第5 天 - 生态银河游轮（ECO Galaxy）第4 天 - 费尔南",
+          "texto": "迪娜岛（Fernandina Island）- 埃斯皮诺萨角（Espinoza Point）/伊莎贝拉岛（Isabela Island）-VicenteRoca Point 上午：埃斯皮诺萨角（EspinozaPoint） 该遗址位于一座雄伟的火山（加拉帕戈斯（Galapagos） 群岛中最活跃的火山）的底部，是加拉帕戈斯（Galapagos） 国家公园的一颗明珠。一下船，您就会被数百只海鬣蜥包围， 因为这是该物种最大的栖息地。海狮在海滩上晒太阳，而它 们的幼崽则在潮汐池中玩耍。沿着海岸，您会看到不会飞的 鸬鹚，它们仅限于群岛西部地区。埃斯皮诺萨角（Espinoza Point）四周环绕着富含浮游生物的寒冷水域，是一系列物种 的家园，包括苍鹭、鹈鹕、海龟、滨鸟等。抬头看着红树林， 因为加拉帕戈斯鹰经常在此处栖息和寻找猎物。 下午：VicenteRoca Point VicenteRocaPoint 被加拉帕戈斯（Galapagos）群岛的一些最高 的悬崖所环绕，是观察壮观景观和有趣的火山特征的绝交地点。这 里没有小路，但您可以乘坐小艇沿着海岸游览，近距离观察鹈鹕， 不会飞的鸬鹚、海龟、鲣鸟、加拉帕戈斯海豹和海鬣蜥。该地区也 被认为是鲸鱼和海豚的好去处。"
+        }
+      ],
+      "alojamiento": "银河游轮Galaxy cruise",
+      "comidas": "早餐/午餐/晚餐"
+    }
+  },
+  {
+    "day": 20,
+    "date": "09/08/2023",
+    "es": {
+      "bloques": [
+        {
+          "titulo": "Crucero, día 5 / Puerto Egas y Rábida",
+          "texto": "Mañana: Puerto Egas, en Santiago. Aunque se llama «puerto», no cuenta con uno; se pueden ver restos del último intento de colonización de la isla en los años sesenta. El sendero sigue una costa rica en fauna: iguanas marinas, lobos finos, garzas, ostreros y aves costeras. Al final se encuentran las «grutas», hogar de lobos finos de Galápagos, más difíciles de observar de cerca que sus parientes. Las iguanas terrestres fueron reintroducidas aquí en 2019, después de más de un siglo de ausencia. Tarde: isla Rábida, pequeña isla de lava rica en hierro, que da a su playa un color rojizo característico. Alberga una colonia de lobos marinos y una laguna salada donde se pueden observar patos, cigüeñuelas y, en ocasiones, flamencos. Un sendero conduce hacia el interior, con vistas de la playa y la laguna. Buscaremos pinzones, papamoscas y sinsontes; en los acantilados costeros se observan piqueros de Nazca, de patas azules y pardos, garzas y lobos marinos."
+        }
+      ],
+      "alojamiento": "crucero ECO Galaxy",
+      "comidas": "desayuno / almuerzo / cena"
+    },
+    "zh": {
+      "bloques": [
+        {
+          "titulo": "加拉帕戈斯群岛（Galapagos）第6 天 - 生态银河游轮",
+          "texto": "（ECOGalaxy）第5 天 - 圣地亚哥岛（Santiago Island）- 埃加 斯港口（Egas Port）/拉比达岛（RabidaIsland） 上午：埃加斯港口（Egas Port） 尽管名字叫作埃加斯港口，但它并没有“港口”，但您可能会看 到60 年代最后一次尝试殖民该岛的遗迹。小路沿着野生动物资源丰富的海岸线前行，随处可见晒太 阳的海鬣蜥、加拉帕戈斯海豹、苍鹭、蛎鹬和许多滨鸟。在小径的尽头，一个叫作“石窟”的区域是 一群加拉帕戈斯海豹的家园，近距离观察它们，比观察它们的表亲要难得多。就在2019 年，陆鬣 蜥被重新引入该地区，因此请四处寻找这些圣地亚哥岛灭绝了一个多世纪的、令人印象深刻的爬行 动物。 下午：拉比达岛（RabidaIsland） 拉比达（Rabida）是一个小岛，以其带红色熔岩（富含铁）而闻 名，这赋予了它独特的外观。海滩也是红色的，拥有一小群海狮。有一 个小型咸水湖，我们会在那里看到鸭子，长脚鹬，有时还会看到火烈鸟。 这条小径将带您进入内陆，欣赏海滩和湖的美丽景色。寻找达尔文雀、 捕蝇鸟和反舌鸟。在沿海的悬崖上，您可以找到纳斯卡线条、蓝脚鲣鸟、 褐头鲣鸟、苍鹭和两种海狮：加拉帕戈斯海豹和海狗。"
+        }
+      ],
+      "alojamiento": "银河游轮Galaxy cruise",
+      "comidas": "早餐/午餐/晚餐"
+    }
+  },
+  {
+    "day": 21,
+    "date": "10/08/2023",
+    "es": {
+      "bloques": [
+        {
+          "titulo": "Crucero, día 6 / caleta Tortuga Negra / Quito",
+          "texto": "Mañana: recorrido en bote por la caleta Tortuga Negra, llamada así por la abundancia de tortugas marinas verdes. No se permite desembarcar. Exploraremos canales someros y pequeñas bahías rodeadas de manglares. Habitan aquí tiburones de arrecife, tortugas y rayas; es una importante zona de apareamiento de tortugas y reproducción de tiburones. También son frecuentes garzas, pelícanos y piqueros que se alimentan de bancos de anchoas. Tarde: vuelo de regreso a Quito."
+        }
+      ],
+      "alojamiento": "Hotel Dann Carlton",
+      "comidas": "desayuno / almuerzo / cena"
+    },
+    "zh": {
+      "bloques": [
+        {
+          "titulo": "加拉帕戈斯群岛（Galapagos）第7 天 - 生态银河游轮（ECO Galaxy）第6 天 - 圣克鲁",
+          "texto": "兹岛（Santa Cruz Island）- 黑龟湾（BlackTurtle Cove）/Baltra 机场/返回基多 上午：黑龟湾（BlackTurtle Cove） 黑龟湾（BlackTurtle Cove）因大量的绿海龟而得名，当 地人称之为“TortugasNegras”。这里没有登陆点，因此您将乘 坐小艇乘船游览，探索浅水道和被美丽的红树林环绕的小海湾。 礁鲨、海龟和几种鳐鱼栖息在这个美丽的地区，这里被认为是 海龟的重要交配区和多种鲨鱼的繁殖地。苍鹭、鹈鹕和鲣鸟在 这里也很常见，因为它们成群结队地捕食凤尾鱼。 下午：飞回基多"
+        }
+      ],
+      "alojamiento": "丹·卡尔顿酒店 Hotel Dann Carlton",
+      "comidas": "早餐/午餐/晚餐"
+    }
+  },
+  {
+    "day": 22,
+    "date": "11/08/2023",
+    "es": {
+      "bloques": [
+        {
+          "titulo": "Vuelo internacional de salida",
+          "texto": "¡Hasta pronto, Ecuador! Traslado puntual al aeropuerto internacional para tomar el vuelo de regreso a casa."
+        }
+      ],
+      "alojamiento": null,
+      "comidas": "desayuno / — / —"
+    },
+    "zh": {
+      "bloques": [
+        {
+          "titulo": "国际航班起飞",
+          "texto": "再见厄瓜多尔！ 准时将您送往机场，返回您的家园。"
+        }
+      ],
+      "alojamiento": null,
+      "comidas": "早餐/-/-"
+    }
+  }
+]

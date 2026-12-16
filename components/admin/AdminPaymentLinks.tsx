@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Tour } from '@/types';
 import { Copy, CheckCircle2, Link as LinkIcon, RefreshCw, ExternalLink, DollarSign, ShieldCheck } from 'lucide-react';
+import { auth } from '@/lib/firebase';
 
 interface AdminPaymentLinksProps {
   tours: Tour[];
@@ -50,9 +51,13 @@ export function AdminPaymentLinks({ tours }: AdminPaymentLinksProps) {
     const tourTitleStr = selectedTour ? getSafeText(selectedTour.title) : 'Custom Tailor-Made Expeditions';
 
     try {
+      const token = await auth?.currentUser?.getIdToken();
       const res = await fetch('/api/checkout/session', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify({
           tourId: selectedTourId === 'custom' ? null : selectedTourId,
           tourTitle: tourTitleStr,

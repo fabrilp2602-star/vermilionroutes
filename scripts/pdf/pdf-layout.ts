@@ -122,6 +122,19 @@ export function drawLines(doc: any, lines: string[], x: number, y: number, lineH
   lines.forEach((line, i) => doc.text(line, x, y + i * lineH));
 }
 
+// Dibuja texto con alineacion justificada. maxW debe coincidir con el ancho usado en splitTextToSize.
+export function drawLinesJustified(doc: any, lines: string[], x: number, y: number, lineH: number, maxW: number): void {
+  lines.forEach((line, i) => {
+    // La ultima linea de cada parrafo va alineada a la izquierda
+    const isLast = i === lines.length - 1;
+    if (isLast) {
+      doc.text(line, x, y + i * lineH);
+    } else {
+      doc.text(line, x, y + i * lineH, { align: 'justify', maxWidth: maxW });
+    }
+  });
+}
+
 // Etiqueta en negrita + valor. El valor empieza despues del ancho REAL de la etiqueta (getTextWidth)
 // y, si es largo, se parte dentro del ancho restante. Devuelve la nueva posicion Y.
 export function drawLabelValue(

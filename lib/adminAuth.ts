@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { getAdminAuth, getAdminDb, FirebaseAdminUnavailableError } from '@/lib/firebaseAdmin';
 
 export type AdminRole = 'super' | 'admin' | 'editor' | 'operator' | 'financial' | 'concierge';
@@ -21,7 +21,7 @@ function unauthorized(status = 401) {
 }
 
 export async function requireAdmin(
-  req: NextRequest,
+  req: Request,
   allowedRoles: AdminRole[] = ['super', 'admin', 'editor', 'operator', 'financial', 'concierge']
 ): Promise<{ user: VerifiedAdminUser } | { response: NextResponse }> {
   try {

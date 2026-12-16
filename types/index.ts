@@ -32,6 +32,8 @@ export interface Tour {
   price: number;
   price3Star?: number;
   price4Star?: number;
+  // PDF: si existe, se dibuja una unica tarjeta de tarifa con esta etiqueta, en lugar de las de hotel 3 y 4 estrellas.
+  pdfPriceLabel?: LocalizedString;
   priceFromUSD?: number;
   imageUrl: string;
   desktopImage?: string;

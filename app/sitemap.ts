@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/galapagos',
     '/ambassadors',
     '/tours',
+    '/estudios-ecuador',
     '/blog',
     '/booking',
     '/presentation',

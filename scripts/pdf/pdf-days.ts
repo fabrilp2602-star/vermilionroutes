@@ -1,5 +1,5 @@
 import { PdfImage, drawImageCover } from './pdf-images';
-import { PdfCtx, drawLabelValue, drawLines } from './pdf-layout';
+import { PdfCtx, drawLabelValue, drawLines, drawLinesJustified } from './pdf-layout';
 
 export interface DayData {
   day: string | number;
@@ -50,7 +50,7 @@ function renderDayText(ctx: PdfCtx, d: DayData, x: number, top: number, w: numbe
     const lines: string[] = doc.splitTextToSize(para, w);
     if (draw) {
       doc.setTextColor(51, 65, 85);
-      drawLines(doc, lines, x, y, 4.2);
+      drawLinesJustified(doc, lines, x, y, 4.2, w);
     }
     y += lines.length * 4.2 + 2.6;
   }

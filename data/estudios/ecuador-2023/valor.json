@@ -1,0 +1,128 @@
+{
+  "id": "valor",
+  "archivo": "valor",
+  "precioUSD": 15200,
+  "nombre": {
+    "es": "Premium",
+    "zh": "超值"
+  },
+  "terminoChino": "超值",
+  "tagline": {
+    "es": "Hoteles reconocidos internacionalmente en cada etapa del viaje, con crucero de 5 días por Galápagos.",
+    "zh": "全程知名国际连锁酒店，搭乘加拉帕戈斯5日游轮探索。"
+  },
+  "resumen": {
+    "es": "Wyndham Garden y Dann Carlton según el tramo, con crucero NEMO I de 5 días.",
+    "zh": "Wyndham Garden酒店与Dann Carlton按行程段安排，搭乘NEMO I游轮5日游。"
+  },
+  "crucero": {
+    "es": "NEMO I, 5 días (días 16–20)",
+    "zh": "NEMO I游轮5日游"
+  },
+  "hoteles": [
+    "Wyndham Garden",
+    "Ikala GPS",
+    "NEMO I",
+    "Suchipakari",
+    "Sangay",
+    "La Andaluza"
+  ],
+  "incluidos": {
+    "es": {
+      "continental": [
+        "Alojamiento en habitaciones dobles o triples.",
+        "Transporte privado durante todo el recorrido, con conductor hispanohablante.",
+        "Guía de habla inglesa.",
+        "Comidas especificadas en el itinerario.",
+        "Actividades y excursiones mencionadas en el programa.",
+        "Impuestos hoteleros."
+      ],
+      "galapagos": [
+        "Boletos aéreos Quito–Galápagos–Quito.",
+        "Todos los traslados entre aeropuertos y crucero.",
+        "Crucero NEMO I de 5 días: camarote doble con baño privado, tres comidas al día, visitas guiadas, guía naturalista bilingüe (inglés/español) y equipo de esnórquel.",
+        "Una noche en Hotel Ikala en Santa Cruz, habitación doble o triple, con actividades ambientales y educativas y tres comidas diarias."
+      ],
+      "amazonia": [
+        "Traslados Quito–Tena–Quito.",
+        "Una noche en Suchipakari, habitación doble o triple.",
+        "Comidas indicadas en el itinerario, guía naturalista bilingüe (inglés/español), excursiones y visitas según el programa."
+      ]
+    },
+    "zh": {
+      "continental": [
+        "双人间住宿/三人间住宿",
+        "全程由会说西班牙语的司机提供私人交通服务",
+        "英语导游",
+        "行程中所列的膳食",
+        "行程中所列的活动和旅游",
+        "酒店税"
+      ],
+      "galapagos": [
+        "基多–加拉帕戈斯–基多机票",
+        "所有机场/邮轮接送",
+        "NEMO I游轮5日游：带私人浴室的双人舱，每天三餐，引导访问站点，博物学家双语指南（英语/西班牙语），浮潜设备",
+        "圣克鲁斯岛停留：伊卡拉酒店（Hotel Ikala）住宿1晚（双人间/三人间），环境与教育活动，每天三餐，双语司机/导游陪同进出"
+      ],
+      "amazonia": [
+        "基多–特纳–基多接送",
+        "苏奇帕卡里酒店（Suchipakari）住宿1晚（双人间/三人间）",
+        "行程中所列的膳食",
+        "博物学家双语指南（英语/西班牙语）",
+        "根据行程安排的行程和参观"
+      ]
+    }
+  },
+  "excluidos": {
+    "es": {
+      "continental": [
+        "Comidas no mencionadas en el itinerario, bebidas adicionales y alcohólicas.",
+        "Actividades no especificadas, gastos personales y propinas.",
+        "Entradas a museos y actividades enumeradas (figuran como no incluidas en el original)."
+      ],
+      "galapagos": [
+        "Entrada al Parque Nacional Galápagos: USD 100 por persona.",
+        "Tarjeta de tránsito: USD 20 por persona.",
+        "Comidas no indicadas, actividades no mencionadas, refrescos y bebidas alcohólicas.",
+        "Trajes de neopreno del crucero (el original los denomina «Galaxy»; pendiente de confirmar).",
+        "Seguro de viaje y de salud (recomendado). Propinas y gastos personales."
+      ],
+      "amazonia": [
+        "Comidas no indicadas, actividades no mencionadas, gastos personales y propinas.",
+        "Botas de caucho de talla superior a la 43 (talla estadounidense).",
+        "Equipo personal: linterna, impermeable y otros artículos."
+      ]
+    },
+    "zh": {
+      "continental": [
+        "行程中未列餐点",
+        "额外的饮料，酒精饮料",
+        "行程中未列出的活动",
+        "个人支出",
+        "小费",
+        "博物馆、列出的活动入场费"
+      ],
+      "galapagos": [
+        "加拉帕戈斯国家公园入场费每人 USD 100",
+        "交通卡每人 USD 20",
+        "行程中未列餐点；行程中未列出的活动",
+        "软饮料和酒精饮料",
+        "银河游轮潜水服（原文档名称，待确认）",
+        "旅游和健康保险（推荐）",
+        "小费和个人开支"
+      ],
+      "amazonia": [
+        "行程中未列餐点；行程中未列出的活动",
+        "个人开支；小费",
+        "43 US 码以上的橡胶靴",
+        "个人装备：手电筒、雨衣等"
+      ]
+    }
+  },
+  "notasPendientes": [
+    "Día 10 del original tiene un título inconsistente («Galápagos, día 1 / Isla Mosquera [título del original]»); no se reproduce y el día 10 se muestra como Baños según la tabla resumen.",
+    "Día 2 (tabla): intercambio escolar con alojamiento en comunidad de Otavalo; el detalle describe Otavalo. Revisar la fecha de la noche comunitaria.",
+    "Neopreno: el original menciona «Crucero Galaxy» en un programa con crucero NEMO I. Pendiente de confirmar el nombre del crucero.",
+    "Suchipakari: en el original aparece «Suchioakari» en el chino; se usa Suchipakari."
+  ]
+}

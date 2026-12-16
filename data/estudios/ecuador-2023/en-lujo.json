@@ -1,0 +1,358 @@
+{
+  "nombre": "VIP",
+  "tagline": "Experience VIP treatment at the finest hotels in Quito, Baños and the Galápagos, with a 7-day cruise.",
+  "resumen": "Upscale hotels in Quito, Baños and Galápagos, with a 7-day ECO Galaxy cruise.",
+  "crucero": "ECO Galaxy, 7 days (days 16–21)",
+  "incluidos": {
+    "continental": [
+      "Accommodation in double or triple rooms.",
+      "Private transportation throughout the itinerary, with a Spanish-speaking driver.",
+      "English-speaking guide.",
+      "Meals indicated in the itinerary.",
+      "Activities and excursions indicated.",
+      "Hotel taxes."
+    ],
+    "galapagos": [
+      "Flights Quito–Galápagos–Quito.",
+      "All transfers between airports and the cruise.",
+      "7-day ECO Galaxy cruise: double cabin with private bathroom, three meals daily according to the itinerary, guided visits, bilingual naturalist guide (English/Spanish) and snorkeling equipment.",
+      "One night at Hotel Ikala (Santa Cruz), double/triple room, with environmental and educational activities and three meals daily as indicated."
+    ],
+    "amazonia": [
+      "Transfers Quito–Tena–Quito.",
+      "One night at Suchipakari, double/triple room (the original inclusions list reads “Suchioakari”).",
+      "Meals indicated, bilingual naturalist guide (English/Spanish), excursions and planned visits."
+    ]
+  },
+  "excluidos": {
+    "continental": [
+      "Meals not indicated, additional and alcoholic beverages.",
+      "Unspecified activities, personal expenses and tips.",
+      "Museum admissions and listed activities (as stated in the original)."
+    ],
+    "galapagos": [
+      "Galápagos National Park entrance fee: USD 100 per person.",
+      "Transit card: USD 20 per person.",
+      "Meals not indicated, unspecified activities, soft drinks and alcoholic beverages.",
+      "Wetsuits for the Galaxy cruise.",
+      "Travel and health insurance (recommended). Tips and personal expenses."
+    ],
+    "amazonia": [
+      "Meals not indicated, unspecified activities, personal expenses and tips.",
+      "Rubber boots larger than US size 43.",
+      "Personal equipment: flashlight, raincoat, etc."
+    ]
+  },
+  "dias": [
+    {
+      "day": 1,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Arrival in Quito / reception and transfer",
+            "texto": "Welcome to Ecuador! Arrival at Mariscal Sucre International Airport in Tababela, Quito. Our friendly driver will wait for you in international arrivals with a group identification sign and will take you to the hotel. Time to rest before starting the adventure."
+          }
+        ],
+        "alojamiento": "Hotel Dann Carlton",
+        "comidas": "— / — / dinner"
+      }
+    },
+    {
+      "day": 2,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Otavalo / market / workshops / community",
+            "texto": "After breakfast, a full-day excursion with a 2.5-hour drive to Otavalo. Stop in Cayambe to taste sponge cakes with dulce de leche and queso de hoja. In Otavalo we will visit local workshops to observe weaving and instrument making, the Peguche waterfall and the craft market, one of the largest in South America. At the end, transfer to an indigenous community in Otavalo to spend the night with a host family and learn about their life, customs and traditions."
+          }
+        ],
+        "alojamiento": "community stay (mid-range / upscale category, as stated in the original)",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 3,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "La Calera community / return to Quito",
+            "texto": "We will spend a typical day in the La Calera community, where students will interact and learn through hands-on activities. After breakfast they will take part in plowing with oxen and learn farming techniques. We will visit small enterprises: a botanical garden, seed jewelry, embroidery, weaving and handmade footwear workshops. Traditional lunch cooked over firewood by community women, with a tasting of cuy (guinea pig). Return to Quito."
+          }
+        ],
+        "alojamiento": "Hotel Dann Carlton",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 4,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "School exchange / colonial center",
+            "texto": "In the morning, exchange activities at a secondary school. After a local lunch, a tour of colonial Quito, a capital founded in 1534 on the remains of an Inca city and declared a World Heritage Site by UNESCO in 1978. Visits to the Basilica of the National Vow, Plaza Grande, the church of La Compañía, San Francisco Square (the legend of Cantuña) and La Ronda."
+          },
+          {
+            "titulo": "Continuation: El Panecillo",
+            "texto": "El Panecillo is a natural hill about 3,000 meters above sea level, in the center of Quito. From here you can see the urban layout of the capital and its historic center. On the summit stands the monumental Virgin of Quito, an aluminum sculpture completed in 1975 and assembled from 7,400 numbered pieces, like a jigsaw puzzle. Return to the hotel."
+          }
+        ],
+        "alojamiento": "Hotel Dann Carlton",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 5,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "School exchange / museum visits",
+            "texto": "In the morning, school exchange activities. The day will allow us to learn about culture, history and customs through museums. We will visit the Central Bank Museum, with archaeological pieces, ceramics, colonial objects and republican and contemporary art. Highlights include the Golden Sun of the La Tolita culture, a symbol of the Central Bank of Ecuador, as well as works by Legarda, Caspicara and Samaniego. We will continue to the Capilla del Hombre, a project by the Ibero-American painter Oswaldo Guayasamín, a space to reflect on the history of Latin America, from Mexico to Patagonia and from ancient cultures to contemporary mestizaje. Return to the hotel."
+          }
+        ],
+        "alojamiento": "Hotel Dann Carlton",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 6,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "School exchange / Mitad del Mundo",
+            "texto": "In the morning, school exchange. In the afternoon, visit to Mitad del Mundo. We will observe the Pululahua crater, one of the few inhabited craters on the planet and part of an important geobotanical reserve. At the complex of the official monument to the equator line, you can take photos with one foot in each hemisphere."
+          },
+          {
+            "titulo": "Continuation: Museo Intiñan",
+            "texto": "We will visit the Museo Intiñan, where experiments related to the two hemispheres are carried out. The order of activities may vary depending on the weather. If you would like a special equator stamp in your passport, remember to bring it. Return to the hotel."
+          }
+        ],
+        "alojamiento": "Hotel Dann Carlton",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 7,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Tena, day 1 / jungle walk / Gran Cacique route",
+            "texto": "Transfer to the Amazon jungle, in the Tena region, about four hours from Quito. On arrival, the guide will propose six trails of varying difficulty, with walks lasting between half an hour and four hours. The routes cross dense humid forest, muddy paths and areas near rivers or lagoons, in search of the area's elusive wildlife. We will discover secrets of the natural environment, its biodynamic cultivation methods and the relationship between species and medicinal plants. Each species has its own story and life cycle; we will see fruits, plants, flowers and, with luck, wild animals. Optional activity: night walk to listen to the frogs' “concert” and discover forest life at dusk. Bring a flashlight to look for possible nocturnal animals—monkeys, owls, snakes, amphibians and caimans—and the starry sky."
+          }
+        ],
+        "alojamiento": "Suchipakari",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 8,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Tena, day 2 / Umbini trail / Playa de los Monos",
+            "texto": "We will get to know closely the way of life of an indigenous family and its bond with the forest. We will observe rituals that integrate plants, crops, language and traditional practices. We will try the blowgun technique and find out whether we have the aptitude to become community leaders. In the Kichwa kitchen we will learn traditional recipes which, according to the community, contribute to well-being and the immune system. The experience promotes sustainable tourism and supports family enterprises. It will be possible to buy natural souvenirs, handicrafts, utensils, pottery and balsa wood carvings. The program also includes gold panning and a visit to the Kichwa community, as indicated in the itinerary title."
+          }
+        ],
+        "alojamiento": "Suchipakari",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 9,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Tena, day 3 / artisan chocolate / Baños",
+            "texto": "An experience to discover cacao from the tree to the chocolate. During the agricultural tour of fine aroma cacao we will taste the fruit and learn about planting, harvesting, careful fermentation and drying. We will finish by learning to make and taste chocolate, with an explanation of its natural benefits. After the tour, transfer to Baños."
+          }
+        ],
+        "alojamiento": "Hotel Samari",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 10,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Baños / waterfalls / road to Chimborazo",
+            "texto": "A quiet morning to relax and have breakfast. Afterwards we will walk to the waterfalls near Baños. We will begin with the Pailón del Diablo, one of the best-known, largest and most voluminous waterfalls in the region. The trail allows you to approach its upper part and admire the impressive views of the falling water."
+          },
+          {
+            "titulo": "Continuation: Columpio del Fin del Mundo",
+            "texto": "We will visit the famous Columpio del Fin del Mundo, located on top of a hill in the valley, to enjoy panoramic views and take photos that give the sensation of swinging over the edge of the world. We will then head to Riobamba."
+          }
+        ],
+        "alojamiento": "Hostería La Andaluza",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 11,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Chimborazo excursion / return to Quito",
+            "texto": "Chimborazo is the highest volcano and mountain in Ecuador; its summit, at 6,263.47 meters above sea level, is the point on the Earth's surface farthest from the center of the Earth. We will make an immersive visit to the volcano and its interpretation center. We will walk toward the snow zone and the guide will share information about vicuñas, alpacas, foxes and the elusive Andean bear. In the afternoon we will return to Quito."
+          }
+        ],
+        "alojamiento": "Hotel Dann Carlton",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 12,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Social work day / free afternoon",
+            "texto": "Activities of the participants' choice."
+          }
+        ],
+        "alojamiento": "Hotel Dann Carlton",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 13,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Parque Nacional Cotopaxi, full day",
+            "texto": "After breakfast we will start a full-day excursion, with about two hours of travel to Parque Nacional Cotopaxi. Cotopaxi volcano (5,897 m), one of Ecuador's most beautiful, sits in the Eastern Cordillera of the Andes, about 60 km south of Quito. At the foot of the volcano we will visit the Limpiopungo lagoon and walk through landscapes of chuquiraga plants at about 4,200 m altitude, with opportunities to photograph the lagoon and the volcano. We will then walk toward the José Rivas refuge, located at about 4,800 m. The excursion allows you to enjoy the tranquility of the volcanic landscape and learn about the Andean rural environment. Return to Quito."
+          }
+        ],
+        "alojamiento": "Hotel Dann Carlton",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 14,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Free day to explore the city",
+            "texto": "The coordinator will gather the group and explain the available options. Free time to explore Quito on your own through safe activities."
+          }
+        ],
+        "alojamiento": "Hotel Dann Carlton",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 15,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Galápagos, day 1 / environmental and community activities",
+            "texto": "In the morning, transfer to Quito airport and flight to the Galápagos Islands, arriving at San Cristóbal. Transfer to the hotel in Puerto Baquerizo Moreno. Afterwards we will take part in a conversation about the environment with an organization dedicated to the conservation of the islands."
+          }
+        ],
+        "alojamiento": "Hotel Ikala",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 16,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "ECO Galaxy cruise, day 1 / Baltra and Santa Cruz",
+            "texto": "Morning: arrival at Baltra airport, where a naturalist guide from Galápagos National Park will meet us. Afternoon: visit to the Charles Darwin Station, a non-profit organization that for decades has collaborated with the National Park on biodiversity conservation in these islands. We will learn about projects to protect native species and eliminate invasive species. One of the flagship programs is captive breeding of giant tortoises. The visit takes place mainly outdoors, among dry forests, giant cacti and endemic plants. It is a good place to observe Darwin's finches, flycatchers and mockingbirds."
+          }
+        ],
+        "alojamiento": "ECO Galaxy cruise",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 17,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Cruise: Isabela / Punta Moreno and Bahía Elizabeth",
+            "texto": "Morning: Punta Moreno. The excursion begins with a cruise along the rocky coast, where Galápagos penguins and coastal birds are often seen. After landing, we will walk a trail over irregular black lava, with solidified flows, craters and tidal pools surrounded by mangroves."
+          },
+          {
+            "titulo": "Continuation: Punta Moreno",
+            "texto": "The landscape includes blue lagoons, pink flamingos, blue herons and Bahamas ducks. Among the mangroves, brown pelicans can be seen nesting. In the tidal pools, green sea turtles, whitetip sharks and pufferfish occasionally appear. This ecosystem is vulnerable to introduced species; feral dogs are known to attack sea lions and marine iguanas."
+          },
+          {
+            "titulo": "Afternoon: Bahía Elizabeth",
+            "texto": "Bahía Elizabeth is one of the few places in the Galápagos where landing is not permitted, both because there are no suitable sites and to protect the vegetation and wildlife. Instead, water activities can be done, including swimming, according to the program. In the evening, meeting with the guide, dinner and navigation toward Fernandina."
+          }
+        ],
+        "alojamiento": "ECO Galaxy cruise",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 18,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Cruise, day 3 / Bahía Urbina and Caleta Tagus",
+            "texto": "Morning: Bahía Urbina, known for the spectacular geological uplift of the 1950s, which exposed land that had previously been underwater. On the trail, small shells and corals can be seen, evidence of its submarine past. We may see land iguanas and, in certain seasons, giant tortoises. Galápagos hawks nest in this area and are often seen in flight or perched in trees. Afternoon: Caleta Tagus, visited by Charles Darwin during his explorations of the archipelago."
+          },
+          {
+            "titulo": "Continuation: Caleta Tagus",
+            "texto": "A trail crosses a dry palo santo forest, where it is possible to find Darwin's finches and mockingbirds. We will enjoy views of Darwin Lake and the great volcanoes of northern Isabela. On a coastal boat trip we can observe penguins, cormorants, marine iguanas and a very particular and threatened species: the Galápagos martin."
+          }
+        ],
+        "alojamiento": "ECO Galaxy cruise",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 19,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Cruise, day 4 / Fernandina and Isabela",
+            "texto": "Morning: Punta Espinoza, at the foot of one of the most active volcanoes in the Galápagos. Upon landing we will be surrounded by numerous marine iguanas, as one of their largest colonies is here. Sea lions rest on the beach and their pups play in the tidal pools. Along the coast, flightless cormorants can be seen, restricted to the western part of the archipelago. The cold, plankton-rich waters are home to herons, pelicans, sea turtles and coastal birds. It is worth looking at the mangroves, where the Galápagos hawk often perches. Afternoon: Punta Vicente Roca, surrounded by some of the highest cliffs in the archipelago. There is no landing trail, but a boat trip allows close observation of pelicans, flightless cormorants, turtles, boobies, fur seals and marine iguanas. It is also a good area for spotting whales and dolphins."
+          }
+        ],
+        "alojamiento": "ECO Galaxy cruise",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 20,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Cruise, day 5 / Puerto Egas and Rábida",
+            "texto": "Morning: Puerto Egas, on Santiago. Although it is called a “port”, it has no harbor; remains of the last attempt to colonize the island in the 1960s can be seen. The trail follows a coastline rich in wildlife: marine iguanas, fur seals, herons, oystercatchers and coastal birds. At the end are the “grottoes”, home to Galápagos fur seals, which are harder to observe up close than their relatives. Land iguanas were reintroduced here in 2019, after more than a century of absence. Afternoon: Rábida Island, a small island of iron-rich lava that gives its beach a characteristic reddish color. It hosts a sea lion colony and a salt lagoon where ducks, black-necked stilts and, occasionally, flamingos can be observed. A trail leads inland, with views of the beach and the lagoon. We will look for finches, flycatchers and mockingbirds; on the coastal cliffs, Nazca, blue-footed and brown boobies, herons and sea lions can be seen."
+          }
+        ],
+        "alojamiento": "ECO Galaxy cruise",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 21,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "Cruise, day 6 / Caleta Tortuga Negra / Quito",
+            "texto": "Morning: boat trip through Caleta Tortuga Negra, named for the abundance of green sea turtles. Landing is not permitted. We will explore shallow channels and small bays surrounded by mangroves. Reef sharks, turtles and rays live here; it is an important mating area for turtles and a breeding ground for sharks. Herons, pelicans and boobies that feed on anchovy schools are also common. Afternoon: return flight to Quito."
+          }
+        ],
+        "alojamiento": "Hotel Dann Carlton",
+        "comidas": "breakfast / lunch / dinner"
+      }
+    },
+    {
+      "day": 22,
+      "en": {
+        "bloques": [
+          {
+            "titulo": "International departure flight",
+            "texto": "Until we meet again, Ecuador! On-time transfer to the international airport for your flight home."
+          }
+        ],
+        "alojamiento": null,
+        "comidas": "breakfast / — / —"
+      }
+    }
+  ]
+}

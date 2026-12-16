@@ -998,6 +998,7 @@ export default function CheckoutPaymentPage() {
           currency: wireCurrency,
           travelDate: travelDate || undefined,
           guestsCount: travelersStr,
+          passengersCount: parseInt(travelersParam) || parseInt(adultsParam) || 1,
           locale,
           affiliateCode: discountApplied ? discountCode : undefined,
           _hp_trap: hpTrap, // 🛡️ Honeypot bot defense

@@ -25,5 +25,5 @@ export function resolveDayImage(item: ItineraryDay, title: string, desc: string)
   if (combined.includes('santa fe') || combined.includes('lobo marino') || combined.includes('sea lion')) return '/images/tours/16-9/galapagos-lobo-marino-16-9.webp';
   // No verified photo exists for these locations: omit the image rather than show an unrelated one.
   if (combined.includes('guayaquil')) return '';
-  return '/images/tours/16-9/chimborazo-volcano-16-9.webp';
+  return '';
 }

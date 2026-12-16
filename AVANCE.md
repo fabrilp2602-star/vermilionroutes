@@ -4,3 +4,38 @@
 **Skills usadas/modificadas:** registrar-avance.
 **Próximos pasos:** Autenticar una cuenta con acceso al repositorio o agregar la cuenta actual como colaborador y ejecutar el push.
 **Archivos modificados:** C:/dev/proyectos/vermilion/app/sitemap.ts; C:/dev/proyectos/vermilion/package.json; C:/dev/proyectos/vermilion/automation/; C:/dev/proyectos/vermilion/AVANCE.md
+
+## [2026-12-16] - Vermilion - Codex
+**Qué se hizo:** Se analizaron seis PDF de viajes de estudios a Ecuador, en español y chino, y se creó un mapa comparativo de modalidades, itinerarios, precios, inclusiones, exclusiones y discrepancias.
+**Resultado:** Quedaron documentadas las tres modalidades históricas de 22 días y las alertas que deben verificarse antes de publicar o vender el contenido.
+**Skills usadas/modificadas:** pdf; registrar-avance.
+**Próximos pasos:** Verificar precios, disponibilidad, operadores y discrepancias del original antes de convertirlo en contenido comercial.
+**Archivos modificados:** C:/dev/proyectos/vermilion/docs/mapa-estudios-ecuador-pdfs.md; C:/dev/proyectos/vermilion/AVANCE.md
+
+## [2026-12-16] - Vermilion - Codex
+**Qué se hizo:** Se rediseñaron los selectores y descargas de la página de estudios con la paleta del hero, sin precios en los botones, Premium sobre fondo claro con icono negro y CTA de descarga centrado. El itinerario dejó de agrupar días por zona y ahora muestra una línea de tiempo con animación reversible, imágenes relacionadas con cada día o icono de fallback.
+**Resultado:** `/es/estudios-ecuador` y `/es/tours/ecuador-galapagos-12days` conservan el flujo de itinerario individual; las imágenes ya no se estiran para igualar el texto ni se repite una foto genérica. Lint de los archivos tocados y `npm run build` con Turbopack (540 páginas) pasaron.
+**Skills usadas/modificadas:** modularidad-archivos; registrar-avance.
+**Próximos pasos:** Revisar el render en el navegador y ajustar detalles visuales adicionales según feedback de Pablo.
+**Archivos modificados:** C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/_components/EstudiosHero.tsx; C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/_components/EstudiosProgram.tsx; C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/_components/ItinerarioDias.tsx; C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/_components/ItinerarioTimeline.tsx; C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/_components/DescargasPdf.tsx; C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/_lib/ui.ts; C:/dev/proyectos/vermilion/components/tours/itinerary/TourItineraryDay.tsx; C:/dev/proyectos/vermilion/components/tours/itinerary/itineraryImages.ts; C:/dev/proyectos/vermilion/AVANCE.md
+
+## [2026-12-16] - Vermilion - Codex
+**Qué se hizo:** Se refinó la composición final del programa: precio inferior a la derecha, VIP con icono negro sin recuadro, bloque PDF con texto a la izquierda y tres botones compactos a la derecha, e imágenes únicas centradas verticalmente en el timeline.
+**Resultado:** Los botones PDF redujeron su altura, los días pueden mostrar hasta dos imágenes pertinentes sin repetir recursos ya usados y el fallback sigue siendo un icono. Lint y build Turbopack con 540 páginas pasaron.
+**Skills usadas/modificadas:** modularidad-archivos; registrar-avance.
+**Próximos pasos:** Esperar revisión visual de Pablo.
+**Archivos modificados:** C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/_components/EstudiosProgram.tsx; C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/_components/DescargasPdf.tsx; C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/_components/ItinerarioResumen.tsx; C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/_components/ItinerarioTimeline.tsx; C:/dev/proyectos/vermilion/components/tours/itinerary/TourItineraryDay.tsx; C:/dev/proyectos/vermilion/AVANCE.md
+
+## [2026-12-16] - Vermilion - Codex
+**Qué se hizo:** Se eliminó la barra horizontal del hero y se organizaron sus cuatro acciones en una cuadrícula 2×2: reservar, WhatsApp, ver el programa y agendar una llamada mediante la agenda pública de Google Calendar. Se añadió al popup de reserva un botón para volver a consultar las tres modalidades y sus precios, y las imágenes múltiples de un día ahora se apilan verticalmente.
+**Resultado:** El hero ya no desborda horizontalmente, la agenda queda disponible para viajeros que no usan WhatsApp, el popup ofrece acceso directo a los precios y dos imágenes del mismo día respetan la composición una sobre otra. Lint dirigido y `npm run build` con Turbopack (540 páginas) pasaron.
+**Skills usadas/modificadas:** modularidad-archivos; registrar-avance.
+**Próximos pasos:** Esperar revisión visual de Pablo.
+**Archivos modificados:** C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/_components/EstudiosHero.tsx; C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/_components/ReservaEstudioModal.tsx; C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/_components/ItinerarioTimeline.tsx; C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/_lib/ui.ts; C:/dev/proyectos/vermilion/AVANCE.md
+
+## [2026-12-16] - Vermilion - Codex
+**Qué se hizo:** Se añadieron fotografías específicas de El Panecillo y la Mitad del Mundo con atribución visible, proporciones nativas y licencias Creative Commons enlazadas. Se corrigió el SEO de la página de estudios para eliminar el año obsoleto 2023, retirar meta keywords y enriquecer el JSON-LD con WebPage, WebSite, BreadcrumbList y las tres ofertas de viaje.
+**Resultado:** El timeline identifica visualmente los dos lugares del itinerario, conserva los créditos debajo de cada foto y la página comunica a buscadores y asistentes de IA un programa vigente 2026–2027 con URL canónica, hreflang, precios e itinerarios estructurados. Lint y `npm run build` con Turbopack (540 páginas) pasaron.
+**Skills usadas/modificadas:** modularidad-archivos; registrar-avance.
+**Próximos pasos:** Publicar el commit en el remoto autorizado y revisar la página en producción.
+**Archivos modificados:** C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/_components/ItinerarioTimeline.tsx; C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/_lib/ui.ts; C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/_lib/jsonld.ts; C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/page.tsx; C:/dev/proyectos/vermilion/public/images/tours/landmarks/el-panecillo-quito.jpg; C:/dev/proyectos/vermilion/public/images/tours/landmarks/mitad-del-mundo.jpg; C:/dev/proyectos/vermilion/docs/estudios-image-attributions.md; C:/dev/proyectos/vermilion/AVANCE.md

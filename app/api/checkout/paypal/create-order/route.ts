@@ -4,10 +4,26 @@ import { paypalCreateOrderSchema } from '@/lib/validation';
 import { createPayPalOrder } from '@/lib/paypal';
 import { db } from '@/lib/firebase';
 import { doc, getDoc } from 'firebase/firestore';
+import { verificarMontoCobro } from '@/lib/checkoutPricing';
 
 export const POST = withValidation(paypalCreateOrderSchema, async (_req, _ctx, data) => {
   try {
-    let verifiedAmount = data.amount;
+    // El monto se valida contra el catalogo antes de crear la orden (no contra lo guardado por el cliente).
+    const verif = verificarMontoCobro({
+      tourId: data.tourId,
+      amount: data.amount,
+      passengers: data.passengersCount,
+      travelDate: data.travelDate,
+    });
+    if (!verif.ok) {
+      console.error(`[SECURITY] PayPal order rejected for ${data.bookingRef}: amount ${data.amount} tour ${data.tourId}`);
+      return NextResponse.json(
+        { success: false, error: 'AMOUNT_MISMATCH', message: verif.motivo },
+        { status: 400 }
+      );
+    }
+
+    let verifiedAmount = verif.amount;
     
     // VERIFICACION: "revise el valor y compare con lo generado y guardado en firebase"
     if (data.bookingRef && db) {

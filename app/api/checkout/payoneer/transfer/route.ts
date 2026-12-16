@@ -6,6 +6,7 @@ import { calculateAndDistributeCommissions } from '@/lib/affiliates';
 import { sendBookingConfirmationEmail } from '@/lib/email';
 import { db, auth } from '@/lib/firebase';
 import { signInAnonymously } from 'firebase/auth';
+import { verificarMontoCobro } from '@/lib/checkoutPricing';
 
 export const runtime = 'nodejs';
 
@@ -17,12 +18,27 @@ export const POST = withValidation(payoneerTransferSchema, async (_req, _ctx, da
       return NextResponse.json({ success: true, bookingRef: data.bookingRef, status: 'pending_payment' });
     }
 
+    // Validar el monto antes de escribir nada en Firestore.
+    const verif = verificarMontoCobro({
+      tourId: data.tourId,
+      amount: data.amount,
+      passengers: data.passengersCount,
+      travelDate: data.travelDate,
+    });
+    if (!verif.ok) {
+      console.error(`[SECURITY] Wire transfer rejected: amount ${data.amount} tour ${data.tourId}`);
+      return NextResponse.json(
+        { success: false, error: 'AMOUNT_MISMATCH', message: verif.motivo },
+        { status: 400 }
+      );
+    }
+
     let bookingRef = data.bookingRef;
     if (!bookingRef || !bookingRef.startsWith('R-')) {
       bookingRef = await generateBookingCode(data.tourId || 'custom', data.affiliateCode);
     }
 
-    const finalAmount = Number(data.amount) || 500;
+    const finalAmount = verif.amount;
     const clientName = data.clientName || data.clientEmail.split('@')[0] || 'Viajero Distinguido';
 
     // Authenticate server session for Firestore security rules if needed

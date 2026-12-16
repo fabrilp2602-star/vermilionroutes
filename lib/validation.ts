@@ -254,6 +254,7 @@ export const payoneerTransferSchema = z.object({
   currency: z.enum(['USD', 'EUR']).default('USD'),
   travelDate: z.string().optional(),
   guestsCount: z.string().optional(),
+  passengersCount: z.number().int().min(1).max(50).optional(),
   locale: z.string().optional(),
   affiliateCode: z.string().optional(),
   notes: z.string().optional(),
