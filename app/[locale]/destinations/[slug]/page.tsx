@@ -164,7 +164,7 @@ export default async function DestinationPage({
       )}
 
       {/* PORTADA */}
-      <section className="relative flex items-end min-h-[660px] h-[calc(90svh-40px)] md:h-[82vh] md:min-h-[640px] lg:min-h-[700px] w-full overflow-hidden">
+      <section className="relative flex items-end min-h-[590px] h-[calc(80svh-40px)] md:h-[74vh] md:min-h-[570px] lg:min-h-[630px] w-full overflow-hidden">
         <Image
           src={dest.image}
           alt={name}
@@ -192,31 +192,37 @@ export default async function DestinationPage({
             className="absolute inset-0"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/15" />
 
-        <div className="relative z-10 w-full max-w-5xl mx-auto px-5 sm:px-6 pt-32 sm:pt-40 pb-20 sm:pb-28">
+        <div className="relative z-10 w-full max-w-5xl mx-auto px-5 sm:px-6 pt-28 sm:pt-36 pb-20 sm:pb-28">
           <Link
             href={`/${locale}/tours`}
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300 hover:text-emerald-200 transition-colors mb-4"
+            className="inline-flex items-center gap-2 rounded-full bg-black/45 backdrop-blur-md border border-white/20 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/95 hover:bg-black/65 transition-colors mb-5"
           >
-            <MapPin className="w-3.5 h-3.5" />
+            <MapPin className="w-3.5 h-3.5 text-emerald-300" />
             {ui('allDestinations')}
           </Link>
-          <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-3 hero-title-shadow">
+          <h1 className="font-serif text-3xl sm:text-5xl lg:text-[56px] font-bold text-white leading-[1.08] tracking-tight text-balance max-w-4xl mb-4 drop-shadow-[0_2px_16px_rgba(0,0,0,0.45)]">
             {name}
           </h1>
-          <p className="text-[15px] sm:text-lg text-zinc-100 max-w-3xl leading-relaxed hero-title-shadow">{t(dest.intro as any)}</p>
+          <p className="text-[15px] sm:text-lg text-white/90 max-w-2xl leading-relaxed drop-shadow-[0_1px_10px_rgba(0,0,0,0.55)]">{t(dest.intro as any)}</p>
         </div>
-        {/* Curva de transición estilo revista premium */}
+        {/* Doble curva de transición estilo revista premium (blanca/slate detrás + crema/zinc-950 delante) */}
         <div className="absolute -bottom-1 left-0 right-0 z-10 pointer-events-none" aria-hidden="true">
           <svg
-            viewBox="0 0 1440 100"
+            viewBox="0 0 1440 120"
             preserveAspectRatio="none"
-            className="w-full h-[60px] sm:h-[90px] text-[#FAF8F5] dark:text-zinc-950"
+            className="w-full h-[72px] sm:h-[108px]"
           >
+            {/* Onda trasera: blanca suave en modo claro, slate translúcido en modo oscuro */}
             <path
-              d="M0,40 C240,90 480,90 720,55 C960,20 1200,10 1440,45 L1440,100 L0,100 Z"
-              fill="currentColor"
+              d="M0,65 C280,15 540,95 860,42 C1120,0 1300,40 1440,22 L1440,120 L0,120 Z"
+              className="fill-white/80 dark:fill-zinc-800/80"
+            />
+            {/* Onda delantera: crema editorial en modo claro, zinc-950 en modo oscuro */}
+            <path
+              d="M0,48 C240,104 500,102 740,62 C980,22 1220,16 1440,56 L1440,120 L0,120 Z"
+              className="fill-[#FAF8F5] dark:fill-zinc-950"
             />
           </svg>
         </div>
