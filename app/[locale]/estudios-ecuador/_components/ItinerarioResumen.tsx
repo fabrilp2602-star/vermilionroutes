@@ -1,5 +1,6 @@
 'use client';
 
+import { stayLink } from '@/data/stays';
 import { type ReactNode } from 'react';
 import { Ship, Star, Gem, Compass, Leaf } from 'lucide-react';
 import type { Modalidad } from '../_lib/types';
@@ -90,12 +91,12 @@ export function ItinerarioResumen({ modalidad: m, lang, ui }: Props) {
           {m.hoteles.length > 0 && (
             <div className="mt-3.5 flex flex-wrap gap-1.5">
               {m.hoteles.map((h) => (
-                <span
+                <a href={stayLink(lang,h)}
                   key={h}
                   className={`rounded-full border px-2.5 py-0.5 text-[10px] font-medium ${c.chip}`}
                 >
-                  {h}
-                </span>
+                  {h} ↗
+                </a>
               ))}
             </div>
           )}

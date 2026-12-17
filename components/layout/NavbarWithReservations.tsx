@@ -1,5 +1,6 @@
 'use client';
 
+import { stayLabels } from '@/data/stays';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -49,6 +50,7 @@ const ReservationDropdown = dynamic(
 export function NavbarWithReservations({ solid = false }: { solid?: boolean } = {}) {
   const [isScrolled, setIsScrolled] = useState(false);
   const activePromo = useActivePromotion();
+  const [expandedPlaces, setExpandedPlaces] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [destinationsOpen, setDestinationsOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
@@ -469,7 +471,7 @@ export function NavbarWithReservations({ solid = false }: { solid?: boolean } = 
             )}
             <button
               suppressHydrationWarning
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-expanded={mobileMenuOpen} aria-controls="mobile-navigation" onClick={() => { setExpandedPlaces(false); setMobileMenuOpen(!mobileMenuOpen); }}
               className="p-2 rounded-xl text-zinc-700 dark:text-zinc-200 bg-white/70 dark:bg-black/60 backdrop-blur-md hover:bg-white dark:hover:bg-zinc-900 border border-zinc-200/70 dark:border-white/10 cursor-pointer shadow-xs transition-colors"
               aria-label="Toggle menu"
             >
@@ -480,30 +482,31 @@ export function NavbarWithReservations({ solid = false }: { solid?: boolean } = 
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-b border-zinc-200/80 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto">
-            <div className="px-3 py-3 space-y-3">
+          <div id="mobile-navigation" className="md:hidden overscroll-contain pb-[env(safe-area-inset-bottom)] border-b border-zinc-200/80 dark:border-white/10 bg-white dark:bg-zinc-950 shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto">
+            <div className="px-4 py-4 space-y-2">
               {/* Navigation */}
-              <nav className="flex flex-col gap-0.5">
+              <nav className="divide-y divide-zinc-200 dark:divide-white/10 mb-4">
                 {navLinks.map((link) => {
                   const isActive = (pathname === link.href) || (link.href !== `/${locale}` && pathname.startsWith(link.href));
                   const Icon = (link as any).icon;
                   return (
-                    <div key={link.name}>
+                    <div key={link.name} className="grid grid-cols-[1fr_auto] items-center">
                       <a
                         href={link.href}
                         onClick={(e) => handleAnchorClick(e, link.href, (link as any).isAnchorToHome)}
-                        className={`flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium transition-colors ${
+                        className={`flex items-center gap-3 px-3 min-h-12 rounded-xl text-sm font-semibold transition-colors ${
                           isActive
                             ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
                             : 'text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-900'
                         }`}
                       >
-                        {Icon && <Icon className="w-5 h-5 flex-shrink-0 opacity-70" />}
+                        {Icon && <Icon className="w-5 h-5 flex-shrink-0 text-emerald-700 dark:text-emerald-400" />}
                         <span className="flex-1">{link.name}</span>
-                        {link.subItems && <ChevronRight className="w-4 h-4 opacity-40" />}
+                        
                       </a>
-                      {link.subItems && (
-                        <div className="ml-11 pl-3 border-l border-zinc-100 dark:border-zinc-800 flex flex-col gap-0.5 mt-0.5 mb-1">
+                      {link.subItems && <button type="button" className="grid size-11 place-items-center rounded-full bg-emerald-500/10 text-emerald-800 dark:text-emerald-300" aria-label={link.name} aria-expanded={expandedPlaces} onClick={() => setExpandedPlaces(v => !v)}><ChevronRight className={expandedPlaces ? "size-4 rotate-90" : "size-4"} /></button>}
+                      {link.subItems && expandedPlaces && (
+                        <div className="col-span-2 ml-5 pl-3 border-l border-zinc-100 dark:border-zinc-800 flex flex-col gap-0.5 mt-0.5 mb-1">
                           {link.subItems.map((sub) => (
                             <a
                               key={sub.name}
@@ -519,6 +522,7 @@ export function NavbarWithReservations({ solid = false }: { solid?: boolean } = 
                     </div>
                   );
                 })}
+              <Link href={`/${locale}/hoteles-y-cruceros`} onClick={() => setMobileMenuOpen(false)} className="flex min-h-12 items-center gap-3 px-3 text-sm font-semibold text-zinc-800 dark:text-zinc-100"><MapPin className="size-5 text-emerald-700 dark:text-emerald-400" />{(stayLabels[locale] ?? stayLabels.en)[0]}</Link>
               </nav>
 
               {/* Botones después del menú principal */}
@@ -526,7 +530,7 @@ export function NavbarWithReservations({ solid = false }: { solid?: boolean } = 
                 type="button"
                 onClick={() => { setMobileMenuOpen(false); openPlanTrip(); }}
                 data-lead-placement="mobile_menu_plan_trip"
-                className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-red-500 px-4 py-3.5 text-sm font-extrabold uppercase tracking-wider text-white shadow-lg"
+                className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-red-500 px-4 py-3 text-sm font-extrabold uppercase tracking-wider text-white shadow-lg"
               >
                 <Sparkles className="w-5 h-5" />
                 {tPlan('cta')}
@@ -534,7 +538,7 @@ export function NavbarWithReservations({ solid = false }: { solid?: boolean } = 
               <Link
                 href={`/${locale}/estudios-ecuador`}
                 onClick={() => { setMobileMenuOpen(false); setDestinationsOpen(false); }}
-                className="w-full flex items-center gap-3 rounded-xl border border-amber-300/30 bg-amber-50/70 px-4 py-3.5 text-base font-semibold text-amber-800 transition-colors hover:bg-amber-100 dark:border-amber-300/20 dark:bg-amber-950/30 dark:text-amber-200 dark:hover:bg-amber-950/50"
+                className="w-full flex items-center gap-3 rounded-xl border border-amber-300/30 bg-amber-50/70 px-4 py-3 text-sm font-semibold text-amber-800 transition-colors hover:bg-amber-100 dark:border-amber-300/20 dark:bg-amber-950/30 dark:text-amber-200 dark:hover:bg-amber-950/50"
               >
                 <BookOpen className="w-5 h-5 flex-shrink-0" />
                 <span className="flex-1">{tNav('studyPrograms')}</span>
@@ -547,7 +551,7 @@ export function NavbarWithReservations({ solid = false }: { solid?: boolean } = 
                   aria-haspopup="true"
                   aria-expanded={reservationModalOpen}
                   aria-label={tRoot('myReservations') || 'Mis Reservas'}
-                  className="w-full flex items-center gap-3 px-4 py-3.5 text-base font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 transition-colors"
+                  className="w-full flex items-center gap-3 px-4 py-3 text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 transition-colors"
                 >
                   <BookOpen className="w-5 h-5 flex-shrink-0" />
                   <span className="flex-1 text-left">{tRoot('myReservations') || 'Mis Reservas'}</span>

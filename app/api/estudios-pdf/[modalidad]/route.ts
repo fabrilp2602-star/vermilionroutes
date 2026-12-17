@@ -22,7 +22,7 @@ export async function GET(
   { params }: { params: Promise<{ modalidad: string }> },
 ) {
   const { modalidad } = await params;
-  if (!(modalidad in options)) return new Response('Not found', { status: 404 });
+  if (!Object.prototype.hasOwnProperty.call(options, modalidad)) return new Response('Not found', { status: 404 });
 
   const localeParam = request.nextUrl.searchParams.get('lang');
   const locale = localeParam === 'zh' || localeParam === 'es' ? localeParam : 'en';

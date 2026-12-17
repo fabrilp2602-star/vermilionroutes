@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/ambassadors',
     '/tours',
     '/estudios-ecuador',
+    '/hoteles-y-cruceros',
     '/blog',
     '/booking',
     '/presentation',

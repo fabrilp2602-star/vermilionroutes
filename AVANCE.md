@@ -67,3 +67,10 @@
 **Skills usadas/modificadas:** modularidad-archivos; registrar-avance.
 **Próximos pasos:** Publicar el commit en el remoto autorizado y revisar las dos rutas en móvil.
 **Archivos modificados:** C:/dev/proyectos/vermilion/components/tours/TourItinerary.tsx; C:/dev/proyectos/vermilion/components/tours/itinerary/TourItineraryDay.tsx; C:/dev/proyectos/vermilion/components/tours/itinerary/itineraryImages.ts; C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador/_components/ItinerarioTimeline.tsx; C:/dev/proyectos/vermilion/AVANCE.md
+
+## [2026-12-17] - Vermilion - Codex
+**Qué se hizo:** Menú móvil plegable, catálogo de alojamientos enlazado, actividades y fotos compartidas en web y PDF.
+**Resultado:** Build 540/540 con advertencias de trazado.
+**Skills usadas/modificadas:** modularidad-archivos, registrar-avance.
+**Próximos pasos:** Completar traducciones y fotografías autorizadas y comprobar producción.
+**Archivos modificados:** C:/dev/proyectos/vermilion/app/[locale]/hoteles-y-cruceros, C:/dev/proyectos/vermilion/data/stays.ts, C:/dev/proyectos/vermilion/components/layout/NavbarWithReservations.tsx, C:/dev/proyectos/vermilion/app/[locale]/estudios-ecuador, C:/dev/proyectos/vermilion/scripts/estudios/prepare-study-pdf.ts

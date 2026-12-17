@@ -18,7 +18,7 @@ const privateDisallow = [
 const SEARCH_AND_AI_BOTS = [
   // Buscadores
   'Googlebot', 'Googlebot-Image', 'Bingbot', 'msnbot', 'Applebot', 'DuckDuckBot', 'YandexBot',
-  'Baiduspider', 'Slurp', 'BraveBot', 'Bravebot', 'Qwantbot', 'Qwantify', 'Ecosia', 'SeznamBot', 'Yeti',
+  'Baiduspider', 'Sogou web spider', '360Spider', 'YisouSpider', 'Slurp', 'BraveBot', 'Bravebot', 'Qwantbot', 'Qwantify', 'Ecosia', 'SeznamBot', 'Yeti',
   // IA: OpenAI, Anthropic, Google, Apple
   'GPTBot', 'OAI-SearchBot', 'ChatGPT-User',
   'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'Claude-Web', 'anthropic-ai',
@@ -41,9 +41,9 @@ const CLONER_BOTS = [
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: SEARCH_AND_AI_BOTS, allow: '/', disallow: privateDisallow },
+      { userAgent: SEARCH_AND_AI_BOTS, allow: ['/', '/api/estudios-pdf/'], disallow: privateDisallow },
       { userAgent: CLONER_BOTS, disallow: '/' },
-      { userAgent: '*', allow: '/', disallow: privateDisallow },
+      { userAgent: '*', allow: ['/', '/api/estudios-pdf/'], disallow: privateDisallow },
     ],
     sitemap: 'https://www.vermilionroutes.com/sitemap.xml',
   };
