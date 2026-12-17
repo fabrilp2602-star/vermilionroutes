@@ -2,6 +2,7 @@ import { LocalizedString } from '@/utils/i18nHelper';
 
 export interface ItineraryDay {
   day: number;
+  period?: string;
   title: LocalizedString;
   titleEs?: string;
   description: LocalizedString;

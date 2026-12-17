@@ -13,7 +13,6 @@ export function DiaFila({ dia, lang, ui }: { dia: Dia; lang: PageLang; ui: UiStr
     <article className="px-6 py-8 sm:px-10">
       <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-white/8 pb-4">
         <span className="text-[11px] uppercase tracking-[0.2em] text-[#C9A84C]">{etiqueta}</span>
-        <span className="text-[11px] tracking-wide text-[#6B6B6B]">{dia.date}</span>
       </header>
       <div className="mt-6 space-y-7">
         {texto.bloques.map((b, i) => (

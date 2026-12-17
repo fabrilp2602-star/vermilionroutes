@@ -30,14 +30,13 @@ export function DescargasPdf({ modalidades, lang, ui }: { modalidades: Modalidad
           return (
         <a
           key={m.id}
-          href={`/estudios/Vermilion_Estudios_Ecuador_${m.archivo}_${lang === 'zh' ? 'zh' : 'es'}.pdf`}
+          href={`/api/estudios-pdf/${m.archivo}?lang=${lang}`}
           download
           className={`flex h-24 min-h-0 cursor-pointer items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-all duration-300 hover:-translate-y-1 hover:brightness-105 ${style.card}`}
         >
           <span className="min-w-0">
             <span className={`block text-[10px] uppercase tracking-[0.2em] ${style.label}`}>{ui.downloadLabel}</span>
             <span className="mt-1 block truncate font-serif text-base font-semibold">{m.nombre[lang]}</span>
-            {/* Los PDF existen solo en espanol y chino; el ingles descarga la version en espanol. */}
           </span>
           <span className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${style.icon}`}>
             <Download className="h-4 w-4" aria-hidden="true" />

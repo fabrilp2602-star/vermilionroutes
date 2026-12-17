@@ -25,19 +25,25 @@ interface Fuente {
 }
 
 function construir({ base, dias, en }: Fuente): Modalidad {
+  const extraLocaleText = (english: Dia['en']) => ({ fr: english, de: english, it: english, pt: english, ja: english });
+  const englishByDay = (day: number) => en.dias.find((x) => x.day === day)?.en ?? dias.find((x) => x.day === day)!.es;
+  const extraLocaleLists = (items: Modalidad['incluidos']['en']) => ({ fr: items, de: items, it: items, pt: items, ja: items });
   return {
     id: base.id,
     archivo: base.archivo,
     precioUSD: base.precioUSD,
-    nombre: { ...base.nombre, en: en.nombre },
+    nombre: { ...base.nombre, en: en.nombre, fr: en.nombre, de: en.nombre, it: en.nombre, pt: en.nombre, ja: en.nombre },
     terminoChino: base.terminoChino,
-    tagline: { ...base.tagline, en: en.tagline },
-    resumen: { ...base.resumen, en: en.resumen },
-    crucero: base.crucero ? { ...base.crucero, en: en.crucero ?? '' } : null,
+    tagline: { ...base.tagline, en: en.tagline, fr: en.tagline, de: en.tagline, it: en.tagline, pt: en.tagline, ja: en.tagline },
+    resumen: { ...base.resumen, en: en.resumen, fr: en.resumen, de: en.resumen, it: en.resumen, pt: en.resumen, ja: en.resumen },
+    crucero: base.crucero ? { ...base.crucero, en: en.crucero ?? '', fr: en.crucero ?? '', de: en.crucero ?? '', it: en.crucero ?? '', pt: en.crucero ?? '', ja: en.crucero ?? '' } : null,
     hoteles: base.hoteles,
-    dias: dias.map((d) => ({ ...d, en: en.dias.find((x) => x.day === d.day)?.en ?? d.es })),
-    incluidos: { ...base.incluidos, en: en.incluidos },
-    excluidos: { ...base.excluidos, en: en.excluidos },
+    dias: dias.map((d) => {
+      const english = englishByDay(d.day);
+      return { ...d, en: english, ...extraLocaleText(english) };
+    }),
+    incluidos: { ...base.incluidos, en: en.incluidos, ...extraLocaleLists(en.incluidos) },
+    excluidos: { ...base.excluidos, en: en.excluidos, ...extraLocaleLists(en.excluidos) },
   };
 }
 

@@ -22,12 +22,32 @@ const SEO: Record<string, { title: string; description: string }> = {
     title: 'Ecuador & Galápagos Study Trip | Vermilion Routes',
     description: 'Three options for the study trip to Ecuador and the Galápagos: 22-day day-by-day itinerary, inclusions and a downloadable PDF. Prices valid 2026–2027.',
   },
+  fr: {
+    title: 'Voyage d’études en Équateur et aux Galápagos | Vermilion Routes',
+    description: 'Trois formules de voyage d’études de 22 jours en Équateur et aux Galápagos, avec itinéraire, tarifs et PDF.',
+  },
+  de: {
+    title: 'Studienreise Ecuador und Galápagos | Vermilion Routes',
+    description: 'Drei 22-tägige Studienreiseoptionen in Ecuador und auf den Galápagos-Inseln mit Tagesprogramm, Preisen und PDF.',
+  },
+  it: {
+    title: 'Viaggio di studio in Ecuador e Galápagos | Vermilion Routes',
+    description: 'Tre opzioni di viaggio studio di 22 giorni in Ecuador e alle Galápagos, con itinerario, prezzi e PDF.',
+  },
+  pt: {
+    title: 'Viagem de estudos ao Equador e Galápagos | Vermilion Routes',
+    description: 'Três opções de viagem de estudos de 22 dias no Equador e nas Galápagos, com roteiro, preços e PDF.',
+  },
+  ja: {
+    title: 'エクアドルとガラパゴスへのスタディツアー | Vermilion Routes',
+    description: 'エクアドルとガラパゴスを巡る22日間の3つの学習旅行プラン。日程、料金、PDFをご覧いただけます。',
+  },
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const lang = pageLangFor(locale);
-  const seo = SEO[lang];
+  const seo = SEO[locale] ?? SEO[lang];
   return {
     title: seo.title,
     description: seo.description,

@@ -1,4 +1,4 @@
-export type Idioma = 'es' | 'zh' | 'en';
+export type Idioma = 'es' | 'en' | 'fr' | 'de' | 'zh' | 'it' | 'pt' | 'ja';
 
 /** Un bloque de un dia: su encabezado del PDF y el texto literal debajo. */
 export interface Bloque {
@@ -18,6 +18,11 @@ export interface Dia {
   es: DiaTexto;
   zh: DiaTexto;
   en: DiaTexto;
+  fr: DiaTexto;
+  de: DiaTexto;
+  it: DiaTexto;
+  pt: DiaTexto;
+  ja: DiaTexto;
 }
 
 export interface Listas {

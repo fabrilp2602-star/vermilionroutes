@@ -3,6 +3,7 @@ import { PdfCtx, drawLabelValue, drawLines, drawLinesJustified } from './pdf-lay
 
 export interface DayData {
   day: string | number;
+  period?: string;
   title: string;
   desc: string;
   meals: string;
@@ -33,7 +34,7 @@ function renderDayText(ctx: PdfCtx, d: DayData, x: number, top: number, w: numbe
   doc.setFontSize(8.5);
   if (draw) {
     doc.setTextColor(6, 78, 59);
-    doc.text(`${t.day.toUpperCase()} ${d.day}`, x, top + 5.5);
+    doc.text(`${t.day.toUpperCase()} ${d.day}${d.period ? ` · ${d.period}` : ''}`, x, top + 5.5);
   }
 
   doc.setFontSize(10);

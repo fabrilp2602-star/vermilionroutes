@@ -1,4 +1,6 @@
-export type PageLang = 'es' | 'zh' | 'en';
+import { STUDY_I18N, type StudyLocale } from './i18n';
+
+export type PageLang = StudyLocale;
 
 export interface UiStrings {
   eyebrow: string;
@@ -49,7 +51,7 @@ export interface UiStrings {
   photoCredit: string;
 }
 
-export const UI: Record<PageLang, UiStrings> = {
+const UI_BASE: Record<'es' | 'zh' | 'en', UiStrings> = {
   es: {
     eyebrow: 'Programa académico internacional',
     h1: 'Viaje de estudios a Ecuador y Galápagos',
@@ -142,7 +144,7 @@ export const UI: Record<PageLang, UiStrings> = {
     noticeBody: '价格可能调整，预订前请确认当前报价与可用性。',
     reserveLabel: '预订此方案',
     reserveHint: '请选择出行日期与人数。下一步可查看总价并选择付款方式。',
-    checkoutTitle: '2023年厄瓜多尔游学',
+    checkoutTitle: '厄瓜多尔游学',
     reserveTravelDate: '出行日期',
     reserveTravelers: '人数',
     reserveTotal: '预估总价',
@@ -195,7 +197,7 @@ export const UI: Record<PageLang, UiStrings> = {
     noticeBody: 'Prices may change. Please confirm rates and availability before booking.',
     reserveLabel: 'Book this option',
     reserveHint: 'Choose a travel date and number of travelers. The next step shows the total and payment options.',
-    checkoutTitle: 'Study trip to Ecuador 2023',
+    checkoutTitle: 'Study trip to Ecuador',
     reserveTravelDate: 'Travel date',
     reserveTravelers: 'Travelers',
     reserveTotal: 'Estimated total',
@@ -211,8 +213,17 @@ export const UI: Record<PageLang, UiStrings> = {
   },
 };
 
-/** Idiomas con programa completo; cualquier otro locale muestra el ingles. */
+const SUPPORTED_LOCALES: PageLang[] = ['es', 'en', 'fr', 'de', 'zh', 'it', 'pt', 'ja'];
+
+export const UI: Record<PageLang, UiStrings> = Object.fromEntries(
+  SUPPORTED_LOCALES.map((locale) => [locale, {
+    ...UI_BASE[locale === 'es' || locale === 'zh' ? locale : 'en'],
+    ...STUDY_I18N[locale],
+  }]),
+) as Record<PageLang, UiStrings>;
+
+/** La interfaz tiene ocho idiomas; el texto completo del programa existe actualmente en español, inglés y chino. */
 export function pageLangFor(locale: string): PageLang {
-  if (locale === 'zh' || locale === 'es' || locale === 'en') return locale;
+  if (SUPPORTED_LOCALES.includes(locale as PageLang)) return locale as PageLang;
   return 'en';
 }

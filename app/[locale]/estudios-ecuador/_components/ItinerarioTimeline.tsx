@@ -5,6 +5,7 @@ import { Compass } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { Modalidad, Dia } from '../_lib/types';
 import type { PageLang, UiStrings } from '../_lib/ui';
+import { STUDY_PERIODS } from '../_lib/i18n';
 import { zonaDelDia } from '../_lib/zonas';
 
 interface Props {
@@ -32,28 +33,121 @@ interface ImageRule {
   candidates: DayImage[];
 }
 
+interface TimelineActivity {
+  day: Dia;
+  period?: string;
+}
+
+const CONTENT_LANG: Record<PageLang, 'es' | 'en' | 'zh'> = {
+  es: 'es', en: 'en', zh: 'zh', fr: 'en', de: 'en', it: 'en', pt: 'en', ja: 'en',
+};
+
+function normalizePlace(value: string): string {
+  return value.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function localizePeriod(period: string | undefined, lang: PageLang): string | undefined {
+  if (!period) return undefined;
+  const normalized = normalizePlace(period);
+  const key = /^(morning|manana|上午|午前)$/.test(normalized) ? 'morning'
+    : /^(afternoon|tarde|下午|午後)$/.test(normalized) ? 'afternoon'
+      : /^(evening|night|noche|晚上|夜)$/.test(normalized) ? 'evening' : null;
+  return key ? STUDY_PERIODS[lang][key] : period;
+}
+
+function activityTitle(base: string, text: string, index: number, count: number): string {
+  const parts = base.split(/\s*\/\s*/).map((part) => part.trim()).filter(Boolean);
+  if (count > 1 && parts.length === count) return parts[index];
+  const firstSentence = text.split(/[.!?。]/, 1)[0].trim();
+  return firstSentence.length > 2 && firstSentence.length <= 48 ? firstSentence : base;
+}
+
+function splitTimedText(text: string, lang: PageLang): { period: string; text: string }[] {
+  const contentLang = CONTENT_LANG[lang];
+  const expressions: Record<'es' | 'en' | 'zh', { key: string; label: string; pattern: RegExp }[]> = {
+    es: [
+      { key: 'Mañana', label: 'Mañana', pattern: /(?:^|\s)(?:por la mañana|mañana)\s*[,;:·]?\s*/i },
+      { key: 'Tarde', label: 'Tarde', pattern: /(?:^|\s)(?:después del almuerzo(?: local)?|por la tarde|tarde)\s*[,;:·]?\s*/i },
+      { key: 'Noche', label: 'Noche', pattern: /(?:^|\s)(?:por la noche|noche)\s*[,;:·]?\s*/i },
+    ],
+    en: [
+      { key: 'Morning', label: 'Morning', pattern: /(?:^|\s)(?:in the morning|morning)\s*[,;:·]?\s*/i },
+      { key: 'Afternoon', label: 'Afternoon', pattern: /(?:^|\s)(?:after lunch|in the afternoon|afternoon)\s*[,;:·]?\s*/i },
+      { key: 'Evening', label: 'Evening', pattern: /(?:^|\s)(?:in the evening|evening)\s*[,;:·]?\s*/i },
+    ],
+    zh: [
+      { key: '上午', label: '上午', pattern: /(?:^|\s)(?:今天早上|上午)\s*[:：·]?\s*/ },
+      { key: '下午', label: '下午', pattern: /(?:^|\s)(?:当地午餐后|午餐后|下午)\s*[:：·]?\s*/ },
+      { key: '晚上', label: '晚上', pattern: /(?:^|\s)晚上\s*[:：·]?\s*/ },
+    ],
+  };
+  const markers = expressions[contentLang]
+    .flatMap((item) => {
+      const match = item.pattern.exec(text);
+      return match ? [{ index: match.index + match[0].length, period: item.label, end: match.index }] : [];
+    })
+    .sort((a, b) => a.end - b.end);
+  if (markers.length === 0) return [{ period: '', text: text.trim() }];
+  const leadingText = text.slice(0, markers[0].end).trim();
+  const timedParts = markers.map((marker, index) => ({
+    period: marker.period,
+    text: text.slice(marker.index, markers[index + 1]?.end ?? text.length).trim(),
+  })).filter((item) => item.text.length > 0);
+  return leadingText ? [{ period: '', text: leadingText }, ...timedParts] : timedParts;
+}
+
+function activitiesForDay(day: Dia, lang: PageLang): TimelineActivity[] {
+  const contentLang = CONTENT_LANG[lang];
+  const blocks = day[contentLang].bloques;
+  const activities: { title: string; period?: string; text: string }[] = [];
+  for (const block of blocks) {
+    const continuation = /^(?:continuación|continuation|继续)\s*[:：·]/i.test(block.titulo);
+    const continuationPlace = block.titulo.replace(/^(?:continuación|continuation|继续)\s*[:：·]\s*/i, '').trim();
+    const titlePeriod = /^(mañana|tarde|noche|morning|afternoon|evening|上午|下午|晚上)\s*[:：·]\s*/i.exec(block.titulo);
+    const title = block.titulo.replace(/^(?:continuación|continuation|继续)\s*[:：·]\s*/i, '').replace(/^(?:mañana|tarde|noche|morning|afternoon|evening|上午|下午|晚上)\s*[:：·]\s*/i, '').trim();
+    const chunks = splitTimedText(block.texto, contentLang);
+    const previous = activities[activities.length - 1];
+    const samePlace = continuation && previous && normalizePlace(`${previous.title} ${previous.text}`).includes(normalizePlace(continuationPlace));
+    if (samePlace) {
+      previous.text += ` ${chunks.map((item) => item.text).join(' ')}`;
+      continue;
+    }
+    if (chunks.length > 1) {
+      chunks.forEach((chunk, index) => activities.push({
+        title: activityTitle(title, chunk.text, index, chunks.length),
+        period: chunk.period || titlePeriod?.[1],
+        text: chunk.text,
+      }));
+    } else if (titlePeriod || chunks[0]?.period) {
+      const text = chunks[0]?.text ?? block.texto;
+      activities.push({ title: activityTitle(title, text, 0, 1), period: titlePeriod?.[1] ?? chunks[0]?.period, text });
+    } else {
+      activities.push({ title, period: continuation ? previous?.period : undefined, text: chunks[0]?.text ?? block.texto });
+    }
+  }
+  if (!activities.length) return [{ day }];
+  return activities.map((activity) => {
+    const section = { ...day[contentLang], bloques: [{ titulo: activity.title, texto: activity.text }] };
+    return {
+      period: localizePeriod(activity.period, lang),
+      day: { ...day, date: '', [contentLang]: section, [lang]: section },
+    };
+  });
+}
+
 const IMAGE_RULES: ImageRule[] = [
   { pattern: /papallacta|termas|thermal/, candidates: [
     { src: '/images/tours/16-9/papallacta-laguna-16-9.webp', alt: 'Laguna de Papallacta' },
     { src: '/images/tours/16-9/papallacta-lagunas-paramo-16-9.webp', alt: 'Páramo de Papallacta' },
     { src: '/images/tours/16-9/papallacta-volcan-16-9.webp', alt: 'Volcán cercano a Papallacta' },
   ] },
-  { pattern: /mitad del mundo|intinan|ecuatorial/, candidates: [
+  { pattern: /mitad del mundo|intinan|ecuatorial|赤道纪念碑|赤道线/, candidates: [
     {
-      src: '/images/tours/landmarks/mitad-del-mundo.jpg',
+      src: '/images/tours/16-9/mitad-del-mundo-16-9.webp',
       alt: 'Monumento de la Mitad del Mundo en Ecuador',
-      width: 960,
-      height: 1280,
-      credit: {
-        author: 'Pedro M. Martínez Corada (Saldeplata)',
-        authorUrl: 'https://commons.wikimedia.org/wiki/User:Saldeplata',
-        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mitad-mundo.jpg',
-        license: 'CC BY-SA 4.0',
-        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-      },
     },
   ] },
-  { pattern: /panecillo|virgen de quito/, candidates: [
+  { pattern: /panecillo|virgen de quito|面包山|基多圣母/, candidates: [
     {
       src: '/images/tours/landmarks/el-panecillo-quito.jpg',
       alt: 'Virgen de El Panecillo en Quito',
@@ -100,7 +194,7 @@ const IMAGE_RULES: ImageRule[] = [
   { pattern: /baltra/, candidates: [
     { src: '/images/tours/16-9/galapagos-baltra-island-16-9.webp', alt: 'Isla Baltra' },
   ] },
-  { pattern: /isabela|sierra negra/, candidates: [
+  { pattern: /isabela|sierra negra|punta moreno|bahía elizabeth|bahia elizabeth|elizabeth bay|bahía urbina|bahia urbina/, candidates: [
     { src: '/images/tours/16-9/galapagos-isabela-island-16-9.webp', alt: 'Isla Isabela' },
     { src: '/images/tours/16-9/galapagos-isabela-island-16-9.1.webp', alt: 'Costa de Isabela' },
   ] },
@@ -127,11 +221,8 @@ const IMAGE_RULES: ImageRule[] = [
   ] },
 ];
 
-function imagesForDay(day: Dia, usedImages: Set<string>): DayImage[] {
-  const searchable = [
-    ...day.es.bloques.flatMap((block) => [block.titulo, block.texto]),
-    ...day.en.bloques.flatMap((block) => [block.titulo, block.texto]),
-  ].join(' ').toLowerCase();
+function imagesForDay(day: Dia, lang: PageLang, usedImages: Set<string>): DayImage[] {
+  const searchable = day[lang].bloques.flatMap((block) => [block.titulo, block.texto]).join(' ').toLowerCase();
 
   const selected: DayImage[] = [];
   for (const rule of IMAGE_RULES) {
@@ -146,14 +237,14 @@ function imagesForDay(day: Dia, usedImages: Set<string>): DayImage[] {
   return selected;
 }
 
-function DayMeta({ day, lang, ui }: { day: Dia; lang: PageLang; ui: UiStrings }) {
+function DayMeta({ day, lang, ui, period }: { day: Dia; lang: PageLang; ui: UiStrings; period?: string }) {
   const zone = zonaDelDia(day);
   return (
     <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-white/8 pb-4">
       <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C9A84C]">
         {lang === 'zh' ? `第 ${day.day} 天` : `${ui.day} ${day.day}`}
       </span>
-      <span className="text-[11px] tracking-wide text-[#6B6B6B]">{day.date}</span>
+      {period && <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#E8D9A6]">{period}</span>}
       <span className="ml-auto text-[10px] uppercase tracking-[0.16em] text-[#8A8A8A]">{ui.zonas[zone]}</span>
     </header>
   );
@@ -198,19 +289,6 @@ function DayImageFigure({ image, ui }: { image: DayImage; ui: UiStrings }) {
   );
 }
 
-function DayMobileContent({ day, lang, images, ui }: { day: Dia; lang: PageLang; images: DayImage[]; ui: UiStrings }) {
-  return (
-    <div className="space-y-5 md:hidden">
-      {day[lang].bloques.map((block, index) => (
-        <section key={`${day.day}-mobile-block-${index}`} className="space-y-3">
-          {images[index] && <DayImageFigure image={images[index]} ui={ui} />}
-          <p className="hyphens-auto text-[13px] leading-6 text-[#CFCFCF] [text-align:justify]" lang={lang}>{block.texto}</p>
-        </section>
-      ))}
-    </div>
-  );
-}
-
 function DayChips({ day, lang, ui }: { day: Dia; lang: PageLang; ui: UiStrings }) {
   const text = day[lang];
   const lodging = text.alojamiento && text.alojamiento !== '—' ? text.alojamiento : null;
@@ -226,10 +304,10 @@ function DayChips({ day, lang, ui }: { day: Dia; lang: PageLang; ui: UiStrings }
   );
 }
 
-function DayText({ day, lang, ui }: { day: Dia; lang: PageLang; ui: UiStrings }) {
+function DayText({ day, lang, ui, period }: { day: Dia; lang: PageLang; ui: UiStrings; period?: string }) {
   return (
     <article className="min-w-0 rounded-2xl border border-white/8 bg-[#0d0d12] p-4 shadow-[0_16px_50px_rgba(0,0,0,0.18)] md:p-7">
-      <DayMeta day={day} lang={lang} ui={ui} />
+      <DayMeta day={day} lang={lang} ui={ui} period={period} />
       <div className="mt-6">
         <DayTitles day={day} lang={lang} />
         <DayBody day={day} lang={lang} />
@@ -241,19 +319,21 @@ function DayText({ day, lang, ui }: { day: Dia; lang: PageLang; ui: UiStrings })
 
 export function ItinerarioTimeline({ modalidad, lang, ui }: Props) {
   const usedImages = new Set<string>();
+  const timeline = modalidad.dias.flatMap((source) => activitiesForDay(source, lang));
 
   return (
     <ol key={modalidad.id} className="relative space-y-8 py-3 md:space-y-16 md:py-4">
       <span aria-hidden="true" className="pointer-events-none absolute bottom-8 left-3.5 top-8 block w-px bg-[#C9A84C]/30 md:left-1/2" />
-      {modalidad.dias.map((day, index) => {
+      {timeline.map(({ day, period }, index) => {
         const imageLeft = index % 2 === 0;
-        const images = imagesForDay(day, usedImages);
+        const images = imagesForDay(day, lang, usedImages);
+        const image = images[0];
         const imageSlot = imageLeft ? 'md:col-start-1' : 'md:col-start-3';
         const textSlot = imageLeft ? 'md:col-start-3' : 'md:col-start-1';
 
         return (
           <motion.li
-            key={day.day}
+            key={`${day.day}-${period ?? 'full'}-${index}`}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.22, margin: '-8% 0px -8% 0px' }}
@@ -263,11 +343,9 @@ export function ItinerarioTimeline({ modalidad, lang, ui }: Props) {
             <span aria-hidden="true" className="absolute left-2 top-0 z-10 flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#0A0A0F] bg-[#C9A84C] text-[10px] font-black text-[#0A0A0F] md:left-1/2 md:top-6 md:h-8 md:w-8 md:-translate-x-1/2 md:text-xs">
               {day.day}
             </span>
-            <div className={`hidden w-full self-center overflow-hidden rounded-2xl border border-white/10 bg-[#111118] shadow-[0_18px_45px_rgba(0,0,0,0.25)] md:row-start-1 md:block ${images.length > 1 ? 'grid grid-cols-1 gap-2 p-2' : ''} ${imageSlot}`}>
-              {images.length > 0 ? (
-                images.map((image) => (
-                  <DayImageFigure key={image.src} image={image} ui={ui} />
-                ))
+            <div className={`hidden w-full self-center md:row-start-1 md:block ${imageSlot}`}>
+              {image ? (
+                <DayImageFigure image={image} ui={ui} />
               ) : (
                 <div className="flex min-h-40 flex-col items-center justify-center gap-3 px-6 py-10 text-center text-[#C9A84C]">
                   <Compass className="h-8 w-8" aria-hidden="true" />
@@ -276,18 +354,17 @@ export function ItinerarioTimeline({ modalidad, lang, ui }: Props) {
               )}
             </div>
             <div className={`hidden md:row-start-1 md:block ${textSlot}`}>
-              <DayText day={day} lang={lang} ui={ui} />
+              <DayText day={day} lang={lang} ui={ui} period={period} />
             </div>
-            <div className="order-1 min-w-0 rounded-2xl border border-white/8 bg-[#0d0d12] p-4 shadow-[0_16px_50px_rgba(0,0,0,0.18)] md:hidden">
-              <div className="pl-10">
-                <DayMeta day={day} lang={lang} ui={ui} />
-                <div className="mt-4">
-                  <DayTitles day={day} lang={lang} />
-                </div>
+            <article className="order-1 min-w-0 rounded-2xl border border-white/8 bg-[#0d0d12] p-4 shadow-[0_16px_50px_rgba(0,0,0,0.18)] md:hidden">
+              <div className="mb-4 pl-10">
+                <DayMeta day={day} lang={lang} ui={ui} period={period} />
+                <div className="mt-4"><DayTitles day={day} lang={lang} /></div>
               </div>
-            </div>
-            <article className="order-2 min-w-0 rounded-2xl border border-white/8 bg-[#0d0d12] p-4 shadow-[0_16px_50px_rgba(0,0,0,0.18)] md:hidden">
-              <DayMobileContent day={day} lang={lang} images={images} ui={ui} />
+              <div className="space-y-4">
+                {image ? <DayImageFigure image={image} ui={ui} /> : <div className="flex min-h-24 items-center justify-center rounded-xl border border-white/10 text-[#C9A84C]"><Compass aria-hidden="true" /></div>}
+                <DayBody day={day} lang={lang} />
+              </div>
               <DayChips day={day} lang={lang} ui={ui} />
             </article>
           </motion.li>

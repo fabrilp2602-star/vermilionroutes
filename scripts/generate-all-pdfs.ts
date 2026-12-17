@@ -12,12 +12,16 @@ import {
 import { createCtx, drawSectionTitle, drawTwoColumnList, drawLines, drawLinesJustified } from './pdf/pdf-layout';
 import { drawDayBlock, drawCardDayBlock } from './pdf/pdf-days';
 
-// Salida: por defecto la carpeta de produccion. Para pruebas usar PDF_OUTPUT_DIR.
 const DEFAULT_OUTPUT_DIR = 'C:/Users/pablo/hermes/projects/vermilion/tours-pdf';
 const OUTPUT_DIR = path.resolve(process.env.PDF_OUTPUT_DIR || DEFAULT_OUTPUT_DIR);
-const CJK_FONT_PATH = 'C:/Windows/Fonts/simsunb.ttf';
+const CJK_FONT_PATH = process.env.STUDY_CJK_FONT_PATH || (process.platform === 'win32'
+  ? 'C:/Windows/Fonts/simsunb.ttf'
+  : path.join(process.cwd(), 'assets/fonts/NotoSansSC-Regular.ttf'));
 
 function registerCjkFont(doc: any) {
+  if (!fs.existsSync(CJK_FONT_PATH)) {
+    throw new Error('Chinese PDF font is unavailable. Set STUDY_CJK_FONT_PATH to a licensed CJK font file.');
+  }
   const b64 = fs.readFileSync(CJK_FONT_PATH).toString('base64');
   doc.addFileToVFS('cjk.ttf', b64);
   doc.addFont('cjk.ttf', 'cjk', 'normal');
@@ -294,6 +298,7 @@ export async function buildPDFForTour(tour: Tour, locale: string = 'es'): Promis
         mainDayIndex++;
         drawDayBlock(ctx, {
           day: dayItem.day,
+          period: dayItem.period,
           title: dayTitle,
           desc: rawDayDesc,
           meals: dayMeals,
@@ -382,7 +387,7 @@ export async function buildPDFForTour(tour: Tour, locale: string = 'es'): Promis
   return Buffer.from(doc.output('arraybuffer'));
 }
 
-// Filtros opcionales para pruebas: PDF_LOCALES=en  PDF_TOUR_IDS=galapagos-8days,ecuador-fantastic-8days
+// Filtros opcionales: PDF_LOCALES=en PDF_TOUR_IDS=galapagos-8days,ecuador-fantastic-8days
 const LOCALES = (process.env.PDF_LOCALES || 'es,en').split(',').map(s => s.trim()).filter(Boolean);
 const ONLY_IDS = process.env.PDF_TOUR_IDS
   ? new Set(process.env.PDF_TOUR_IDS.split(',').map(s => s.trim()))
@@ -407,7 +412,6 @@ async function main() {
   process.exit(0);
 }
 
-// Solo se ejecuta como CLI; asi otros scripts pueden importar buildPDFForTour sin disparar la generacion de tours.
 if (process.argv[1]?.replace(/\\/g, '/').toLowerCase().endsWith('generate-all-pdfs.ts')) {
   main().catch(err => {
     console.error('Fatal error generating PDFs:', err);
