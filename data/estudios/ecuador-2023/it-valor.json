@@ -1,0 +1,358 @@
+{
+  "nombre": "Premium",
+  "tagline": "Hotel di fama internazionale a ogni tappa, con una crociera di 5 giorni alle Galápagos.",
+  "resumen": "Wyndham Garden e Dann Carlton a seconda della tappa, con una crociera di 5 giorni a bordo di NEMO I.",
+  "crucero": "NEMO I, 5 giorni (giorni 16–20)",
+  "incluidos": {
+    "continental": [
+      "Sistemazione in camere doppie o triple.",
+      "Trasporto privato per tutto l’itinerario con autista di lingua spagnola.",
+      "Guida di lingua inglese.",
+      "Pasti indicati nell’itinerario.",
+      "Attività ed escursioni menzionate nel programma.",
+      "Tasse alberghiere."
+    ],
+    "galapagos": [
+      "Biglietti aerei di andata e ritorno Quito–Galápagos–Quito.",
+      "Tutti i trasferimenti tra gli aeroporti e la nave da crociera.",
+      "Crociera di 5 giorni a bordo di NEMO I con cabina doppia con bagno privato, tre pasti al giorno, visite guidate, guida naturalistica bilingue (inglese/spagnolo) e attrezzatura per lo snorkeling.",
+      "Una notte all’Hotel Ikala di Santa Cruz in camera doppia o tripla, con attività ambientali e didattiche e tre pasti al giorno."
+    ],
+    "amazonia": [
+      "Trasferimenti Quito–Tena–Quito.",
+      "Una notte al Suchipakari in camera doppia o tripla.",
+      "Pasti indicati nell’itinerario, guida naturalistica bilingue (inglese/spagnolo), escursioni e visite come da programma."
+    ]
+  },
+  "excluidos": {
+    "continental": [
+      "Pasti non menzionati nell’itinerario, bevande extra e alcoliche.",
+      "Attività non specificate, spese personali e mance.",
+      "Ingressi ai musei e attività elencate (indicati come esclusi nell’originale)."
+    ],
+    "galapagos": [
+      "Ingresso al Parco nazionale delle Galápagos: 100 USD a persona.",
+      "Carta di transito: 20 USD a persona.",
+      "Pasti non indicati, attività non specificate, bibite analcoliche e bevande alcoliche.",
+      "Mute per la crociera (nell’originale si fa riferimento a «Galaxy», da confermare).",
+      "Assicurazione di viaggio e sanitaria (consigliata). Mance e spese personali."
+    ],
+    "amazonia": [
+      "Pasti non indicati, attività non specificate, spese personali e mance.",
+      "Stivali di gomma di misura superiore al 43 (taglie USA).",
+      "Attrezzatura personale: torcia, impermeabile e altri articoli."
+    ]
+  },
+  "dias": [
+    {
+      "day": 1,
+      "it": {
+        "bloques": [
+          {
+            "titulo": "ARRIVO A QUITO / ACCOGLIENZA IN AEROPORTO /",
+            "texto": "Benvenuti in Ecuador! Arrivo all’aeroporto internazionale Mariscal Sucre di Quito, situato a Tababela. Il nostro cordiale autista aspetterà il gruppo nell’area degli arrivi internazionali con un cartello identificativo e vi accompagnerà in hotel a Quito. Tempo libero per riposare e prepararsi a iniziare questa avventura in Ecuador."
+          }
+        ],
+        "alojamiento": "Hotel Wyndham Garden",
+        "comidas": "— / — / cena"
+      }
+    },
+    {
+      "day": 2,
+      "it": {
+        "bloques": [
+          {
+            "titulo": "OTAVALO / MERCATO / LABORATORIO DI LAVORAZIONE DEL LEGNO / PERNOTTAMENTO IN COMUNITÀ",
+            "texto": "Dopo colazione partiremo per un’escursione di un’intera giornata. Raggiungeremo Otavalo in circa due ore e mezza di viaggio, con una sosta a Cayambe per assaggiare i biscotti tradizionali serviti con dulce de leche e queso de hoja. A Otavalo visiteremo i laboratori locali per osservare la tessitura e la costruzione di strumenti musicali, la cascata di Peguche e il mercato artigianale, uno dei più grandi del Sud America. Infine ci trasferiremo in una comunità indigena per trascorrere la notte presso una famiglia ospitante e conoscerne la vita quotidiana, gli usi e le tradizioni."
+          }
+        ],
+        "alojamiento": "soggiorno in comunità (categoria media / superiore, come indicato nell’originale)",
+        "comidas": "colazione / pranzo / cena"
+      }
+    },
+    {
+      "day": 3,
+      "it": {
+        "bloques": [
+          {
+            "titulo": "ATTIVITÀ NELLA COMUNITÀ / RIENTRO A QUITO",
+            "texto": "Trascorreremo una giornata tipica nella comunità di La Calera. I ragazzi potranno interagire, imparare attraverso attività pratiche e gustare un pranzo tradizionale preparato nella comunità. Dopo colazione parteciperanno ai lavori agricoli, aiuteranno ad arare con i buoi e conosceranno diversi metodi di coltivazione. Visiteremo poi piccole imprese locali: un orto botanico e laboratori di creazione di gioielli con semi, ricamo, tessitura e calzature artigianali. Infine pranzeremo con piatti tradizionali cotti sul fuoco a legna in un ristorante gestito dalle donne della comunità, dove si potrà assaggiare il cuy (porcellino d’India), animale tipico delle Ande. Rientro a Quito."
+          }
+        ],
+        "alojamiento": "Hotel Wyndham Garden",
+        "comidas": "colazione / pranzo / cena"
+      }
+    },
+    {
+      "day": 4,
+      "it": {
+        "bloques": [
+          {
+            "titulo": "SCAMBIO SCOLASTICO, GIORNO 1 / CENTRO COLONIALE, CHIESE ED EL PANECILLO",
+            "texto": "In mattinata i ragazzi parteciperanno ad attività di scambio presso una scuola secondaria. Dopo un pranzo tipico dedicheremo mezza giornata alla visita del centro coloniale di Quito. La capitale ecuadoriana fu fondata nel 1534 sui resti di una città inca e nel 1978 fu dichiarata patrimonio culturale dell’umanità dall’UNESCO per il suo centro storico ben conservato. Il percorso ci porterà in alcuni dei luoghi più belli e ricchi di storia della città: la Basilica del Voto Nazionale, Plaza Grande, la chiesa della Compañía, Plaza de San Francisco, dove ascolteremo la leggenda di Cantuña, e La Ronda. El Panecillo è una collina naturale a circa 3.000 metri sul livello del mare, nel centro di Quito, che deve il nome alla sua forma simile a una pagnotta. Da questo belvedere, una delle attrazioni più visitate della città, si possono osservare la struttura urbana della capitale e il suo centro storico. Sulla cima si erge la monumentale Vergine di Quito, una scultura in alluminio installata nel 1975 e composta da 7.400 pezzi numerati, assemblati come un puzzle. Il testo originale la descrive come una delle opere in alluminio più alte del mondo, al 58º posto tra le statue e le raffigurazioni più alte, persino più alta del Cristo Redentore in Brasile. Rientro in hotel."
+          },
+          {
+            "titulo": "PROSEGUIMENTO",
+            "texto": "Visiteremo poi il Museo Intiñan, dove si svolgono vari esperimenti legati ai due emisferi. L’ordine delle attività può variare in base alle condizioni meteorologiche. Nota: non dimenticate di portare il passaporto se desiderate ricevere un timbro speciale della linea dell’equatore. Rientro in hotel."
+          }
+        ],
+        "alojamiento": "Hotel Wyndham Garden",
+        "comidas": "colazione / pranzo / cena"
+      }
+    },
+    {
+      "day": 5,
+      "it": {
+        "bloques": [
+          {
+            "titulo": "SCAMBIO SCOLASTICO, GIORNO 2 / VISITA DI MEZZA GIORNATA A",
+            "texto": "In mattinata, attività di scambio presso una scuola secondaria. Attraverso i musei conosceremo la cultura, la storia e le usanze locali. Visiteremo il Museo della Banca Centrale, con collezioni di reperti archeologici, ceramiche, oggetti coloniali e opere d’arte di epoca repubblicana e contemporanea. Tra i pezzi di spicco figurano il Sole d’oro della cultura La Tolita, simbolo della Banca Centrale dell’Ecuador, e opere di Legarda, Caspicara e Samaniego. Visiteremo poi la Capilla del Hombre, il grande progetto del pittore iberoamericano Oswaldo Guayasamín. È uno spazio per riflettere sulla storia da una prospettiva latinoamericana, dal Messico alla Patagonia e dalle culture antiche alla mescolanza di popoli e culture di oggi. È un punto di riferimento aperto a tutti per guardare al passato e pensare al futuro. Rientro in hotel."
+          }
+        ],
+        "alojamiento": "Hotel Wyndham Garden",
+        "comidas": "colazione / pranzo / cena"
+      }
+    },
+    {
+      "day": 6,
+      "it": {
+        "bloques": [
+          {
+            "titulo": "SCAMBIO SCOLASTICO, GIORNO 3 / MITAD DEL MUNDO E COMUNITÀ INDIGENE",
+            "texto": "In mattinata i ragazzi parteciperanno alle attività scolastiche. Nel pomeriggio visiteremo la Mitad del Mundo e osserveremo il cratere del Pululahua, uno dei pochi crateri abitati al mondo, situato in un’importante riserva geobotanica. Visiteremo poi il complesso turistico e il monumento ufficiale alla linea dell’equatore, dove potrete scattare una foto con un piede in ciascun emisfero."
+          }
+        ],
+        "alojamiento": null,
+        "comidas": null
+      }
+    },
+    {
+      "day": 7,
+      "it": {
+        "bloques": [
+          {
+            "titulo": "TENA, GIORNO 1 / CAMMINATA NELLA FORESTA / PERCORSO GRAN",
+            "texto": "Ci dirigeremo verso la foresta amazzonica, nella zona di Tena, a circa quattro ore di auto da Quito. All’arrivo la guida presenterà sei sentieri di diversa difficoltà, con camminate da mezz’ora a quattro ore. I sentieri attraversano la fitta foresta tropicale, collegano fiumi e lagune e passano per terreni fangosi, offrendo sempre la possibilità di cercare gli elusivi animali selvatici della regione. Scopriremo i segreti di questo territorio, le sue caratteristiche, i metodi di coltivazione biodinamica e l’influenza di alcune piante medicinali su altre. Ogni specie ha la sua storia e la sua eredità. È un percorso pieno di vita, dove numerose specie, frutti, piante, fiori e animali selvatici si sviluppano seguendo i propri cicli biologici. Attività facoltativa: passeggiata notturna accompagnata dal coro delle rane che annuncia il risveglio di nuove forme di vita nel buio della foresta. Ricordate di portare una torcia per cercare animali notturni come scimmie, gufi, serpenti, anfibi e caimani. È anche un luogo eccellente per ammirare stelle e costellazioni."
+          }
+        ],
+        "alojamiento": "Suchipakari",
+        "comidas": "colazione / pranzo / cena"
+      }
+    },
+    {
+      "day": 8,
+      "it": {
+        "bloques": [
+          {
+            "titulo": "TENA, GIORNO 2 / SENTIERO UMBINI, PLAYA DE LOS",
+            "texto": "Oggi conosceremo da vicino la vita delle famiglie indigene e il loro legame con la foresta. Osserveremo rituali che uniscono piante, colture, lingua e pratiche ancestrali. Metteremo alla prova la nostra abilità con la cerbottana e scopriremo se abbiamo la stoffa per diventare capi della comunità! Nella cucina kichwa impareremo ricette tradizionali che, secondo la presentazione originale, aiutano a rafforzare le difese dell’organismo. Crediamo nel turismo sostenibile e nelle imprese familiari. Si potranno acquistare souvenir naturali e artigianali come oggetti in ceramica, utensili, manufatti e sculture in legno di balsa."
+          }
+        ],
+        "alojamiento": "Suchipakari",
+        "comidas": "colazione / pranzo / cena"
+      }
+    },
+    {
+      "day": 9,
+      "it": {
+        "bloques": [
+          {
+            "titulo": "TENA, GIORNO 3 / PREPARAZIONE E DEGUSTAZIONE DEL CIOCCOLATO / TRASFERIMENTO A BAÑOS",
+            "texto": "Questa esperienza cambierà il nostro modo di vedere il cioccolato. Inizieremo con una visita agli alberi di cacao e seguiremo il percorso del cacao fino de aroma: assaggio del frutto, semina, raccolta, accurata fermentazione ed essiccazione. Impareremo a preparare il cioccolato, lo assaggeremo e conosceremo i benefici naturali che gli vengono attribuiti. Al termine dell’attività raggiungeremo la cittadina di Baños."
+          }
+        ],
+        "alojamiento": "Hotel Samari",
+        "comidas": "colazione / pranzo / cena"
+      }
+    },
+    {
+      "day": 10,
+      "it": {
+        "bloques": [
+          {
+            "titulo": "GALÁPAGOS, GIORNO 1 / ISLA MOSQUERA [TITOLO ORIGINALE]",
+            "texto": "Questa mattina avremo più tempo per rilassarci e gustare una buona colazione. Poi saliremo a bordo del veicolo per esplorare le cascate nei dintorni di Baños. Inizieremo dal Pailón del Diablo, la cascata più famosa della zona e una delle maggiori per portata e potenza. Il sentiero permette di avvicinarsi alla sommità della cascata e di ammirare panorami spettacolari dal basso."
+          },
+          {
+            "titulo": "BAÑOS E LE CASCATE",
+            "texto": "Visiteremo poi il Columpio del Fin del Mundo, in cima a una delle colline più imponenti della valle. Da lì si gode di una vista panoramica e si possono scattare foto che danno la sensazione di dondolarsi sull’orlo del mondo. Seguirà il trasferimento nella città di Riobamba."
+          }
+        ],
+        "alojamiento": "Hostería La Andaluza",
+        "comidas": "colazione / pranzo / cena"
+      }
+    },
+    {
+      "day": 11,
+      "it": {
+        "bloques": [
+          {
+            "titulo": "ESCURSIONE DI UN GIORNO AL CHIMBORAZO / RIENTRO A",
+            "texto": "QUITO Il Chimborazo è un vulcano ecuadoriano e la montagna più alta dell’Ecuador. La sua vetta, a 6.263,47 metri sul livello del mare, è il punto della superficie terrestre più lontano dal centro della Terra. Esploreremo a fondo i dintorni del vulcano e visiteremo il suo centro di interpretazione. Cammineremo anche verso la zona innevata mentre la guida ci parlerà di vigogne, alpaca, volpi e del raro orso andino, difficile da avvistare. Nel pomeriggio rientreremo a Quito."
+          }
+        ],
+        "alojamiento": "Hotel Wyndham Garden",
+        "comidas": "colazione / pranzo / cena"
+      }
+    },
+    {
+      "day": 12,
+      "it": {
+        "bloques": [
+          {
+            "titulo": "GIORNATA DI VOLONTARIATO SOCIALE / POMERIGGIO LIBERO",
+            "texto": "Le attività si possono scegliere liberamente."
+          }
+        ],
+        "alojamiento": null,
+        "comidas": null
+      }
+    },
+    {
+      "day": 13,
+      "it": {
+        "bloques": [
+          {
+            "titulo": "ESCURSIONE DI UN’INTERA GIORNATA AL PARCO NAZIONALE",
+            "texto": "Dopo colazione partiremo per un’escursione di un’intera giornata. Il viaggio verso il Parco nazionale Cotopaxi dura circa due ore. Il vulcano Cotopaxi (5.897 m) è uno dei più belli dell’Ecuador. Si trova nella Cordigliera Orientale delle Ande ecuadoriane, circa 60 km a sud di Quito. Ai piedi di questo imponente vulcano attivo visiteremo la laguna di Limpiopungo e cammineremo tra le piante di chuquiraga fino a circa 4.200 metri di quota, dove potremo ammirare il paesaggio e fotografare il vulcano e la laguna. Proseguiremo poi a piedi verso il rifugio José Rivas (4.800 m). Questa esperienza permetterà di godere della tranquillità dell’ambiente vulcanico e di conoscere il paesaggio rurale delle Ande ecuadoriane. Al termine rientreremo a Quito."
+          }
+        ],
+        "alojamiento": "Hotel Dann Carlton",
+        "comidas": "colazione / pranzo / cena"
+      }
+    },
+    {
+      "day": 14,
+      "it": {
+        "bloques": [
+          {
+            "titulo": "GIORNATA LIBERA PER ESPLORARE LA CITTÀ",
+            "texto": "Il nostro coordinatore riunirà il gruppo e fornirà spiegazioni dettagliate. A Quito si potranno svolgere attività sicure in autonomia. La giornata è dedicata all’esplorazione libera della città."
+          }
+        ],
+        "alojamiento": "Hotel Dann Carlton",
+        "comidas": "colazione / pranzo / cena"
+      }
+    },
+    {
+      "day": 15,
+      "it": {
+        "bloques": [
+          {
+            "titulo": "GALÁPAGOS, GIORNO 1 / ATTIVITÀ AMBIENTALI E COMUNITARIE",
+            "texto": "Finalmente arriviamo alle isole Galápagos! In mattinata, trasferimento all’aeroporto di Quito per prendere il volo verso l’arcipelago con arrivo sull’isola di San Cristóbal. Trasferimento in hotel a Puerto Baquerizo Moreno. Parteciperemo poi a un incontro sull’ambiente con un’organizzazione che si dedica alla conservazione delle isole Galápagos."
+          }
+        ],
+        "alojamiento": null,
+        "comidas": null
+      }
+    },
+    {
+      "day": 16,
+      "it": {
+        "bloques": [
+          {
+            "titulo": "GALÁPAGOS, GIORNO 2 / CROCIERA NEMO, GIORNO 1",
+            "texto": "Mattina: aeroporto di Baltra. Pomeriggio: isola di Santa Cruz, Stazione Charles Darwin. Mattina · Aeroporto di Baltra: partenza per le isole Galápagos e arrivo all’aeroporto di Baltra, dove ci accoglierà la nostra guida naturalistica del Parco. Pomeriggio · Stazione Charles Darwin: questa organizzazione senza scopo di lucro collabora da decenni con il Parco nazionale delle Galápagos per tutelare la biodiversità unica dell’arcipelago. Conosceremo i loro progetti congiunti per proteggere le specie autoctone ed eradicare quelle invasive che minacciano l’ecosistema. Uno dei progetti più importanti e rappresentativi è la riproduzione in cattività delle tartarughe giganti. La visita si svolge soprattutto all’aperto, in una splendida foresta secca con grandi cactus e numerose piante autoctone. È un luogo ideale per cercare diverse specie endemiche di fringuelli di Darwin, pigliamosche e mimi."
+          }
+        ],
+        "alojamiento": "Crociera NEMO",
+        "comidas": "colazione / pranzo / cena"
+      }
+    },
+    {
+      "day": 17,
+      "it": {
+        "bloques": [
+          {
+            "titulo": "GALÁPAGOS, GIORNO 3 / CROCIERA NEMO, GIORNO 2",
+            "texto": "Isola di Isabela: Bahía Urbina. Mattina · Punta Moreno: qui le forze naturali delle Galápagos hanno creato insieme una vera opera d’arte. Il percorso inizia con un giro in panga lungo una costa rocciosa dove si avvistano spesso pinguini delle Galápagos e uccelli costieri. Dopo lo sbarco all’asciutto, il sentiero attraversa una distesa di lava nera dalla superficie irregolare."
+          },
+          {
+            "titulo": "CROCIERA NEMO",
+            "texto": "Le colate di lava nera hanno formato crateri e pozze di marea dalle acque cristalline, alcune circondate da mangrovie. Queste lagune attirano fenicotteri rosa, aironi azzurri e codoni delle Bahamas. I pellicani bruni nidificano tra le foglie verdi delle mangrovie. Dal bordo della colata si possono osservare le pozze e, occasionalmente, tartarughe marine verdi, squali pinna bianca e pesci palla. Le specie introdotte hanno alterato questo ambiente. Nella zona sono noti casi di cani inselvatichiti che attaccano leoni marini e iguane marine. Pomeriggio · Bahía Elizabeth: è uno dei pochi luoghi delle Galápagos in cui è vietato sbarcare per la mancanza di punti adatti e per proteggere la vegetazione e la fauna. In alternativa si può nuotare e praticare qualche attività acquatica. Sera: incontro informativo con la guida, cena e navigazione verso l’isola di Fernandina."
+          }
+        ],
+        "alojamiento": "Crociera NEMO",
+        "comidas": "colazione / pranzo / cena"
+      }
+    },
+    {
+      "day": 18,
+      "it": {
+        "bloques": [
+          {
+            "titulo": "GALÁPAGOS, GIORNO 4 / CROCIERA NEMO, GIORNO 3",
+            "texto": "Isola di Fernandina: Punta Espinoza. Isola di Isabela: Caleta Tagus. Mattina · Fernandina / Punta Espinoza: Fernandina è l’isola vulcanica più giovane e attiva dell’arcipelago, con eruzioni periodiche. La distesa pianeggiante di lava di Punta Espinoza forma un paesaggio arido e desolato. Eppure qui nidificano i cormorani atteri, i leoni marini riposano sulla spiaggia o giocano nelle pozze di marea e numerose iguane marine occupano la sabbia. Potremo anche confrontare i due tipi di lava aa e pahoehoe. Pomeriggio · Caleta Tagus: pranzo e navigazione verso Punta Espinoza, a Fernandina, secondo il testo originale."
+          },
+          {
+            "titulo": "FERNANDINA E ISABELA",
+            "texto": "Punta Vicente Roca è uno dei luoghi migliori per osservare il famoso cormorano attero. Il comportamento di questa specie e il suo adattamento all’ambiente aiutano a comprendere la teoria dell’evoluzione di Darwin. All’estremità settentrionale, il promontorio a forma di testa di cavalluccio marino è un’importante area marina influenzata dalla corrente di Cromwell, con una straordinaria varietà di forme di vita subacquea. È considerato uno dei migliori siti di immersione dell’arcipelago e durante le visite si avvistano spesso balene e squali. Sera: incontro informativo con la guida, cena e navigazione verso l’isola di Santiago."
+          }
+        ],
+        "alojamiento": "Crociera NEMO",
+        "comidas": "colazione / pranzo / cena"
+      }
+    },
+    {
+      "day": 19,
+      "it": {
+        "bloques": [
+          {
+            "titulo": "GALÁPAGOS, GIORNO 5 / CROCIERA NEMO, GIORNO 4",
+            "texto": "Isola di Santiago: Puerto Egas, saline, spiaggia di Espumilla e baia del Bucanero. Mattina · Puerto Egas e spiaggia di Espumilla: il percorso di Puerto Egas inizia con uno sbarco in acqua sulla spiaggia di sabbia nera della baia di James. Cammineremo lungo una costa rocciosa con alcune delle più belle pozze di marea delle Galápagos. Si possono osservare spugne, lumache di mare, paguri, balani e pesci, tra cui un pesce endemico a quattro occhi. Dal sentiero si possono anche vedere uccelli costieri, iguane marine, granchi rossi delle Galápagos e leoni marini. Da Puerto Egas si propongono due interessanti escursioni. La prima è una breve camminata fino al cratere, dove gli appassionati di uccelli possono cercare i fringuelli di Darwin, la poiana endemica delle Galápagos e i variopinti pigliamosche vermigli. Il fondo di questo vulcano spento è sprofondato sotto il livello del mare. L’acqua salata vi penetra formando una piccola laguna salata. Il sole fa evaporare l’acqua e lascia depositi di sale che in passato si tentò di sfruttare senza successo."
+          },
+          {
+            "titulo": "SANTIAGO E PUERTO EGAS",
+            "texto": "Dal cratere si distinguono antiche distese di lava arancione su cui cresce la vegetazione, tra cui alberi di palo santo, e distese più recenti e desolate di lava nera. La seconda escursione inizia vicino alle pozze di marea e prosegue verso le grotte delle otarie orsine. Si possono vedere questi animali e i leoni marini nuotare tra le formazioni laviche. È un’occasione speciale per osservarli da vicino e persino nuotare nelle vicinanze. Le otarie orsine furono cacciate per la pelliccia fino a sfiorare l’estinzione. L’otaria orsina delle Galápagos è una delle più piccole dell’emisfero australe e la sua popolazione attuale è paragonabile a quella dei leoni marini. Di giorno le otarie si riparano sulle sporgenze e nelle grotte delle scogliere laviche per sfuggire al forte sole equatoriale. Di notte si nutrono di calamari e pesci, evitando gli squali, loro predatori naturali. Le acque limpide, i ponti vulcanici, le otarie orsine e i leoni marini rendono questo luogo ideale per nuotare e fare snorkeling. Anche le tartarughe marine verdi vengono a nidificare tra le mangrovie. Oltre le mangrovie si trova una laguna salmastra dove si possono vedere stormi di fenicotteri rosa e codoni guancebianche. Il sentiero ad anello attraversa un bosco rado e torna alla spiaggia. Con un po’ di attenzione si possono avvistare diversi fringuelli di Darwin o pigliamosche vermigli. Se il tempo lo consentirà, si potrà nuotare o fare snorkeling. Pomeriggio · Baia del Bucanero: pranzo, giro in panga e snorkeling in acque profonde. Nel XVIII e XIX secolo la baia del Bucanero era un rifugio per pirati, marinai e balenieri. Dopo aver gettato l’ancora in questa baia riparata, alcuni riparavano le imbarcazioni mentre altri scendevano a terra per fare scorta di sale, tartarughe, acqua dolce e legna da ardere. Qualche anno fa sul fondo della baia sono state ritrovate giare di ceramica abbandonate dai marinai molti anni prima. Contenevano vino e marmellata. Sbarco in acqua su un’ampia spiaggia di sabbia bruna, a nord della preziosa fonte di acqua dolce che un tempo attirava pirati e balenieri. Pomeriggio · Baia del Bucanero [titolo ripetuto nell’originale]. Sera: incontro con la guida, cena e navigazione verso Daphne."
+          },
+          {
+            "titulo": "PROSEGUIMENTO",
+            "texto": "È uno dei luoghi migliori per osservare questi placidi giganti, che possono pesare più di 300 kg (600 libbre secondo il testo originale), mentre pascolano e riposano accanto a stagni d’acqua dolce. Ospita anche uccelli poco comuni nelle zone basse, come fringuelli arboricoli, picchi, fringuelli vegetariani, pigliamosche e diversi uccelli acquatici. A seconda dell’itinerario visiteremo i tunnel di lava e scopriremo come si formarono queste straordinarie strutture durante antiche eruzioni vulcaniche."
+          }
+        ],
+        "alojamiento": "Hotel Ikala",
+        "comidas": "colazione / pranzo / cena"
+      }
+    },
+    {
+      "day": 20,
+      "it": {
+        "bloques": [
+          {
+            "titulo": "GALÁPAGOS, GIORNO 6 / CROCIERA NEMO, GIORNO 5",
+            "texto": "Daphne e Baltra – Santa Cruz – riserva delle tartarughe giganti – pranzo – tunnel di lava – Puerto Ayora. Mattina · Daphne: colazione, partenza della crociera alle 08:00 e trasferimento in aeroporto, secondo il testo originale. Le isole Daphne si trovano a nord di Santa Cruz e a ovest di Baltra. Sono due: Daphne Mayor e Daphne Menor. Sono tra le isole più facilmente raggiungibili da molte imbarcazioni turistiche. Lo sbarco è vietato, quindi navigheremo intorno alle isole per ammirare un’ultima volta l’arcipelago. Dopo la visita i passeggeri verranno trasferiti a Santa Cruz. Da Baltra l’autobus ci porterà sugli altopiani dell’isola e si fermerà in una riserva immersa nella foresta rigogliosa per cercare le tartarughe giganti delle Galápagos nel loro habitat naturale."
+          }
+        ],
+        "alojamiento": null,
+        "comidas": null
+      }
+    },
+    {
+      "day": 21,
+      "it": {
+        "bloques": [
+          {
+            "titulo": "GALÁPAGOS, GIORNO 7 / AEROPORTO DI BALTRA / RIENTRO A QUITO",
+            "texto": "Trasferimento all’aeroporto di Baltra per prendere il volo di ritorno dalle isole Galápagos a Quito. All’arrivo, trasferimento in hotel."
+          }
+        ],
+        "alojamiento": "Hotel Wyndham Garden",
+        "comidas": "colazione / pranzo / cena"
+      }
+    },
+    {
+      "day": 22,
+      "it": {
+        "bloques": [
+          {
+            "titulo": "PARTENZA CON VOLO INTERNAZIONALE",
+            "texto": "A presto, Ecuador! All’ora prevista, trasferimento in aeroporto per il volo di ritorno a casa."
+          }
+        ],
+        "alojamiento": null,
+        "comidas": "colazione / — / —"
+      }
+    }
+  ]
+}
