@@ -91,7 +91,7 @@ describe('GET /go/[channel]', () => {
     const res = await call('facebook', '?video=abc123&campaign=black-friday&lang=es');
     expect(res.status).toBe(302);
     const location = new URL(res.headers.get('location') || '');
-    expect(location.origin + location.pathname).toBe('https://wa.me/593983992549');
+    expect(location.origin + location.pathname).toBe('https://wa.me/593958839655');
     expect(location.searchParams.get('text')).toContain('Vermilion Routes');
     expect(res.headers.get('set-cookie')).toBeNull();
 

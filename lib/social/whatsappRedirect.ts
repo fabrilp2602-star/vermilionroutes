@@ -8,7 +8,7 @@ export const SOCIAL_CHANNELS = ['tiktok', 'facebook'] as const;
 export type SocialChannel = (typeof SOCIAL_CHANNELS)[number];
 
 /** Número para los enlaces de TikTok y Facebook. La web sigue usando su número habitual. */
-export const SOCIAL_WHATSAPP_NUMBER = '593983992549';
+export const SOCIAL_WHATSAPP_NUMBER = '593958839655';
 
 const VIDEO_RE = /^[a-zA-Z0-9-]{1,40}$/;
 const CAMPAIGN_RE = /^[\p{L}\p{N}_ .-]{1,60}$/u;

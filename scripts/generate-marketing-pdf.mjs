@@ -501,7 +501,7 @@ function createPDF() {
   const contact = [
     '📧 Email: info@vermilionroutes.com',
     '📱 WhatsApp: +593 99 404 8458',
-    '☎️ Reservations: +593 98 399 2549',
+    '☎️ Reservations: +593 95 883 9655',
     '🌐 Website: www.vermilionroutes.com',
     '📍 Office: Quito, Ecuador'
   ];

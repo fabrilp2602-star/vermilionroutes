@@ -60,7 +60,7 @@ export function ReservationBanner({ reservation, onClose, locale }: ReservationB
               )}
 
               <a
-                href="https://wa.me/593983992549?text=Quiero%20modificar%20la%20fecha%20de%20mi%20reserva"
+                href="https://wa.me/593958839655?text=Quiero%20modificar%20la%20fecha%20de%20mi%20reserva"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"

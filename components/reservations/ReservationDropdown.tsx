@@ -132,7 +132,7 @@ export function ReservationDropdown({ isOpen, onClose, onReservationFound, varia
             <span>
               {error}{' '}
               <a
-                href="https://wa.me/593983992549?text=No%20encuentro%20mi%20numero%20de%20reserva"
+                href="https://wa.me/593958839655?text=No%20encuentro%20mi%20numero%20de%20reserva"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="underline font-semibold text-emerald-600 dark:text-emerald-400"

@@ -809,7 +809,7 @@ export function GalapagosActivitiesExplorer({
             <span>{UI.chatWhatsapp}</span>
           </a>
           <a
-            href="tel:+593983992549"
+            href="tel:+593958839655"
             className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-zinc-900/80 dark:bg-white/10 hover:bg-zinc-800 text-white font-bold text-xs uppercase tracking-wider border border-zinc-700 dark:border-white/20 active:scale-95 transition-all"
           >
             <Phone className="w-4 h-4" />
