@@ -1,5 +1,6 @@
 'use client';
 import { openPlanTrip } from '@/data/planTrip';
+import { WHATSAPP_NUMBER } from '@/data/bookingTerms';
 import { ACTIVITY_PAGES, ACTIVITY_PAGE_UI } from '@/data/galapagosActivityPages';
 
 import React, { useState, useMemo, useRef, useEffect } from 'react';
@@ -638,7 +639,7 @@ export function GalapagosActivitiesExplorer({
 
     const message = `¡Hola Vermilion Routes! Me interesa planificar una expedición a Galápagos.%0A%0A*Tour Base:* ${baseTourName}%0A*Actividades Seleccionadas:*%0A${addonsText}%0A%0A¿Podrían brindarme asesoría con disponibilidad y cotización estacional?`;
 
-    return `https://wa.me/593994048458?text=${message}`;
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
   }, [selectedBaseTour, selectedActivitiesList, locale]);
 
   const includedList = filteredActivities.filter((a) => selectedBaseTour.includedActivityIds.includes(a.id));

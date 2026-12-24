@@ -32,6 +32,7 @@ import {
   MINTUR_LICENSE_NUMBER,
   US_CONCIERGE_PHONE,
   EC_WHATSAPP_PHONE,
+  WHATSAPP_NUMBER,
   EC_OFFICE_PHONE,
 } from '@/data/bookingTerms';
 
@@ -356,7 +357,7 @@ export function BookingSidebar({ tour }: BookingSidebarProps) {
 
           {/* Quick WhatsApp Inquiry */}
           <a
-            href={`https://wa.me/593994048458?text=${whatsappMessage}`}
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-2xl bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors text-xs font-bold"

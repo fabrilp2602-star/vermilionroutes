@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { EC_WHATSAPP_PHONE } from '@/data/bookingTerms';
 import { PricingDetails } from '@/lib/pricing';
 import { Tour } from '@/types';
 import { Users, Info, ArrowRight, Wallet, CalendarDays, Ticket, Sparkles } from 'lucide-react';
@@ -69,7 +70,7 @@ const PRICE_CALC_I18N: Record<string, {
     trustMintur: 'Licencia Mintur #1793215456001',
     trustDeposit: '100% Deposit Protection Guarantee',
     trustReassurance: 'Antes de pagar: Puedes congelar el precio o promoción actual con total certeza. Incluye Garantía Médica con devolución íntegra ante emergencias.',
-    conciergeHelpNotice: 'Concierge: EE.UU. +1 (302) 204-1881 • WhatsApp EC +593 99 404 8458',
+    conciergeHelpNotice: 'Concierge: EE.UU. +1 (302) 204-1881 • WhatsApp EC ' + EC_WHATSAPP_PHONE,
     ambassadorCodePlaceholder: 'Código de embajador',
     applyAmbassador: 'Aplicar',
   },
@@ -95,7 +96,7 @@ const PRICE_CALC_I18N: Record<string, {
     trustMintur: 'Official Mintur License #1793215456001',
     trustDeposit: '100% Deposit Protection Guarantee',
     trustReassurance: 'Before paying: Lock in the current rate or promo with full confidence. Includes Medical Guarantee with full refunds for verifiable emergencies.',
-    conciergeHelpNotice: 'Concierge: US +1 (302) 204-1881 • WhatsApp EC +593 99 404 8458',
+    conciergeHelpNotice: 'Concierge: US +1 (302) 204-1881 • WhatsApp EC ' + EC_WHATSAPP_PHONE,
     ambassadorCodePlaceholder: 'Ambassador code',
     applyAmbassador: 'Apply',
   },

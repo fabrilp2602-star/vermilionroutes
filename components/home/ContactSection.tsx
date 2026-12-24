@@ -6,10 +6,7 @@ import { filterPhoneInput, isValidEmail, isValidPhone, sanitizeText } from '@/li
 import { getStoredUserProfile, saveStoredUserProfile } from '@/lib/userProfile';
 import { useTranslations, useLocale } from 'next-intl';
 import { Mail, Phone, MapPin, Send, MessageSquare, CheckCircle2, AlertCircle } from 'lucide-react';
-import {
-  US_CONCIERGE_PHONE,
-  EC_WHATSAPP_PHONE,
-} from '@/data/bookingTerms';
+import { US_CONCIERGE_PHONE, EC_WHATSAPP_PHONE, EC_WHATSAPP_BACKUP_PHONE } from '@/data/bookingTerms';
 import { trackEngagement } from '@/lib/analytics/trackLead';
 
 const CONTACT_CHANNELS_I18N: Record<string, { usLine: string; usDesc: string; ecWhatsApp: string; bilingualNotice: string }> = {
@@ -203,22 +200,30 @@ export function ContactSection() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
             {/* Ecuador Operations & WhatsApp 24/7 */}
-            <a
-              href={`https://wa.me/${EC_WHATSAPP_PHONE.replace(/[^0-9]/g, '')}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[92px] flex items-center gap-3 p-4 rounded-2xl bg-white dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm hover:border-emerald-500/50 hover:shadow-md transition-all group"
-            >
+            <div className="min-h-[92px] flex items-center gap-3 p-4 rounded-2xl bg-white dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm hover:border-emerald-500/50 hover:shadow-md transition-all group">
               <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/50 flex items-center justify-center text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform shrink-0">
                 <Phone className="w-5 h-5" />
               </div>
               <div>
                 <span className="text-xs text-zinc-400 font-medium block">{cc.ecWhatsApp}</span>
-                <span className="font-semibold text-zinc-900 dark:text-white text-sm group-hover:text-emerald-600 transition-colors">
+                <a
+                  href={`https://wa.me/${EC_WHATSAPP_PHONE.replace(/[^0-9]/g, '')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block font-semibold text-zinc-900 dark:text-white text-sm hover:text-emerald-600 transition-colors"
+                >
                   {EC_WHATSAPP_PHONE}
-                </span>
+                </a>
+                <a
+                  href={`https://wa.me/${EC_WHATSAPP_BACKUP_PHONE.replace(/[^0-9]/g, '')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block py-1 text-xs text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 transition-colors"
+                >
+                  {EC_WHATSAPP_BACKUP_PHONE}
+                </a>
               </div>
-            </a>
+            </div>
 
             {/* US Direct Line / SMS Concierge */}
             <a

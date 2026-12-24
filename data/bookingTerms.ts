@@ -26,7 +26,10 @@ export const MINTUR_LICENSE_NUMBER = '1793215456001';
 
 /** Teléfonos oficiales de contacto */
 export const US_CONCIERGE_PHONE = '+1 (800) 555-0199';
-export const EC_WHATSAPP_PHONE = '+593 99 404 8458';
+/** WhatsApp principal, en formato legible (mismo número que WHATSAPP_NUMBER). */
+export const EC_WHATSAPP_PHONE = '+593 96 003 9156';
+/** WhatsApp de respaldo: solo como segundo contacto en el pie y en la sección de contacto. */
+export const EC_WHATSAPP_BACKUP_PHONE = '+593 99 404 8458';
 export const EC_OFFICE_PHONE = '+593 95 883 9655';
 
 /** Valoración pública en TripAdvisor (fuente única de la puntuación y el número de reseñas). */

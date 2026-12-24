@@ -1,6 +1,7 @@
 'use client';
 
 import { trackFormSubmit } from '@/lib/analytics/trackLead';
+import { WHATSAPP_NUMBER } from '@/data/bookingTerms';
 
 import React, { useState, useEffect, useRef } from 'react';
 import { useDialogKeyboard } from '@/hooks/useDialogKeyboard';
@@ -688,7 +689,7 @@ function GalapagosLeadMagnetModalContent() {
                     </button>
 
                     <a
-                      href="https://wa.me/593994048458?text=Hello%20Vermilion%20Routes!%20I%20just%20downloaded%20the%202026%20Galapagos%20Expedition%20Guide.%20Could%20you%20share%20current%20cabin%20availability%20and%20rates%3F"
+                      href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hello%20Vermilion%20Routes!%20I%20just%20downloaded%20the%202026%20Galapagos%20Expedition%20Guide.%20Could%20you%20share%20current%20cabin%20availability%20and%20rates%3F`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider shadow-xl shadow-emerald-600/20 transition-all hover:scale-105 active:scale-95 cursor-pointer"

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import { EC_WHATSAPP_PHONE, WHATSAPP_NUMBER } from '@/data/bookingTerms';
 import { useSearchParams, useRouter } from 'next/navigation';
 import {
   ShieldCheck,
@@ -1121,7 +1122,7 @@ export default function CheckoutPaymentPage() {
               </button>
 
               <a
-                href={`https://wa.me/593994048458?text=${encodeURIComponent(
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
                   `Hola Vermilion Routes, he registrado mi reserva para "${tourTitle}" (Ref: ${ref}). Método: ${receiptSubmitted ? 'Transferencia Bancaria Internacional' : 'PayPal'}.`
                 )}`}
                 target="_blank"
@@ -1310,7 +1311,7 @@ export default function CheckoutPaymentPage() {
                   </a>
 
                   <a
-                    href={`https://wa.me/593994048458?text=${encodeURIComponent(
+                    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
                       `Hola Vermilion Routes, estoy en el checkout del tour "${tourTitle}" (Ref: ${ref || 'Web'}). Deseo asistencia directa antes de pagar.`
                     )}`}
                     target="_blank"
@@ -1318,7 +1319,7 @@ export default function CheckoutPaymentPage() {
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition-all shadow-xs text-[11px] active:scale-95"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
-                    <span>{t('ecWhatsAppTitle')}: +593 99 404 8458</span>
+                    <span>{t('ecWhatsAppTitle')}: {EC_WHATSAPP_PHONE}</span>
                   </a>
                 </div>
               </div>
@@ -1735,7 +1736,7 @@ export default function CheckoutPaymentPage() {
                   </a>
 
                   <a
-                    href={`https://wa.me/593994048458?text=${encodeURIComponent(
+                    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
                       `Hola Vermilion Routes, estoy en el checkout del tour "${tourTitle}" (Ref: ${ref || 'Web'}). Deseo asistencia personalizada.`
                     )}`}
                     target="_blank"
@@ -1743,7 +1744,7 @@ export default function CheckoutPaymentPage() {
                     className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-emerald-600/20 dark:border-emerald-500/30 bg-white dark:bg-zinc-950/50 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 font-bold text-xs transition-colors active:scale-95"
                   >
                     <MessageCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                    <span>{t('ecWhatsAppTitle')}: +593 99 404 8458</span>
+                    <span>{t('ecWhatsAppTitle')}: {EC_WHATSAPP_PHONE}</span>
                   </a>
                 </div>
 
