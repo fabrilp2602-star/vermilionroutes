@@ -8,7 +8,6 @@ import { ItinerarioDias } from './ItinerarioDias';
 import { ItinerarioResumen } from './ItinerarioResumen';
 import { ServiciosLista } from './ServiciosLista';
 import { DescargasPdf } from './DescargasPdf';
-import { EstudiosAudioShowcase } from './EstudiosAudioShowcase';
 import { ReservaEstudioModal } from './ReservaEstudioModal';
 
 /* ── Colores por modalidad para los botones del selector ── */
@@ -111,7 +110,6 @@ export function EstudiosProgram({ modalidades, lang, ui, notice }: Props) {
         </div>
 
         {/* Info dinámica de la modalidad activa */}
-        <EstudiosAudioShowcase modalidad={mod} lang={lang} />
         <ItinerarioResumen modalidad={mod} lang={lang} ui={ui} />
         <ItinerarioDias modalidad={mod} lang={lang} ui={ui} />
       </section>

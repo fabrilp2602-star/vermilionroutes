@@ -13,16 +13,16 @@ import { createCtx, drawSectionTitle, drawTwoColumnList, drawLines, drawLinesJus
 import { drawDayBlock, drawCardDayBlock } from './pdf/pdf-days';
 
 const DEFAULT_OUTPUT_DIR = 'C:/Users/pablo/hermes/projects/vermilion/tours-pdf';
-const OUTPUT_DIR = path.resolve(process.env.PDF_OUTPUT_DIR || DEFAULT_OUTPUT_DIR);
+const OUTPUT_DIR = path.resolve(/*turbopackIgnore: true*/ process.env.PDF_OUTPUT_DIR || DEFAULT_OUTPUT_DIR);
 const CJK_FONT_PATH = process.env.STUDY_CJK_FONT_PATH || (process.platform === 'win32'
   ? 'C:/Windows/Fonts/simsunb.ttf'
   : path.join(process.cwd(), 'assets/fonts/NotoSansSC-Regular.ttf'));
 
 function registerCjkFont(doc: any) {
-  if (!fs.existsSync(CJK_FONT_PATH)) {
+  if (!fs.existsSync(/*turbopackIgnore: true*/ CJK_FONT_PATH)) {
     throw new Error('Chinese PDF font is unavailable. Set STUDY_CJK_FONT_PATH to a licensed CJK font file.');
   }
-  const b64 = fs.readFileSync(CJK_FONT_PATH).toString('base64');
+  const b64 = fs.readFileSync(/*turbopackIgnore: true*/ CJK_FONT_PATH).toString('base64');
   doc.addFileToVFS('cjk.ttf', b64);
   doc.addFont('cjk.ttf', 'cjk', 'normal');
   doc.addFont('cjk.ttf', 'cjk', 'bold');
@@ -397,7 +397,7 @@ async function main() {
   const tours = ONLY_IDS ? mockTours.filter(tour => ONLY_IDS.has(tour.id)) : mockTours;
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
   for (const loc of LOCALES) {
-    const dir = path.join(OUTPUT_DIR, loc);
+    const dir = path.join(/*turbopackIgnore: true*/ OUTPUT_DIR, loc);
     fs.mkdirSync(dir, { recursive: true });
     console.log(`Generating ${tours.length} PDFs [${loc}] to ${dir}...`);
     for (const tour of tours) {

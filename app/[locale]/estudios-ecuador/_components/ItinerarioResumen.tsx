@@ -6,6 +6,7 @@ import { Ship, Star, Gem, Compass, Leaf } from 'lucide-react';
 import type { Modalidad } from '../_lib/types';
 import type { PageLang, UiStrings } from '../_lib/ui';
 import { formatUsd } from '../_lib/format';
+import { EstudiosAudioShowcase } from './EstudiosAudioShowcase';
 
 const ICON_MAP: Record<Modalidad['archivo'], ReactNode> = {
   lujo:      <Gem className="h-4 w-4" />,
@@ -67,6 +68,7 @@ export function ItinerarioResumen({ modalidad: m, lang, ui }: Props) {
               <Star className="h-2.5 w-2.5 fill-[#C9A84C]/50 text-[#C9A84C]/50" />
               {ui.priceValidity}
             </span>
+            <EstudiosAudioShowcase modalidad={m} lang={lang} badgeClass={c.badge} />
           </div>
 
           {/* Tagline principal */}

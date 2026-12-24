@@ -23,7 +23,7 @@ const cache = new Map<string, PdfImage | null>();
 function resolvePublicPath(p: string): string {
   let clean = p;
   if (clean.startsWith('/')) clean = path.join('public', clean.slice(1));
-  return path.resolve(clean);
+  return path.resolve(/*turbopackIgnore: true*/ clean);
 }
 
 // Carga, redimensiona (sin ampliar) y recomprime la imagen. Cacheado por ruta y opciones.
@@ -33,8 +33,8 @@ export async function loadPdfImage(p: string, opts: ImageOpts): Promise<PdfImage
   let result: PdfImage | null = null;
   try {
     const full = resolvePublicPath(p);
-    if (fs.existsSync(full)) {
-      const src = fs.readFileSync(full);
+    if (fs.existsSync(/*turbopackIgnore: true*/ full)) {
+      const src = fs.readFileSync(/*turbopackIgnore: true*/ full);
       const hash = crypto.createHash('sha1').update(src).digest('hex');
       let pipeline = sharp(src).rotate().resize({ width: opts.maxWidth, withoutEnlargement: true });
       if (opts.format === 'jpeg') {
