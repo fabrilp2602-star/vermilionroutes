@@ -7,12 +7,7 @@ import { notifyNewLead } from '@/lib/email';
 import { triggerN8nWebhook } from '@/lib/n8n';
 import { toLeadEmailStatus } from '@/lib/crm/leadEmailStatus';
 import { getAdminDb } from '@/lib/firebaseAdmin';
-import Stripe from 'stripe';
 import { enforceRateLimit, PUBLIC_CONCIERGE_LIMIT } from '@/lib/security/rateLimit';
-
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || 'sk_test_fake', {
-  apiVersion: '2026-07-29.dahlia' as any,
-});
 
 export async function POST(req: NextRequest) {
   const limited = enforceRateLimit(req, PUBLIC_CONCIERGE_LIMIT);
@@ -123,50 +118,6 @@ export async function POST(req: NextRequest) {
         } catch (err) {
           console.warn('Auto lead save from AI Concierge failed:', err);
         }
-      }
-    }
-
-    // Auto-generate Stripe Payment Link if AI detected a payment intent
-    if (conciergeResponse.paymentIntent && conciergeResponse.paymentIntent.clientEmail) {
-      try {
-        const { tourId, clientEmail } = conciergeResponse.paymentIntent;
-        const host = req.headers.get('x-forwarded-host') || req.headers.get('host') || 'localhost:3005';
-        const proto = req.headers.get('x-forwarded-proto') || (host.includes('localhost') ? 'http' : 'https');
-        const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || `${proto}://${host}`;
-        
-        const session = await stripe.checkout.sessions.create({
-          payment_method_types: ['card'],
-          line_items: [
-            {
-              price_data: {
-                currency: 'usd',
-                product_data: {
-                  name: 'Vermilion Routes - Itinerary Reservation Deposit',
-                  description: `Guaranteed reservation deposit for tour ID: ${tourId || 'Custom Trip'}`,
-                },
-                unit_amount: 50000,
-              },
-              quantity: 1,
-            },
-          ],
-          mode: 'payment',
-          customer_email: clientEmail,
-          success_url: `${baseUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
-          cancel_url: `${baseUrl}/tours/${tourId}`,
-          metadata: {
-            tourId: tourId || 'custom-itinerary',
-            depositAmount: '500',
-            customLinkId: `ai-agent-${Date.now()}`,
-          },
-        });
-
-        if (session.url) {
-          // Append the generated link to the AI's message
-          conciergeResponse.message += `\n\n🔒 **Secure Payment Link Generated:** [Click here to pay the $500 reservation deposit](${session.url})`;
-        }
-      } catch (stripeErr) {
-        console.error('Failed to auto-generate Stripe link via AI:', stripeErr);
-        conciergeResponse.message += `\n\n*(Note: I tried to generate a secure payment link, but encountered an error. Our concierge team will email it to you shortly!)*`;
       }
     }
 

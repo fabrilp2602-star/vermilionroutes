@@ -162,27 +162,14 @@ export const leadSchema = z.object({
 
 export type LeadInput = z.infer<typeof leadSchema>;
 
-/**
- * Esquema de validación para Checkout Sessions de Stripe y depósitos
- */
-export const checkoutSchema = z.object({
+/** Enlace de pago que genera el admin. */
+export const paymentLinkSchema = z.object({
   tourId: z.string().nullable().optional(),
-  tourTitle: z.union([z.string(), z.record(z.string(), z.any())]).optional(),
-  clientName: z.string().optional(),
-  clientEmail: z.string().min(3).refine((email) => isValidEmail(email), {
-    message: 'A valid email address is required.',
-  }),
-  clientPhone: z.string().optional(),
-  customLinkId: z.string().optional(),
-  amount: z.number().optional(),
-  paymentType: z.enum(['deposit', 'full', 'custom']).optional(),
-  affiliateCode: z.string().optional(),
-  travelDate: z.string().optional(),
-  guestsCount: z.string().optional(),
-  locale: z.string().optional(),
+  tourTitle: z.string().min(1).max(200),
+  clientEmail: z.string().min(3).refine((email) => isValidEmail(email), { message: 'Invalid email address' }),
+  amount: z.number().positive().max(200000),
+  paymentType: z.enum(['deposit', 'full']).default('deposit'),
 });
-
-export type CheckoutInput = z.infer<typeof checkoutSchema>;
 
 /**
  * 🛡️ Esquemas de validación para PayPal Checkout Oficial

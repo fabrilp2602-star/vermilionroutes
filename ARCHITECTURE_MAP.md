@@ -267,7 +267,7 @@ El archivo [`proxy.ts`](./proxy.ts) actúa como el interceptor de infraestructur
 #### 2. Responsabilidades Activas en el Edge
 1. **Rate Limiting Defensivo por IP (`checkRateLimit`):**
    * `/api/concierge/*`: 15 solicitudes / minuto (defensa contra saturación de inferencia LLM e invocaciones a OpenAI/NVIDIA).
-   * `/api/checkout/*`: 10 solicitudes / minuto (mitigación de ataques de card testing, generación fraudulenta de órdenes en PayPal y sesiones en Stripe).
+   * `/api/checkout/*`: 10 solicitudes / minuto (mitigación de ataques de card testing, generación fraudulenta de órdenes en PayPal).
    * `/api/leads/*`: 10 solicitudes / minuto (protección contra spam de formularios y saturación de webhooks en n8n/Firestore).
 2. **Autorización Segura para `/api/seed`:** Validación estricta mediante Bearer Token (`process.env.SEED_SECRET`) o cookie de sesión `__session`, retornando HTTP 401 Unauthorized ante peticiones no autorizadas.
 3. **Internacionalización y Negociación de Idioma (`next-intl`):** Enrutamiento con prefijo de idioma obligatorio (`localePrefix: 'always'`) soportando 8 idiomas oficiales: `es`, `en`, `fr`, `de`, `zh`, `it`, `pt`, `ja`. La negociación automática via `Accept-Language` en el Edge middleware (`proxy.ts`) enruta al idioma nativo del visitante.
@@ -338,7 +338,7 @@ flowchart TD
 * **Política de Recolección de Basura:** Tarea de limpieza periódica (`lastCleanup`) cada 5 minutos que purga registros inactivos superiores a 120 segundos para evitar fugas de memoria en Node.js runtime.
 * **Cuotas Estrictas de Seguridad:**
   - `/api/concierge/*`: **15 req/min** (protección financiera contra ataques de agotamiento de tokens en OpenAI y NVIDIA NIM).
-  - `/api/checkout/*`: **10 req/min** (protección crítica contra card testing fraudulento y creación masiva de órdenes PayPal/Stripe).
+  - `/api/checkout/*`: **10 req/min** (protección crítica contra card testing fraudulento y creación masiva de órdenes PayPal).
   - `/api/leads/*`: **10 req/min** (prevención de spam y saturación de base de datos).
   - Tráfico general API: **60 req/min**.
 * **Respuesta y Telemetría RFC:** Ante transgresión de cuota, despacha HTTP 429 Too Many Requests inyectando cabeceras normativas:
@@ -535,7 +535,7 @@ export interface CrmBooking {
   operatorCommissionAmount?: number;  // Honorario pactado del operador local
   operatorCommissionStatus?: 'pending' | 'ready_for_review' | 'paid';
   paymentReference?: string;     // Comprobante bancario o referencia de transferencia
-  paymentMethod?: 'paypal' | 'payoneer_wire' | 'wire_transfer'; // Pasarela oficial empleada (Stripe: legacy/deprecated)
+  paymentMethod?: 'paypal' | 'payoneer_wire' | 'wire_transfer'; // Pasarela oficial empleada
   paymentStatus?: 'confirmed' | 'pending_verification' | 'pending_payment'; // Estatus transaccional fiduciario
   transferRef?: string;          // Identificador (ej. "PayPal Order: 8X...", "Payoneer Transfer (USD) - Espera de pago")
   discountApplied?: boolean;     // Bandera de beneficio / descuento por referido aplicado
@@ -959,7 +959,6 @@ flowchart TD
     BookingPending --> VoucherModal[📄 Modal TravelVoucherModal\nBadge Ámbar: 'Reserva en Espera de Pago']
     BookingPending --> WhatsAppBtn[💬 Botón Notificación WhatsApp 24/7\nConcierge con código VR preformateado]
 
-> **Nota:** Stripe Checkout (`/api/checkout/session`, `/api/checkout/verify-session`) se mantiene como **legacy/deprecated** por compatibilidad histórica; el flujo activo es PayPal + Payoneer.
 ```
 
 #### 1. Pasarela Oficial PayPal Checkout (SDK `@paypal/react-paypal-js` & REST API v2)
@@ -1092,8 +1091,6 @@ vermilion/app/
     │   │   └── capture-order/   ← Captura de fondos PayPal, confirmación Firestore y voucher
     │   ├── payoneer/
     │   │   └── transfer/        ← Registro fiduciario Payoneer ACH/SEPA ('pending_payment' + Honeypot)
-    │   ├── session/             ← Sesión de Stripe checkout
-    │   └── verify-session/      ← Verificación y sincronización de sesión de pago Stripe
     ├── concierge/chat/          ← Concierge virtual asistido por IA (Sliding Window 15 req/min)
     ├── leads/                   ← Ingesta de prospectos con trampa Honeypot anti-bots (10 req/min)
     ├── leads/magnet/            ← Descarga de catálogo con captura de lead y trampa Honeypot
@@ -1141,8 +1138,6 @@ vermilion/app/
 | `/api/checkout/paypal/create-order` | API Route | Pagos | Público | ✅ Activa (Genera orden oficial en PayPal REST API en USD) | [`app/api/checkout/paypal/create-order/route.ts`](./app/api/checkout/paypal/create-order/route.ts) |
 | `/api/checkout/paypal/capture-order` | API Route | Pagos | Público | ✅ Activa (Captura fondos PayPal, asienta `confirmed` y despacha voucher) | [`app/api/checkout/paypal/capture-order/route.ts`](./app/api/checkout/paypal/capture-order/route.ts) |
 | `/api/checkout/payoneer/transfer` | API Route | Pagos | Público | ✅ Activa (Registra transferencia fiduciaria en `pending_payment` + Honeypot) | [`app/api/checkout/payoneer/transfer/route.ts`](./app/api/checkout/payoneer/transfer/route.ts) |
-|| `/api/checkout/session` | API Route | Pagos | Público | 🔄 **Legacy/Deprecated** (Sesión Stripe Checkout - mantenida por compatibilidad) | [`app/api/checkout/session/route.ts`](./app/api/checkout/session/route.ts) |
-|| `/api/checkout/verify-session` | API Route | Pagos | Público | 🔄 **Legacy/Deprecated** (Verificación y conciliación transaccional Stripe) | [`app/api/checkout/verify-session/route.ts`](./app/api/checkout/verify-session/route.ts) |
 | `/api/concierge/chat` | API Route | AI Concierge | Público | ✅ Activa (Asistente IA con rate limit de 15 req/min) | [`app/api/concierge/chat/route.ts`](./app/api/concierge/chat/route.ts) |
 
 ### 5.3 Motor de Fotografía de Destino & Arquitectura Google Photos Edge CDN
@@ -1281,7 +1276,6 @@ Vermilion Routes implementa un modelo de comisiones de dos vertientes:
 **Response:** Mensaje de Hermes con recomendaciones o captura de lead
 - Detecta intención (quote, booking_change, payment, etc.)
 - Si detecta lead potencial, crea entrada en Firestore `leads`
-- Puede generar sesión de pago Stripe si usuario decide booking
 
 **Variables de Entorno Requeridas:**
 - `OPENAI_API_KEY` — API key de OpenAI
@@ -1343,7 +1337,7 @@ Vermilion Routes implementa un modelo de comisiones de dos vertientes:
 **Punto de Activación:** Botón "Dispersar Pago" en `components/crm/FinanceDashboard.tsx`  
 **Modificaciones Esperadas:**
 - `commissions/{commissionId}` → `status: "paid"`
-- Integración con PayPal/Stripe APIs
+- Integración con PayPal APIs
 - Auditoría con timestamp oficial
 
 #### Acción Conceptual 3: `confirm-pakari-delivery`

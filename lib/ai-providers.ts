@@ -19,11 +19,6 @@ export interface ConciergeResponse {
     travelers?: string;
     travelDates?: string;
   };
-  paymentIntent?: {
-    tourId?: string;
-    clientEmail?: string;
-    customerName?: string;
-  };
 }
 
 function getStr(obj: any, locale: string): string {
@@ -373,7 +368,6 @@ export async function generateConciergeReply(
 function parseResponseText(fullText: string, providerName: string): ConciergeResponse {
   let cleanMessage = fullText;
   let detectedLead: ConciergeResponse['detectedLead'] = undefined;
-  let paymentIntent: ConciergeResponse['paymentIntent'] = undefined;
 
   const leadMatch = fullText.match(/\[\[LEAD_DATA:\s*(\{.*?\})\s*\]\]/s);
   if (leadMatch && leadMatch[1]) {
@@ -385,21 +379,10 @@ function parseResponseText(fullText: string, providerName: string): ConciergeRes
     }
   }
 
-  const paymentMatch = fullText.match(/\[\[PAYMENT_INTENT:\s*(\{.*?\})\s*\]\]/s);
-  if (paymentMatch && paymentMatch[1]) {
-    try {
-      paymentIntent = JSON.parse(paymentMatch[1]);
-      cleanMessage = cleanMessage.replace(/\[\[PAYMENT_INTENT:\s*\{.*?\}\s*\]\]/s, '').trim();
-    } catch (e) {
-      console.warn('Failed to parse payment intent from AI output:', e);
-    }
-  }
-
   return {
     message: cleanMessage,
     providerUsed: providerName,
     detectedLead,
-    paymentIntent,
   };
 }
 

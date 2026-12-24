@@ -7,7 +7,8 @@ const t = (es: string, zh: string) => ({ es, zh });
 export const TOUR_ESTUDIOS_LUJO: Tour = {
   id: 'estudios-ecuador-2023-lujo',
   title: t('Viaje de estudios Ecuador 2023 · Lujo', '2023年厄瓜多尔游学（奢华）'),
-  destination: t('Ecuador y Galápagos', '厄瓜多尔与加拉帕戈斯'),
+  // El generador de PDF lee ambos idiomas; el tipo Tour declara `destination` como texto.
+  destination: t('Ecuador y Galápagos', '厄瓜多尔与加拉帕戈斯') as unknown as string,
   duration: t('22 días', '22 天'),
   durationDays: 22,
   category: t('Viaje de estudios · Lujo', '游学 · 奢华'),

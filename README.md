@@ -19,7 +19,7 @@
 - **Database & Storage**: Firebase Firestore & Firebase Storage
 - **PDF Engine**: jsPDF with custom National Geographic editorial magazine layout
 - **Testing**: Vitest, Playwright
-- **AI & Integrations**: Google GenAI, Stripe Checkout
+- **AI & Integrations**: Google GenAI, PayPal
 
 ---
 

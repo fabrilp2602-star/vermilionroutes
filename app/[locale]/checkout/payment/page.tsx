@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import {
   ShieldCheck,
@@ -770,7 +770,8 @@ export default function CheckoutPaymentPage() {
   const amountStr = searchParams.get('amount') || '500';
   const type = searchParams.get('type') || 'deposit';
   const initialRef = searchParams.get('ref') || '';
-  const [ref, setRef] = useState(initialRef.includes('-751') ? '' : initialRef);
+  const [ref, setRef] = useState(initialRef);
+  const codeRequested = useRef(false);
   const travelDate = searchParams.get('date') || '';
   const travelersParam = searchParams.get('travelers') || searchParams.get('guestsCount') || '';
   const adultsParam = searchParams.get('adults') || '';
@@ -854,7 +855,8 @@ export default function CheckoutPaymentPage() {
     if (!clientName && stored.name) setClientName(stored.name);
 
     // Guarantee ref format R-[year]-[tourCode]-[sequential] (starts at 80)
-    if (!ref || !ref.startsWith('R-2026-') || ref.includes('-751')) {
+    if (!/^R-\d{4}-/.test(ref) && !codeRequested.current) {
+      codeRequested.current = true;
       const affCode = searchParams.get('affiliateCode') || searchParams.get('vid') || getStoredAffiliateRef();
       generateBookingCode(tourId, affCode || undefined).then((newCode) => {
         setRef(newCode);

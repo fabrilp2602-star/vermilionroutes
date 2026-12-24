@@ -16,7 +16,7 @@ export const ja: LegalCopy = {
         { kind: 'ul', items: [
           '見積もりと連絡先：氏名、メールアドレス、電話番号、旅行日程、旅行者数、目的地、ご希望、その他ご入力いただくメッセージ。',
           '予約（予約を確定した場合のみ）：予約者の氏名、メールアドレス、電話番号、旅行者の人数と子どもの年齢、ご入力いただいた備考。サービスの確認に事業者が追加情報を必要とする場合は、直接お問い合わせします。',
-          'お支払い：支払い状況、金額、通貨、取引の参照番号、不正検知のシグナル。カード番号、セキュリティコード、有効期限は保存しません。Stripe と PayPal が処理します。',
+          'お支払い：支払い状況、金額、通貨、取引の参照番号、不正検知のシグナル。カード番号、セキュリティコード、有効期限は保存しません。PayPal が処理します。',
           'アンバサダーアカウント：氏名、メールアドレス、電話番号、cédula（国民IDカード番号）、住所、受け取り用の口座情報、コミッションの履歴。',
           '会話：AIアシスタントとのメッセージ、WhatsAppでのチームとのやり取り。',
           '技術データ：Cookieおよび類似の技術（Cookieポリシーをご覧ください）、言語と通貨の設定、該当するCookieを承諾した場合の分析データ。',
@@ -34,7 +34,7 @@ export const ja: LegalCopy = {
       ]},
       { id: 'recipients', title: '4. データの提供先', blocks: [
         { kind: 'ul', items: [
-          '当社に代わってデータを処理する事業者：Google（Firebase、Analytics 4、Tag Manager、Google Ads）、Meta（WhatsApp。そのチャネルでご連絡いただいた場合）、確認メールや通知を送信するSMTPメールサーバー、Stripe、PayPal、チェックアウトでPayoneerを選択した場合のPayoneer。',
+          '当社に代わってデータを処理する事業者：Google（Firebase、Analytics 4、Tag Manager、Google Ads）、Meta（WhatsApp。そのチャネルでご連絡いただいた場合）、確認メールや通知を送信するSMTPメールサーバー、PayPal、チェックアウトでPayoneerを選択した場合のPayoneer。',
           '分析・広告ツール（Google Analytics、Google Ads、Meta Pixel、Microsoft Clarity、Ahrefs Web Analytics）は、分析用または広告用のCookieを承諾した場合にのみ動作します。',
           '当社の設定に応じて、アシスタントのメッセージを処理するAIモデルの提供者：Google（Gemini）、NVIDIA、DeepSeek、Zhipu AI（GLM）。',
           '観光サービスの提供者（ホテル、クルーズ会社、航空会社、ガイド）。サービスの確定に必要なデータのみ。',
@@ -151,7 +151,6 @@ export const ja: LegalCopy = {
           ['vr_consent', 'Cookie', 'Cookieの選択を記憶します', '180日'],
           ['NEXT_LOCALE', 'Cookie', '言語設定を記憶します', '1年'],
           ['vr_privacy_consent_v1 と vr_privacy_consent_v1_record', 'localStorage', 'お客様の選択と、その記録（日時、取得元、バージョン）を保存します', '削除されるまで'],
-          ['__stripe_mid, __stripe_sid', 'Cookie', '安全な決済と不正防止（Stripe）', 'Stripeの定めによる'],
           ['Firebase認証', 'IndexedDB', 'アンバサダーとチームのセッションを維持します', 'ログアウトまで'],
         ]},
       ]},

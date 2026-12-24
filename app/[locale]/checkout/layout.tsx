@@ -1,5 +1,5 @@
 /**
- * Checkout layout — applies noindex to all checkout routes (/checkout/payment, /checkout/success).
+ * Checkout layout — applies noindex to all checkout routes (/checkout/payment).
  * These pages are transactional, post-payment screens that must not appear in search results.
  * robots.ts already disallows all checkout paths but adding noindex here adds a second layer of protection.
  */

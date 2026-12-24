@@ -92,43 +92,53 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // Contador secuencial de reservas: incremento controlado
-    match /settings/booking_counters {
-      allow read, write: if true;
-    }
-
     // Itineraries (subcolección de tours)
     match /tours/{tourId}/itineraries/{itineraryId} {
       allow read: if true;
       allow write: if isAdmin();
     }
 
-    // Affiliates (Embajadores): lectura pública para validar links de referidos y usernames
+    // El contador de reservas (settings/booking_counters) lo mueve solo el servidor
+    // con Admin SDK, que no pasa por estas reglas.
+
+    // ¿El documento de afiliado `username` es del usuario que pregunta?
+    function ownsAffiliate(username) {
+      return signedIn()
+          && exists(/databases/$(database)/documents/affiliates/$(username))
+          && isAffiliateOwner(get(/databases/$(database)/documents/affiliates/$(username)).data);
+    }
+
+    // El correo solo no basta: debe estar verificado o ser el uid con el que se dio de alta.
+    function isAffiliateOwner(data) {
+      return data.email == userEmail()
+          && (request.auth.token.email_verified == true
+              || data.get('authUid', '') == request.auth.uid);
+    }
+
+    // Afiliados: contienen cédula, correo y saldos. El embajador lee el suyo por /api/affiliates/me.
+    // Alta, perfil y saldos se escriben desde /api/affiliates/* (Admin SDK).
     match /affiliates/{username} {
-      allow read: if true;
-      allow create: if true;
-      allow update: if request.auth != null;
-      allow delete: if isAdmin();
+      // Nadie lee desde el navegador: el documento lleva la cédula completa.
+      allow read: if false;
+      allow create, update, delete: if isSuperAdmin();
     }
 
-    // Comisiones de afiliados
+    // Comisiones: solo las genera el servidor cuando el pago está confirmado.
     match /affiliate_commissions/{commissionId} {
-      allow read: if request.auth != null;
-      allow create, update: if request.auth != null || isAdmin();
-      allow delete: if isAdmin();
+      allow read: if isAdmin() || ownsAffiliate(resource.data.affiliateUsername);
+      allow create, update, delete: if isSuperAdmin();
     }
 
-    // Retiros de afiliados
+    // Retiros: se solicitan por /api/affiliates/withdrawals, que comprueba el saldo.
     match /affiliate_withdrawals/{withdrawalId} {
-      allow read: if request.auth != null;
-      allow create: if request.auth != null;
+      allow read: if isAdmin() || ownsAffiliate(resource.data.affiliateUsername);
+      allow create: if isSuperAdmin();
       allow update, delete: if isAdmin();
     }
 
-    // Leads / Prospectos
+    // Leads / Prospectos: los formularios públicos pasan por /api/leads/*
     match /leads/{leadId} {
-      allow create: if true;
-      allow read, update, delete: if isAdmin();
+      allow create, read, update, delete: if isAdmin();
     }
 
     // Usuarios del sistema (super, admin, operator, editor)

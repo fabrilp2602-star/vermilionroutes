@@ -1,12 +1,10 @@
 import { NextResponse } from 'next/server';
 import { withValidation } from '@/lib/apiHandler';
 import { payoneerTransferSchema } from '@/lib/validation';
-import { createBookingInFirestore, generateBookingCode } from '@/lib/bookings';
-import { calculateAndDistributeCommissions } from '@/lib/affiliates';
+import { generateBookingCode, saveBooking } from '@/lib/server/bookings';
 import { sendBookingConfirmationEmail } from '@/lib/email';
-import { db, auth } from '@/lib/firebase';
-import { signInAnonymously } from 'firebase/auth';
 import { verificarMontoCobro } from '@/lib/checkoutPricing';
+import { getPaymentLinkAmount } from '@/lib/server/paymentLinks';
 
 export const runtime = 'nodejs';
 
@@ -19,12 +17,16 @@ export const POST = withValidation(payoneerTransferSchema, async (_req, _ctx, da
     }
 
     // Validar el monto antes de escribir nada en Firestore.
-    const verif = verificarMontoCobro({
-      tourId: data.tourId,
-      amount: data.amount,
-      passengers: data.passengersCount,
-      travelDate: data.travelDate,
-    });
+    // Enlace del admin: manda el monto que registró el servidor.
+    const linkAmount = await getPaymentLinkAmount(data.bookingRef);
+    const verif = linkAmount
+      ? { ok: true, amount: linkAmount, motivo: undefined }
+      : verificarMontoCobro({
+        tourId: data.tourId,
+        amount: data.amount,
+        passengers: data.passengersCount,
+        travelDate: data.travelDate,
+      });
     if (!verif.ok) {
       console.error(`[SECURITY] Wire transfer rejected: amount ${data.amount} tour ${data.tourId}`);
       return NextResponse.json(
@@ -35,23 +37,14 @@ export const POST = withValidation(payoneerTransferSchema, async (_req, _ctx, da
 
     let bookingRef = data.bookingRef;
     if (!bookingRef || !bookingRef.startsWith('R-')) {
-      bookingRef = await generateBookingCode(data.tourId || 'custom', data.affiliateCode);
+      bookingRef = await generateBookingCode(data.tourId || 'custom');
     }
 
     const finalAmount = verif.amount;
     const clientName = data.clientName || data.clientEmail.split('@')[0] || 'Viajero Distinguido';
 
-    // Authenticate server session for Firestore security rules if needed
-    if (auth && !auth.currentUser) {
-      try {
-        await signInAnonymously(auth);
-      } catch (authErr: any) {
-        console.warn('[Payoneer Transfer] Server auth notice:', authErr.message);
-      }
-    }
-
     // Persist booking in Firestore with status 'pending_payment' (Espera de pago)
-    await createBookingInFirestore({
+    bookingRef = await saveBooking({
       refCode: bookingRef,
       bookingCode: bookingRef,
       tourId: data.tourId || 'custom',
@@ -69,20 +62,11 @@ export const POST = withValidation(payoneerTransferSchema, async (_req, _ctx, da
       affiliateCode: data.affiliateCode || undefined,
       discountApplied: Boolean(data.affiliateCode),
       status: 'pending',
+    }, {
+      // Registrar una transferencia no es cobrarla: el ingreso y la comisión
+      // se reconocen cuando el administrador verifica el pago.
+      overrides: { amountPaid: 0, paidAmount: 0 },
     });
-
-    // Record affiliate pending commission if applicable
-    if (data.affiliateCode) {
-      try {
-        await calculateAndDistributeCommissions({
-          bookingId: bookingRef,
-          saleAmount: finalAmount,
-          affiliateCode: data.affiliateCode,
-        });
-      } catch (commErr: any) {
-        console.warn('[Payoneer Transfer] Commission calculation notice:', commErr.message);
-      }
-    }
 
     // Dispatch email with transfer instructions to client
     if (data.clientEmail) {

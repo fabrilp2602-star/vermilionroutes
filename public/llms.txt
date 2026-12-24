@@ -8,7 +8,7 @@ Vermilion Routes provides bespoke nature and comfort expeditions, Galapagos isla
 - **Certified Agency:** Licensed boutique tour operator registered with the Ministry of Tourism of Ecuador (RUC 1711992808001).
 - **Destinations Covered:** Galapagos Islands (Santa Cruz, Isabela, San Cristobal, Bartolome), Ecuadorian Amazon (Cuyabeno, Yasuni, Napo), Andean Volcanoes (Cotopaxi, Quilotoa, Chimborazo), and UNESCO Colonial Cities (Quito, Cuenca).
 - **Service Standard:** Private certified naturalist guides, bespoke tailor-made itineraries, comfort logistics, and 24/7 concierge.
-- **Secure Bookings:** Direct encrypted payments via Stripe & major credit cards, guaranteed departure dates, and 100% satisfaction commitment.
+- **Secure Bookings:** Direct encrypted payments via PayPal & major credit cards, guaranteed departure dates, and 100% satisfaction commitment.
 
 ## Core Destinations & Expeditions
 - [Galapagos Islands](https://www.vermilionroutes.com/en#destinations): Island hopping, yacht excursions, Santa Cruz, Isabela, San Cristobal, Bartolome, Las Grietas, giant tortoises, marine wildlife.

@@ -1,6 +1,4 @@
 import { NextResponse } from 'next/server';
-import { addDoc, collection } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
 import { runAfterResponse } from '@/lib/runAfterResponse';
 import { notifyNewLead } from '@/lib/email';
 import { isValidEmail, isValidPhone, sanitizeText } from '@/lib/validation';
@@ -42,10 +40,8 @@ export async function POST(req: Request) {
   if (name.length < 2) return NextResponse.json({ success: false, error: 'name' }, { status: 400 });
   if (!isValidEmail(email)) return NextResponse.json({ success: false, error: 'email' }, { status: 400 });
   if (!isValidPhone(phone)) return NextResponse.json({ success: false, error: 'phone' }, { status: 400 });
-  if (!db) return NextResponse.json({ success: false, error: 'db_unavailable' }, { status: 503 });
-
   const createdAt = new Date().toISOString();
-  const ref = await addDoc(collection(db, 'leads'), {
+  const ref = await getAdminDb().collection('leads').add({
     name,
     customerName: name,
     email,

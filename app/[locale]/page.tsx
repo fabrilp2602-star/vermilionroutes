@@ -105,6 +105,21 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <div className="space-y-8 pb-12 relative">
+      {/* LCP image preload — browser downloads before React hydrates */}
+      <link
+        rel="preload"
+        as="image"
+        href="/splash-4-worlds-mobile.webp"
+        media="(max-width: 767px)"
+        type="image/webp"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href="/splash-4-worlds-original.webp"
+        media="(min-width: 768px)"
+        type="image/webp"
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

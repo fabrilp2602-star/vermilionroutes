@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAdmin } from '@/lib/adminAuth';
 import { getAdminDb } from '@/lib/firebaseAdmin';
+import { distributeCommissions } from '@/lib/server/affiliates';
 
 export const runtime = 'nodejs';
 
@@ -33,7 +34,20 @@ export async function PATCH(req: NextRequest) {
           updatedAt: new Date().toISOString(),
         };
 
-    await getAdminDb().collection('bookings').doc(bookingId).set(updates, { merge: true });
+    const bookingRef = getAdminDb().collection('bookings').doc(bookingId);
+    await bookingRef.set(updates, { merge: true });
+
+    // Las transferencias acreditan comisión aquí, al confirmarse el dinero.
+    if (verified) {
+      const booking = (await bookingRef.get()).data();
+      if (booking?.affiliateCode) {
+        await distributeCommissions({
+          bookingId: booking.refCode || bookingId,
+          saleAmount: Number(booking.totalAmount || booking.amountPaid || 0),
+          affiliateCode: String(booking.affiliateCode),
+        });
+      }
+    }
 
     return NextResponse.json({ success: true, bookingId, updates });
   } catch (error: any) {

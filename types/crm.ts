@@ -17,6 +17,7 @@ export interface SystemUser {
   authUid?: string;
   phone?: string;
   cedula?: string;
+  cedulaLast4?: string;
   address?: string;
   isActive: boolean;
   assignedLeadsCount?: number;

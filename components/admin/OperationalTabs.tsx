@@ -1,5 +1,6 @@
 "use client";
 
+import { maskId } from '@/lib/maskId';
 import {
   Car,
   CheckCircle2,
@@ -482,7 +483,7 @@ export function TeamTab({ users }: { users: SystemUser[] }) {
               </div>
               <div className="text-right">
                 <span className="text-[10px] text-zinc-500 font-mono block">
-                  Cédula / ID: {u.cedula || "N/A"}
+                  Cédula / ID: {u.cedulaLast4 || maskId(u.cedula) || "N/A"}
                 </span>
                 <span className="text-[10px] text-emerald-400 font-bold">
                   ● Activo en Sistema

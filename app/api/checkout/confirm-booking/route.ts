@@ -15,7 +15,7 @@ export async function POST(req: Request) {
     return NextResponse.json({
       success: false,
       error: 'CLIENT_CONFIRMATION_DISABLED',
-      message: 'Paid bookings must be created by Stripe webhooks or the server-side PayPal capture endpoint.',
+      message: 'Paid bookings must be created by the server-side PayPal capture endpoint.',
     }, { status: 403 });
   } catch (error: any) {
     console.error('[Confirm Booking Error]', error);

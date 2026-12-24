@@ -4,6 +4,9 @@ import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { auth, db } from '@/lib/firebase';
 import { isWebInquiry } from '@/lib/crm/webInquiry';
 import { collection, doc, getDocs, getDoc, setDoc, updateDoc, onSnapshot } from 'firebase/firestore';
+import { onAuthStateChanged } from 'firebase/auth';
+import { authFetch } from '@/lib/authFetch';
+import { maskId } from '@/lib/maskId';
 import {
   SystemUser,
   CrmLead,
@@ -46,19 +49,6 @@ const INITIAL_USERS: SystemUser[] = [
     assignedLeadsCount: 6,
     assignedBookingsCount: 5,
     createdAt: '2026-08-31T00:00:00.000Z',
-  },
-  {
-    id: 'gsanchez@plustelesmart.com.ec',
-    email: 'gsanchez@plustelesmart.com.ec',
-    name: 'Medardo Sánchez (Dirección Financiera)',
-    role: 'financial',
-    roles: ['financial', 'admin'],
-    phone: '',
-    address: '',
-    isActive: true,
-    assignedLeadsCount: 2,
-    assignedBookingsCount: 4,
-    createdAt: '2026-09-01T00:00:00.000Z',
   },
 ];
 
@@ -204,12 +194,12 @@ export function useCrmData() {
 
     try {
       if (db) {
-        const affCol = collection(db, 'affiliates');
-        unsubscribeAffiliates = onSnapshot(affCol, (snap) => {
-          if (!snap.empty) {
-            const affList: any[] = [];
-            snap.forEach((d) => affList.push({ id: d.id, ...d.data() }));
-            const root = affList.find((a) => a.username === 'pablo.g') || affList[0];
+        // Por el servidor: la lectura directa traería la cédula completa al navegador.
+        if (auth) {
+          unsubscribeAffiliates = onAuthStateChanged(auth, (user) => {
+            if (!user) return;
+            authFetch<{ affiliates: any[] }>('/api/admin/affiliates', {}, user).then(({ affiliates: affList }) => {
+              const root = affList.find((a) => a.username === 'pablo.g') || affList[0];
             if (root) {
               const children = affList
                 .filter((a) => a.parentId === root.username && a.username !== root.username)
@@ -237,8 +227,9 @@ export function useCrmData() {
                 children,
               });
             }
-          }
-        }, (err) => console.warn('[useCrmData] affiliates genealogy notice:', err.message));
+            }).catch((err) => console.warn('[useCrmData] affiliates genealogy notice:', err.message));
+          });
+        }
 
         const usersCol = collection(db, 'usuarios');
         unsubscribeUsers = onSnapshot(usersCol, (snap) => {
@@ -576,8 +567,11 @@ export function useCrmData() {
 
   // Create new user in 'usuarios'
   const createSystemUser = useCallback(async (newUser: Omit<SystemUser, 'createdAt'>) => {
+    // La cédula completa va a una colección que solo lee el servidor; aquí quedan los 4 últimos.
+    const { cedula, ...publicData } = newUser;
     const userDoc: SystemUser = {
-      ...newUser,
+      ...publicData,
+      ...(cedula ? { cedulaLast4: maskId(cedula) } : {}),
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
@@ -585,6 +579,12 @@ export function useCrmData() {
     if (db) {
       try {
         await setDoc(doc(db, 'usuarios', userDoc.email.toLowerCase().trim()), userDoc);
+        if (cedula) {
+          await authFetch('/api/admin/user-id', {
+            method: 'POST',
+            body: JSON.stringify({ email: userDoc.email, cedula }),
+          });
+        }
       } catch (err) {
         console.error('Error creating user in firestore:', err);
         throw err;

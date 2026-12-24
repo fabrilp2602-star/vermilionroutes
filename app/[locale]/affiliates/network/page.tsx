@@ -1,9 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { auth, db } from '@/lib/firebase';
+import { auth } from '@/lib/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
-import { collection, query, where, getDocs } from 'firebase/firestore';
+import { authFetch } from '@/lib/authFetch';
 import { Users, GitBranch, TrendingUp, Award } from 'lucide-react';
 import { getAffiliateByEmail, AffiliateAccount, GLOBAL_POOLS } from '@/lib/affiliates';
 
@@ -29,40 +29,9 @@ export default function NetworkPage() {
           const aff = await getAffiliateByEmail(user.email);
           setAffiliate(aff);
 
-          if (aff && db) {
-            // Load direct recruits (Hijos - Level 1)
-            const qDirect = query(collection(db, 'affiliates'), where('parentId', '==', aff.username));
-            const snapDirect = await getDocs(qDirect);
-            const directNodes = snapDirect.docs.map(doc => {
-              const d = doc.data();
-              return {
-                username: d.username,
-                name: d.name,
-                level: 1 as 1,
-                salesCount: d.salesCount || 0,
-                totalContribution: d.monthlyVolume || 0,
-                joinedAt: d.createdAt,
-              };
-            });
-
-            // Load extended recruits (Nietos - Level 2)
-            const qExtended = query(collection(db, 'affiliates'), where('granId', '==', aff.username));
-            const snapExtended = await getDocs(qExtended);
-            const extendedNodes = snapExtended.docs
-              .filter(doc => doc.data().parentId !== aff.username) // Ensure they aren't double counted
-              .map(doc => {
-                const d = doc.data();
-                return {
-                  username: d.username,
-                  name: d.name,
-                  level: 2 as 2,
-                  salesCount: d.salesCount || 0,
-                  totalContribution: d.monthlyVolume || 0,
-                  joinedAt: d.createdAt,
-                };
-            });
-
-            setNetwork([...directNodes, ...extendedNodes].sort((a, b) => b.totalContribution - a.totalContribution));
+          if (aff) {
+            const { network: nodes } = await authFetch<{ network: NetworkNode[] }>('/api/affiliates/network', {}, user);
+            setNetwork(nodes.sort((a, b) => b.totalContribution - a.totalContribution));
           }
         } catch {
           // ignore

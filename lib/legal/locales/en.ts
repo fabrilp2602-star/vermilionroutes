@@ -16,7 +16,7 @@ export const en: LegalCopy = {
         { kind: 'ul', items: [
           'Quotes and contact: name, email, phone, travel dates, number of travelers, destinations, preferences and any message you write.',
           'Bookings (only when you confirm one): name, email and phone of the person booking, number of travelers and children’s ages, and any notes you add. If a supplier needs more details to confirm your services, we will ask you for them directly.',
-          'Payments: payment status, amount, currency, transaction references and fraud signals. We do not store card numbers, security codes or expiry dates; Stripe and PayPal process them.',
+          'Payments: payment status, amount, currency, transaction references and fraud signals. We do not store card numbers, security codes or expiry dates; PayPal processes them.',
           'Ambassador accounts: name, email, phone, national ID, address, payout details and commission history.',
           'Conversations: messages with our AI assistant and WhatsApp conversations with our team.',
           'Technical data: cookies and similar technologies (see our Cookie Policy), language and currency preferences, and analytics data only when you accept those cookies.',
@@ -34,7 +34,7 @@ export const en: LegalCopy = {
       ]},
       { id: 'recipients', title: '4. Who receives your data', blocks: [
         { kind: 'ul', items: [
-          'Service providers that process data on our behalf: Google (Firebase, Analytics 4, Tag Manager, Google Ads), Meta (WhatsApp, if you contact us through that channel), our SMTP email server for confirmations and notices, Stripe, PayPal and Payoneer (if you choose that payment method at checkout).',
+          'Service providers that process data on our behalf: Google (Firebase, Analytics 4, Tag Manager, Google Ads), Meta (WhatsApp, if you contact us through that channel), our SMTP email server for confirmations and notices, PayPal and Payoneer (if you choose that payment method at checkout).',
           'Analytics and advertising tools (Google Analytics, Google Ads, Meta Pixel, Microsoft Clarity, Ahrefs Web Analytics) run only if you accept analytics or advertising cookies.',
           'AI model providers that process assistant messages, depending on our configuration: Google (Gemini), NVIDIA, DeepSeek or Zhipu AI (GLM).',
           'Tourism suppliers (hotels, cruise operators, airlines, guides), only with the data needed to confirm your services.',
@@ -151,7 +151,6 @@ export const en: LegalCopy = {
           ['vr_consent', 'Cookie', 'Remembers your cookie choice', '180 days'],
           ['NEXT_LOCALE', 'Cookie', 'Remembers your language', '1 year'],
           ['vr_privacy_consent_v1 and vr_privacy_consent_v1_record', 'localStorage', 'Stores your choice and a record of it (date, source, version)', 'Until you delete it'],
-          ['__stripe_mid, __stripe_sid', 'Cookie', 'Secure payments and fraud prevention (Stripe)', 'Set by Stripe'],
           ['Firebase authentication', 'IndexedDB', 'Keeps ambassador and staff sessions signed in', 'Until you sign out'],
         ]},
       ]},

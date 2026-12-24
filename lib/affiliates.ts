@@ -1,19 +1,4 @@
-import { db } from './firebase';
-import {
-  collection,
-  doc,
-  getDoc,
-  getDocFromServer,
-  getDocs,
-  getDocsFromServer,
-  setDoc,
-  updateDoc,
-  query,
-  where,
-  addDoc,
-  increment,
-  serverTimestamp
-} from 'firebase/firestore';
+import { authFetch } from './authFetch';
 
 // ─────────────────────────────────────────────
 // CONSTANTS & BUSINESS RULES
@@ -56,7 +41,7 @@ export interface AffiliateAccount {
   id: string;             // Document ID === username (lowercase)
   username: string;       // Unique username, e.g. "pablo.g"
   email: string;          // For Auth login
-  cedula: string;         // National ID / Passport
+  cedula: string;         // National ID / Passport (en el navegador solo llegan los 4 últimos)
   name: string;           // Full name
   phone?: string;
   address?: string;
@@ -88,468 +73,49 @@ export interface AffiliateAccount {
   updatedAt?: any;
 }
 
-export interface CommissionPayout {
-  affiliateUsername: string;
-  affiliateName: string;
-  level: number; // 0 = Seller, 1 = Padre, 2 = Abuelo, 99 = Compression to Seller / Overflow to Root
-  percentage: number;
-  amountUsd: number;
-  role: string;
-}
-
-export interface CommissionDistributionResult {
-  saleAmount: number;
-  totalCommissionPaid: number;
-  totalPercentage: number;
-  payouts: CommissionPayout[];
-  buyerDiscountAmount: number;
-}
-
 // ─────────────────────────────────────────────
 // HELPERS & LOOKUPS
 // ─────────────────────────────────────────────
 
+/** Datos públicos de un afiliado (sin correo, cédula, teléfono ni saldos). */
+async function fetchPublicAffiliate(username: string): Promise<{ found: boolean; affiliate?: AffiliateAccount }> {
+  const res = await fetch(`/api/affiliates/public?username=${encodeURIComponent(username)}`, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
 export async function isUsernameAvailable(username: string): Promise<boolean> {
-  if (!username || !db) return false;
-  const clean = username.trim().toLowerCase();
+  const clean = username?.trim().toLowerCase();
+  if (!clean) return false;
   try {
-    const snap = await getDoc(doc(db, AFFILIATES_COLLECTION, clean));
-    return !snap.exists();
+    return !(await fetchPublicAffiliate(clean)).found;
   } catch {
     return false;
   }
 }
 
-export async function getAffiliateByUsername(username: string): Promise<AffiliateAccount | null> {
-  if (!username || !db) return null;
-  const clean = username.trim().toLowerCase();
+/** Valida un código de referido. Solo devuelve campos públicos. */
+export async function getAffiliateByCode(code: string): Promise<AffiliateAccount | null> {
+  const clean = code?.trim().toLowerCase();
+  if (!clean) return null;
   try {
-    const snap = await getDocFromServer(doc(db, AFFILIATES_COLLECTION, clean));
-    if (snap.exists()) {
-      return { id: snap.id, ...snap.data() } as AffiliateAccount;
-    }
-    return null;
+    return (await fetchPublicAffiliate(clean)).affiliate || null;
   } catch (err) {
-    try {
-      const snapCache = await getDoc(doc(db, AFFILIATES_COLLECTION, clean));
-      if (snapCache.exists()) {
-        return { id: snapCache.id, ...snapCache.data() } as AffiliateAccount;
-      }
-    } catch { }
-    console.warn('getAffiliateByUsername error:', err);
+    console.warn('getAffiliateByCode error:', err);
     return null;
   }
 }
 
-export async function getAffiliateByCode(code: string): Promise<AffiliateAccount | null> {
-  return getAffiliateByUsername(code);
-}
-
+/** Perfil propio del usuario con sesión iniciada. La lectura pasa por el servidor. */
 export async function getAffiliateByEmail(email: string): Promise<AffiliateAccount | null> {
-  if (!email || !db) return null;
-  const clean = email.trim().toLowerCase();
+  const clean = email?.trim().toLowerCase();
+  if (!clean) return null;
   try {
-    const q = query(
-      collection(db, AFFILIATES_COLLECTION),
-      where('email', '==', clean)
-    );
-    let snap;
-    try {
-      snap = await getDocsFromServer(q);
-    } catch {
-      snap = await getDocs(q);
-    }
-    if (snap.empty) return null;
-    return { id: snap.docs[0].id, ...snap.docs[0].data() } as AffiliateAccount;
+    const data = await authFetch('/api/affiliates/me', { cache: 'no-store' });
+    const affiliate = data?.affiliate as AffiliateAccount | null;
+    return affiliate && affiliate.email?.toLowerCase() === clean ? affiliate : null;
   } catch (err) {
     console.warn('getAffiliateByEmail error:', err);
     return null;
-  }
-}
-
-// ─────────────────────────────────────────────
-// REGISTRATION (Creates in Firestore with Genealogy)
-// ─────────────────────────────────────────────
-
-export async function registerAffiliateInFirestore(params: {
-  username: string;
-  email: string;
-  cedula: string;
-  name: string;
-  phone?: string;
-  address?: string;
-  sponsorUsername?: string;
-  authUid?: string;
-}): Promise<AffiliateAccount> {
-  if (!db) throw new Error('Database is not initialized');
-
-  const cleanUsername = params.username.trim().toLowerCase();
-
-  // Check username availability
-  const taken = !(await isUsernameAvailable(cleanUsername));
-  if (taken) throw new Error(`El usuario "${cleanUsername}" ya está en uso.`);
-
-  let parentId = ROOT_USERNAME;
-  let granId = ROOT_USERNAME;
-  let rama = '1';
-  let ramaId: number | string = 1;
-  let rank: AffiliateAccount['rank'] = 'Standard';
-
-  // 1. Root User Case ('pablo.g')
-  if (cleanUsername === ROOT_USERNAME) {
-    parentId = ROOT_USERNAME;
-    granId = ROOT_USERNAME;
-    rama = '1';
-    ramaId = 1;
-    rank = 'Empresario';
-  } else {
-    // 2. Normal Affiliate Case
-    let sponsor: AffiliateAccount | null = null;
-    const cleanSponsor = params.sponsorUsername?.trim().toLowerCase();
-
-    if (cleanSponsor && cleanSponsor !== cleanUsername) {
-      sponsor = await getAffiliateByUsername(cleanSponsor);
-    }
-
-    if (sponsor) {
-      parentId = sponsor.username;
-      granId = sponsor.parentId || sponsor.granId || ROOT_USERNAME;
-      const sponsorRama = sponsor.rama || '1';
-
-      try {
-        const qChildren = query(
-          collection(db, AFFILIATES_COLLECTION),
-          where('parentId', '==', parentId)
-        );
-        const childrenSnap = await getDocs(qChildren);
-        const nextIndex = childrenSnap.size + 1;
-        rama = `${sponsorRama}.${nextIndex}`;
-        ramaId = sponsor.ramaId || 1;
-      } catch {
-        rama = `${sponsorRama}.1`;
-        ramaId = 1;
-      }
-    } else {
-      // Direct registration without sponsor -> Assigned to root 'pablo.g'
-      parentId = ROOT_USERNAME;
-      granId = ROOT_USERNAME;
-      try {
-        const qChildren = query(
-          collection(db, AFFILIATES_COLLECTION),
-          where('parentId', '==', ROOT_USERNAME)
-        );
-        const childrenSnap = await getDocs(qChildren);
-        const nextIndex = childrenSnap.size + 1;
-        rama = `1.${nextIndex}`;
-        ramaId = nextIndex;
-      } catch {
-        rama = '1.1';
-        ramaId = 1;
-      }
-    }
-  }
-
-  const newAffiliate: AffiliateAccount = {
-    id: cleanUsername,
-    username: cleanUsername,
-    email: params.email.trim().toLowerCase(),
-    cedula: params.cedula.trim(),
-    name: params.name.trim(),
-    phone: params.phone?.trim() || '',
-    address: params.address?.trim() || 'Ecuador',
-    referralCode: cleanUsername,
-    parentId,
-    granId,
-    grandparentId: granId,
-    rama,
-    ramaId,
-    rank,
-    totalEarnings: 0,
-    availableBalance: 0,
-    pendingBalance: 0,
-    salesCount: 0,
-    monthlyVolume: 0,
-    networkVolume: 0,
-    cumulativePersonalVolume: 0,
-    isActive: true,
-    forcePasswordChange: true, // Requires setting secure password on 1st login
-    isEmailVerified: false,
-    authUid: params.authUid,
-    createdAt: new Date().toISOString(),
-  };
-
-  await setDoc(doc(db, AFFILIATES_COLLECTION, cleanUsername), newAffiliate);
-  return newAffiliate;
-}
-
-// ─────────────────────────────────────────────
-// COMMISSION ENGINE (10-3-2 CON COMPRESIÓN INVERSA)
-// ─────────────────────────────────────────────
-
-export async function calculateAndDistributeCommissions(params: {
-  bookingId: string;
-  saleAmount: number;
-  affiliateCode: string;
-}): Promise<CommissionDistributionResult> {
-  const { bookingId, saleAmount, affiliateCode } = params;
-  const sellerUsername = affiliateCode.trim().toLowerCase();
-
-  const payouts: CommissionPayout[] = [];
-  let totalCommissionPaid = 0;
-  const buyerDiscountAmount = saleAmount * 0.10;
-
-  if (!db) {
-    return {
-      saleAmount,
-      totalCommissionPaid: 0,
-      totalPercentage: 0,
-      payouts: [],
-      buyerDiscountAmount,
-    };
-  }
-
-  // 0. IDEMPOTENCY CHECK: Ensure commissions for this booking have not already been distributed
-  try {
-    const qExisting = query(
-      collection(db, COMMISSIONS_COLLECTION),
-      where('bookingId', '==', bookingId)
-    );
-    const snapExisting = await getDocs(qExisting);
-    if (!snapExisting.empty) {
-      console.log(`[commissions] Commissions for booking ${bookingId} already recorded. Skipping duplicate payout.`);
-      return {
-        saleAmount,
-        totalCommissionPaid: 0,
-        totalPercentage: 0,
-        payouts: [],
-        buyerDiscountAmount,
-      };
-    }
-  } catch (checkErr) {
-    console.warn('[commissions] Idempotency check warning:', checkErr);
-  }
-
-  const seller = await getAffiliateByUsername(sellerUsername);
-  if (!seller) {
-    console.warn(`Seller "${sellerUsername}" not found.`);
-    return {
-      saleAmount,
-      totalCommissionPaid: 0,
-      totalPercentage: 0,
-      payouts: [],
-      buyerDiscountAmount,
-    };
-  }
-
-  // 1. DIRECT SELLER BASE (10% Infinito)
-  const sellerCommission = Number((saleAmount * RATES.seller).toFixed(3));
-  payouts.push({
-    affiliateUsername: seller.username,
-    affiliateName: seller.name || seller.username,
-    level: 0,
-    percentage: RATES.seller,
-    amountUsd: sellerCommission,
-    role: 'Venta Directa (10%)',
-  });
-  totalCommissionPaid += sellerCommission;
-
-  // 2. LEVEL 1: BONO PADRE (3%)
-  const parentCommission = Number((saleAmount * RATES.padre).toFixed(3));
-  let padreUsername = seller.parentId;
-  let parentAffiliate: AffiliateAccount | null = null;
-
-  if (padreUsername && padreUsername !== seller.username) {
-    parentAffiliate = await getAffiliateByUsername(padreUsername);
-  }
-  // If seller is root or has no distinct parent, the founder/root receives the Level 1 bonus
-  const targetPadreUsername = parentAffiliate?.username || ROOT_USERNAME;
-  const targetPadreName = parentAffiliate?.name || 'Pablo Fabricio García Flores (Founder)';
-
-  payouts.push({
-    affiliateUsername: targetPadreUsername,
-    affiliateName: targetPadreName,
-    level: 1,
-    percentage: RATES.padre,
-    amountUsd: parentCommission,
-    role: 'Bono Padre (3%)',
-  });
-  totalCommissionPaid += parentCommission;
-
-  // 3. LEVEL 2: BONO ABUELO (2%)
-  const abueloCommission = Number((saleAmount * RATES.abuelo).toFixed(3));
-  let abueloUsername = seller.granId || seller.grandparentId;
-  let gpAffiliate: AffiliateAccount | null = null;
-
-  if (abueloUsername && abueloUsername !== seller.username) {
-    gpAffiliate = await getAffiliateByUsername(abueloUsername);
-  }
-  // If seller is root or has no distinct grandparent, the founder/root receives the Level 2 bonus
-  const targetAbueloUsername = gpAffiliate?.username || ROOT_USERNAME;
-  const targetAbueloName = gpAffiliate?.name || 'Pablo Fabricio García Flores (Founder)';
-
-  payouts.push({
-    affiliateUsername: targetAbueloUsername,
-    affiliateName: targetAbueloName,
-    level: 2,
-    percentage: RATES.abuelo,
-    amountUsd: abueloCommission,
-    role: 'Bono Abuelo (2%)',
-  });
-  totalCommissionPaid += abueloCommission;
-
-  // 4. Update balances in Firestore for each beneficiary
-  for (const payout of payouts) {
-    try {
-      const isSeller = payout.affiliateUsername === seller.username && payout.level === 0;
-      const updateData: any = {
-        availableBalance: increment(payout.amountUsd),
-        totalEarnings: increment(payout.amountUsd),
-        networkVolume: increment(saleAmount),
-        updatedAt: new Date().toISOString(),
-      };
-      if (isSeller) {
-        updateData.salesCount = increment(1);
-        updateData.monthlyVolume = increment(saleAmount);
-        updateData.cumulativePersonalVolume = increment(saleAmount);
-      }
-      await updateDoc(doc(db, AFFILIATES_COLLECTION, payout.affiliateUsername), updateData);
-    } catch (uErr) {
-      console.warn(`[commissions] Error updating affiliate ${payout.affiliateUsername}:`, uErr);
-    }
-  }
-
-  // 5. Record official commission transactions in Firestore
-  for (const payout of payouts) {
-    await addDoc(collection(db, COMMISSIONS_COLLECTION), {
-      bookingId,
-      saleAmount,
-      affiliateUsername: payout.affiliateUsername,
-      affiliateName: payout.affiliateName,
-      commissionAmount: payout.amountUsd,
-      percentage: payout.percentage,
-      level: payout.level,
-      role: payout.role,
-      status: 'credited',
-      createdAt: new Date().toISOString(),
-    });
-  }
-
-  return {
-    saleAmount,
-    totalCommissionPaid,
-    totalPercentage: totalCommissionPaid / saleAmount,
-    payouts,
-    buyerDiscountAmount,
-  };
-}
-
-// ─────────────────────────────────────────────
-// FONDO GLOBAL (PROFIT-SHARING DE PISCINAS 6%)
-// ─────────────────────────────────────────────
-
-/**
- * Distribute Global Pools (6% total: 2% per pool) based on accumulated shares.
- * 
- * Rules & Exact Math:
- * - Pool 1 (2%): Every $3,000 USD of monthly volume = 1 Share.
- * - Pool 2 (2%): Every $7,000 USD of monthly volume = 1 Share.
- * - Pool 3 (2%): Every $15,000 USD of monthly volume = 1 Share.
- * 
- * Example:
- * Total company sales = $9,000. Pool 1 (2%) = $180.
- * Person A ($6,000) = 2 shares.
- * Person B ($3,000) = 1 share.
- * Total shares = 3. Share value = $180 / 3 = $60.
- * Person A gets: 2 * $60 = $120.
- * Person B gets: 1 * $60 = $60.
- * Total paid = $180 (exact to the cent, 0% budget deficit).
- * 
- * Safety Rule:
- * If in any pool NO ONE qualifies (0 shares), the full 2% of that pool
- * passes automatically to ROOT_USERNAME (pablo.g).
- */
-export async function distributeMonthlyGlobalPools(totalCompanyMonthlySales: number) {
-  if (!db || totalCompanyMonthlySales <= 0) return;
-
-  const pool1Budget = totalCompanyMonthlySales * GLOBAL_POOLS.pool1.percent; // 2%
-  const pool2Budget = totalCompanyMonthlySales * GLOBAL_POOLS.pool2.percent; // 2%
-  const pool3Budget = totalCompanyMonthlySales * GLOBAL_POOLS.pool3.percent; // 2%
-
-  const snap = await getDocs(collection(db, AFFILIATES_COLLECTION));
-  const affiliates: AffiliateAccount[] = [];
-  snap.forEach(d => affiliates.push({ id: d.id, ...d.data() } as AffiliateAccount));
-
-  // Compute shares for each affiliate
-  const qualifiedP1: { username: string; shares: number }[] = [];
-  const qualifiedP2: { username: string; shares: number }[] = [];
-  const qualifiedP3: { username: string; shares: number }[] = [];
-
-  for (const aff of affiliates) {
-    const vol = (aff.monthlyVolume || 0) + (aff.networkVolume || 0);
-    const s1 = Math.floor(vol / GLOBAL_POOLS.pool1.target);
-    const s2 = Math.floor(vol / GLOBAL_POOLS.pool2.target);
-    const s3 = Math.floor(vol / GLOBAL_POOLS.pool3.target);
-
-    if (s1 > 0) qualifiedP1.push({ username: aff.username, shares: s1 });
-    if (s2 > 0) qualifiedP2.push({ username: aff.username, shares: s2 });
-    if (s3 > 0) qualifiedP3.push({ username: aff.username, shares: s3 });
-  }
-
-  const totalS1 = qualifiedP1.reduce((sum, q) => sum + q.shares, 0);
-  const totalS2 = qualifiedP2.reduce((sum, q) => sum + q.shares, 0);
-  const totalS3 = qualifiedP3.reduce((sum, q) => sum + q.shares, 0);
-
-  // Pool 1 Distribution
-  if (totalS1 > 0) {
-    const valuePerShare = pool1Budget / totalS1;
-    for (const q of qualifiedP1) {
-      const payout = q.shares * valuePerShare;
-      await updateDoc(doc(db, AFFILIATES_COLLECTION, q.username), {
-        availableBalance: increment(payout),
-        totalEarnings: increment(payout),
-      });
-    }
-  } else {
-    // Overflow to Root User (pablo.g)
-    await updateDoc(doc(db, AFFILIATES_COLLECTION, ROOT_USERNAME), {
-      availableBalance: increment(pool1Budget),
-      totalEarnings: increment(pool1Budget),
-    });
-  }
-
-  // Pool 2 Distribution
-  if (totalS2 > 0) {
-    const valuePerShare = pool2Budget / totalS2;
-    for (const q of qualifiedP2) {
-      const payout = q.shares * valuePerShare;
-      await updateDoc(doc(db, AFFILIATES_COLLECTION, q.username), {
-        availableBalance: increment(payout),
-        totalEarnings: increment(payout),
-      });
-    }
-  } else {
-    // Overflow to Root User (pablo.g)
-    await updateDoc(doc(db, AFFILIATES_COLLECTION, ROOT_USERNAME), {
-      availableBalance: increment(pool2Budget),
-      totalEarnings: increment(pool2Budget),
-    });
-  }
-
-  // Pool 3 Distribution
-  if (totalS3 > 0) {
-    const valuePerShare = pool3Budget / totalS3;
-    for (const q of qualifiedP3) {
-      const payout = q.shares * valuePerShare;
-      await updateDoc(doc(db, AFFILIATES_COLLECTION, q.username), {
-        availableBalance: increment(payout),
-        totalEarnings: increment(payout),
-      });
-    }
-  } else {
-    // Overflow to Root User (pablo.g)
-    await updateDoc(doc(db, AFFILIATES_COLLECTION, ROOT_USERNAME), {
-      availableBalance: increment(pool3Budget),
-      totalEarnings: increment(pool3Budget),
-    });
   }
 }

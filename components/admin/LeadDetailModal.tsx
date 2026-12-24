@@ -1,5 +1,6 @@
 'use client';
 
+import { maskId } from '@/lib/maskId';
 import {
   CalendarDays,
   ClipboardList,
@@ -193,7 +194,7 @@ export default function LeadDetailModal({ lead, onClose }: LeadDetailModalProps)
                 <dl className="mt-3 grid gap-2 sm:grid-cols-2">
                   <DetailItem label="Nombre del perfil" value={passenger.fullName} />
                   <DetailItem label="Nacionalidad" value={passenger.nationality} />
-                  <DetailItem label="Pasaporte" value={passenger.passportNumber} />
+                  <DetailItem label="Pasaporte" value={maskId(passenger.passportNumber)} />
                   <DetailItem label="Nacimiento" value={passenger.birthDate} />
                   <DetailItem label="Nivel físico" value={passenger.fitnessLevel} />
                   <DetailItem label="Talla de camisa" value={passenger.shirtSize} />

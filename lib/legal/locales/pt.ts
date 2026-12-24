@@ -16,7 +16,7 @@ export const pt: LegalCopy = {
         { kind: 'ul', items: [
           'Orçamentos e contato: nome, e-mail, telefone, datas da viagem, número de viajantes, destinos, preferências e qualquer mensagem que você escrever.',
           'Reservas (somente quando você confirma uma): nome, e-mail e telefone de quem reserva, número de viajantes e idade das crianças, e as observações que você incluir. Se um fornecedor precisar de mais dados para confirmar seus serviços, pediremos diretamente a você.',
-          'Pagamentos: situação do pagamento, valor, moeda, referências da transação e sinais antifraude. Não guardamos números de cartão, códigos de segurança nem datas de validade; esses dados são tratados pela Stripe e pela PayPal.',
+          'Pagamentos: situação do pagamento, valor, moeda, referências da transação e sinais antifraude. Não guardamos números de cartão, códigos de segurança nem datas de validade; esses dados são tratados pela PayPal.',
           'Contas de embaixador: nome, e-mail, telefone, cédula, endereço, dados para recebimento e histórico de comissões.',
           'Conversas: mensagens com nosso assistente de IA e conversas de WhatsApp com nossa equipe.',
           'Dados técnicos: cookies e tecnologias semelhantes (veja nossa Política de Cookies), preferências de idioma e moeda e dados de análise somente se você aceitar esses cookies.',
@@ -34,7 +34,7 @@ export const pt: LegalCopy = {
       ]},
       { id: 'recipients', title: '4. Quem recebe seus dados', blocks: [
         { kind: 'ul', items: [
-          'Fornecedores que tratam dados em nosso nome: Google (Firebase, Analytics 4, Tag Manager, Google Ads), Meta (WhatsApp, se você nos escrever por esse canal), nosso servidor de e-mail SMTP para confirmações e avisos, Stripe, PayPal e Payoneer (se você escolher esse método de pagamento no checkout).',
+          'Fornecedores que tratam dados em nosso nome: Google (Firebase, Analytics 4, Tag Manager, Google Ads), Meta (WhatsApp, se você nos escrever por esse canal), nosso servidor de e-mail SMTP para confirmações e avisos, PayPal e Payoneer (se você escolher esse método de pagamento no checkout).',
           'Ferramentas de análise e publicidade (Google Analytics, Google Ads, Meta Pixel, Microsoft Clarity, Ahrefs Web Analytics) só são executadas se você aceitar os cookies de análise ou publicidade.',
           'Provedores de modelos de IA que tratam as mensagens do assistente, conforme nossa configuração: Google (Gemini), NVIDIA, DeepSeek ou Zhipu AI (GLM).',
           'Prestadores turísticos (hotéis, operadores de cruzeiros, companhias aéreas, guias), somente com os dados necessários para confirmar seus serviços.',
@@ -151,7 +151,6 @@ export const pt: LegalCopy = {
           ['vr_consent', 'Cookie', 'Lembra sua escolha de cookies', '180 dias'],
           ['NEXT_LOCALE', 'Cookie', 'Lembra seu idioma', '1 ano'],
           ['vr_privacy_consent_v1 e vr_privacy_consent_v1_record', 'localStorage', 'Guarda sua escolha e um registro dela (data, origem, versão)', 'Até você excluir'],
-          ['__stripe_mid, __stripe_sid', 'Cookie', 'Pagamentos seguros e prevenção de fraudes (Stripe)', 'Conforme a Stripe'],
           ['Autenticação do Firebase', 'IndexedDB', 'Mantém a sessão de embaixadores e da equipe', 'Até você sair'],
         ]},
       ]},

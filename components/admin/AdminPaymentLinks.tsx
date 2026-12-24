@@ -52,7 +52,7 @@ export function AdminPaymentLinks({ tours }: AdminPaymentLinksProps) {
 
     try {
       const token = await auth?.currentUser?.getIdToken();
-      const res = await fetch('/api/checkout/session', {
+      const res = await fetch('/api/checkout/payment-link', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -63,16 +63,15 @@ export function AdminPaymentLinks({ tours }: AdminPaymentLinksProps) {
           tourTitle: tourTitleStr,
           clientEmail,
           amount: amountUSD,
-          paymentType: isFullPayment ? 'full' : 'deposit',
-          customLinkId: `admin-vip-${Date.now()}`
+          paymentType: isFullPayment ? 'full' : 'deposit'
         })
       });
 
       const data = await res.json();
       if (!res.ok || data.error) throw new Error(data.error || 'Failed to generate link');
       
-      if (data.url) {
-        setGeneratedUrl(data.url);
+      if (data.path) {
+        setGeneratedUrl(`${window.location.origin}${data.path}`);
       }
     } catch (err: any) {
       alert('Error generating payment link: ' + err.message);

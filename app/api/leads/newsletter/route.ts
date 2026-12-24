@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import { sendNewsletterVerificationEmail, generateNewsletterToken } from '@/lib/email';
-import { db } from '@/lib/firebase';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { getAdminDb } from '@/lib/firebaseAdmin';
 
 import { isValidEmail } from '@/lib/validation';
 import { enforceRateLimit, PUBLIC_EMAIL_LIMIT } from '@/lib/security/rateLimit';
@@ -28,22 +27,16 @@ export async function POST(request: Request) {
     const token = generateNewsletterToken(email, affiliateId || null);
     
     // 2. Save pending lead in Firebase
-    if (db) {
-      try {
-        const leadsRef = collection(db, 'clientes_destacados');
-        await addDoc(leadsRef, {
-          email,
-          affiliateId: affiliateId || null,
-          status: 'verificacion_pendiente',
-          createdAt: serverTimestamp(),
-          source: 'newsletter_form',
-        });
-      } catch (dbError) {
-        console.error('Error saving to Firebase:', dbError);
-        // We can throw so the user knows something failed, or just log.
-      }
-    } else {
-      console.warn('Firebase DB is not initialized. Skipping Firestore save for newsletter.');
+    try {
+      await getAdminDb().collection('clientes_destacados').add({
+        email,
+        affiliateId: affiliateId || null,
+        status: 'verificacion_pendiente',
+        createdAt: new Date(),
+        source: 'newsletter_form',
+      });
+    } catch (dbError) {
+      console.error('Error saving to Firebase:', dbError);
     }
 
     // 3. Send email

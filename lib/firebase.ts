@@ -1,5 +1,11 @@
 import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
-import { getAuth, Auth } from 'firebase/auth';
+import {
+  getAuth,
+  initializeAuth,
+  browserLocalPersistence,
+  browserPopupRedirectResolver,
+  Auth,
+} from 'firebase/auth';
 import { getFirestore, Firestore, setLogLevel } from 'firebase/firestore';
 import { getStorage, FirebaseStorage } from 'firebase/storage';
 
@@ -34,20 +40,30 @@ let auth: Auth | any;
 let db: Firestore | any;
 let storage: FirebaseStorage | any;
 
+/**
+ * La sesión se guarda en localStorage desde el arranque. Con IndexedDB (lo que hace `getAuth`),
+ * ocultar la pestaña mientras Auth carga lanzaba "Database is closing/hidden" y la pantalla
+ * se quedaba verificando hasta recargar.
+ */
+function createAuth(firebaseApp: FirebaseApp): Auth {
+  if (typeof window === 'undefined') return getAuth(firebaseApp);
+  try {
+    return initializeAuth(firebaseApp, {
+      persistence: browserLocalPersistence,
+      popupRedirectResolver: browserPopupRedirectResolver,
+    });
+  } catch {
+    return getAuth(firebaseApp); // ya estaba inicializado
+  }
+}
+
 let _auth: Auth | null = null;
 function getLazyAuth(): Auth {
   if (!_auth) {
     if (!app) {
       app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
     }
-    _auth = getAuth(app);
-    if (typeof window !== 'undefined') {
-      import('firebase/auth').then(({ setPersistence, browserLocalPersistence }) => {
-        if (_auth) {
-          setPersistence(_auth, browserLocalPersistence).catch(() => {});
-        }
-      });
-    }
+    _auth = createAuth(app);
   }
   return _auth;
 }

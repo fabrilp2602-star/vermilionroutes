@@ -5,8 +5,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Tour } from '@/types';
 import { getLocalizedText } from '@/utils/i18nHelper';
-import { db } from '@/lib/firebase';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import {
   Sparkles,
   Clock,
@@ -207,19 +205,18 @@ export function BlogTourBookingShowcase({
 
     setSubmitting(true);
     try {
-      const isEmail = leadContact.includes('@');
-      await addDoc(collection(db, 'leads'), {
-        name: leadName,
-        email: isEmail ? leadContact : '',
-        phone: !isEmail ? leadContact : '',
-        destination: destinationName || 'Galapagos & Ecuador',
-        travelers,
-        source: 'blog_showcase',
-        status: 'new',
-        notes: `Origen: Blog Article ("${articleTitle}") - Interés en: ${primaryTour ? getLocalizedText(primaryTour.title, 'en') : destinationName}`,
-        locale,
-        createdAt: serverTimestamp(),
+      const res = await fetch('/api/leads/quick', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: leadName,
+          contact: leadContact,
+          destination: destinationName,
+          locale,
+          notes: `Origen: Blog Article ("${articleTitle}") - Interés en: ${primaryTour ? getLocalizedText(primaryTour.title, 'en') : destinationName}`,
+        }),
       });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setSubmitted(true);
     } catch (err) {
       console.warn('Error saving blog lead:', err);

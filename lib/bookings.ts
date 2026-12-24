@@ -2,7 +2,6 @@ import { db } from './firebase';
 import {
   collection,
   doc,
-  getDoc,
   setDoc,
   deleteDoc,
   onSnapshot,
@@ -16,63 +15,52 @@ import { mockTours } from '@/data/mock';
 
 const BOOKINGS_COLLECTION = 'bookings';
 
-/**
- * Generates an official, standardized sequential booking code:
- * Format: R-[YEAR]-[TOUR_CODE]-[SEQUENTIAL]
- * Example: "R-2026-1.1-80"
- */
-export async function generateBookingCode(tourId?: string, affiliateUsername?: string): Promise<string> {
-  // 1. Determine tour code (default '1.1')
-  let tourCode = '1.1';
-  if (tourId) {
-    const cleanId = tourId.split(',')[0].trim();
-    const matchedTour = mockTours.find(
-      (t) => t.id === cleanId || t.code === cleanId || (typeof t.title === 'string' && t.title === cleanId)
-    );
-    if (matchedTour?.code) {
-      tourCode = matchedTour.code;
-    }
-  }
-
-  const year = new Date().getFullYear();
-  let seqNumber = 80; // Base inicial
-
-  if (db) {
-    try {
-      // Leemos directamente del documento de contadores (que tiene permisos públicos)
-      const counterDocRef = doc(db, 'settings', 'booking_counters');
-      const counterSnap = await getDoc(counterDocRef);
-
-      if (counterSnap.exists()) {
-        const data = counterSnap.data();
-        // Buscamos si ya hay un contador para este año
-        const currentSeq = data[`seq_${year}`] || data[String(year)];
-        if (currentSeq && typeof currentSeq === 'number') {
-          seqNumber = currentSeq + 1;
-        }
-      }
-
-      // Guardamos el nuevo contador actualizado
-      await setDoc(counterDocRef, {
-        [`seq_${year}`]: seqNumber,
-        [String(year)]: seqNumber,
-        lastUpdated: new Date().toISOString()
-      }, { merge: true });
-
-    } catch (e) {
-      console.warn('[generateBookingCode] Usando secuencia base 80 por error de lectura:', e);
-    }
-  }
-
-  return `R-${year}-${tourCode}-${seqNumber}`;
+/** Código de tour usado dentro del código de reserva (por defecto '1.1'). */
+export function tourCodeFor(tourId?: string): string {
+  if (!tourId) return '1.1';
+  const cleanId = tourId.split(',')[0].trim();
+  const matchedTour = mockTours.find(
+    (t) => t.id === cleanId || t.code === cleanId || (typeof t.title === 'string' && t.title === cleanId)
+  );
+  return matchedTour?.code || '1.1';
 }
+
+/**
+ * Pide al servidor el siguiente código oficial (R-[AÑO]-[TOUR]-[SECUENCIAL]).
+ * Solo para el navegador; las rutas de servidor usan `lib/server/bookings`.
+ */
+export async function generateBookingCode(tourId?: string, _affiliateUsername?: string): Promise<string> {
+  try {
+    const res = await fetch('/api/booking-code', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tourId }),
+    });
+    const data = await res.json();
+    if (res.ok && data.code) return data.code;
+    throw new Error(data.error || `HTTP ${res.status}`);
+  } catch (e) {
+    // Sin contador: código con marca de tiempo para no repetir el de otra reserva.
+    console.warn('[generateBookingCode] Contador no disponible:', e);
+    return `R-${new Date().getFullYear()}-${tourCodeFor(tourId)}-T${Date.now().toString().slice(-6)}`;
+  }
+}
+
+export type NewBooking = Omit<BookingRequest, 'id' | 'status' | 'createdAt'> & { status?: BookingRequest['status'] };
 
 /**
  * Creates a new booking in Firestore after sanitizing fields.
  */
-export async function createBookingInFirestore(
-  bookingData: Omit<BookingRequest, 'id' | 'status' | 'createdAt'> & { status?: BookingRequest['status'] }
-): Promise<string> {
+export async function createBookingInFirestore(bookingData: NewBooking): Promise<string> {
+  const payload = await buildBookingPayload(bookingData);
+  if (db) {
+    await setDoc(doc(db, BOOKINGS_COLLECTION, payload.id), payload, { merge: true });
+  }
+  return payload.id;
+}
+
+/** Sanea los campos y arma el documento de una reserva. */
+export async function buildBookingPayload(bookingData: NewBooking): Promise<BookingRequest & { id: string }> {
   let sanitizedName = sanitizeText(bookingData.customerName);
   let sanitizedEmail = sanitizeText(bookingData.customerEmail);
   const sanitizedPhone = sanitizeText(bookingData.customerPhone);
@@ -100,7 +88,7 @@ export async function createBookingInFirestore(
   const dates = sanitizedTravelDates || 'To be confirmed';
   const pax = Number(bookingData.passengersCount) || (parseInt(sanitizedGuestsCount) || 2);
 
-  const payload: BookingRequest = {
+  return {
     id: refCode,
     refCode,
     bookingCode: refCode,
@@ -135,12 +123,6 @@ export async function createBookingInFirestore(
     status: bookingData.status || (bookingData.paymentStatus === 'confirmed' ? 'confirmed' : 'pending'),
     createdAt: new Date().toISOString()
   };
-
-  if (db) {
-    const docRef = doc(db, BOOKINGS_COLLECTION, refCode);
-    await setDoc(docRef, payload, { merge: true });
-  }
-  return refCode;
 }
 
 /**

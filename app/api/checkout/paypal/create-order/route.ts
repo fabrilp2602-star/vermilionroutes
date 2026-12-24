@@ -5,16 +5,21 @@ import { createPayPalOrder } from '@/lib/paypal';
 import { db } from '@/lib/firebase';
 import { doc, getDoc } from 'firebase/firestore';
 import { verificarMontoCobro } from '@/lib/checkoutPricing';
+import { getPaymentLinkAmount } from '@/lib/server/paymentLinks';
 
 export const POST = withValidation(paypalCreateOrderSchema, async (_req, _ctx, data) => {
   try {
     // El monto se valida contra el catalogo antes de crear la orden (no contra lo guardado por el cliente).
-    const verif = verificarMontoCobro({
-      tourId: data.tourId,
-      amount: data.amount,
-      passengers: data.passengersCount,
-      travelDate: data.travelDate,
-    });
+    // Enlace del admin: manda el monto que registró el servidor.
+    const linkAmount = await getPaymentLinkAmount(data.bookingRef);
+    const verif = linkAmount
+      ? { ok: true, amount: linkAmount, motivo: undefined }
+      : verificarMontoCobro({
+        tourId: data.tourId,
+        amount: data.amount,
+        passengers: data.passengersCount,
+        travelDate: data.travelDate,
+      });
     if (!verif.ok) {
       console.error(`[SECURITY] PayPal order rejected for ${data.bookingRef}: amount ${data.amount} tour ${data.tourId}`);
       return NextResponse.json(
@@ -52,7 +57,7 @@ export const POST = withValidation(paypalCreateOrderSchema, async (_req, _ctx, d
 
     const order = await createPayPalOrder({
       amount: verifiedAmount,
-      currency: data.currency || 'USD',
+      currency: 'USD',
       bookingRef: data.bookingRef,
       tourTitle: data.tourTitle,
       clientName: data.clientName,

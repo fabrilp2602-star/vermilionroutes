@@ -2,8 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { verifyNewsletterToken } from '@/lib/email';
 import { clearEmailOptOut } from '@/lib/emailOptOut';
-import { db } from '@/lib/firebase';
-import { collection, query, where, getDocs, updateDoc } from 'firebase/firestore';
+import { getAdminDb } from '@/lib/firebaseAdmin';
 import { CheckCircle, XCircle } from 'lucide-react';
 
 export default async function VerifyNewsletterPage({
@@ -33,35 +32,25 @@ export default async function VerifyNewsletterPage({
       emailVerified = decoded.email;
       
       try {
-        if (db) {
-          const leadsRef = collection(db, 'clientes_destacados');
-          const q = query(leadsRef, where('email', '==', decoded.email));
-          const querySnapshot = await getDocs(q);
-          
-          if (!querySnapshot.empty) {
-            // Update all matching docs (usually just one)
-            const promises = querySnapshot.docs.map(docSnap => 
-              updateDoc(docSnap.ref, { status: 'verificado' })
-            );
-            await Promise.all(promises);
-            // Confirmación explícita del propio titular: si antes se dio de baja, vuelve a recibir correos comerciales.
-            await clearEmailOptOut(decoded.email).catch((optOutError) =>
-              console.error('No se pudo levantar la baja anterior:', optOutError)
-            );
-            isSuccess = true;
-            message = locale === 'es' 
-              ? '¡Tu correo ha sido verificado con éxito! Ya eres parte del Club.' 
-              : 'Your email has been successfully verified! You are now part of the Club.';
-          } else {
-            // User not found in DB but token was valid
-            message = locale === 'es' ? 'No se encontró tu registro en el sistema.' : 'Registration not found in the system.';
-          }
-        } else {
-          // No DB, simulate success for dev
+        const querySnapshot = await getAdminDb()
+          .collection('clientes_destacados')
+          .where('email', '==', decoded.email)
+          .get();
+
+        if (!querySnapshot.empty) {
+          // Update all matching docs (usually just one)
+          await Promise.all(querySnapshot.docs.map(docSnap => docSnap.ref.update({ status: 'verificado' })));
+          // Confirmación explícita del propio titular: si antes se dio de baja, vuelve a recibir correos comerciales.
+          await clearEmailOptOut(decoded.email).catch((optOutError) =>
+            console.error('No se pudo levantar la baja anterior:', optOutError)
+          );
           isSuccess = true;
-          message = locale === 'es' 
-              ? '¡Tu correo ha sido verificado con éxito! (Simulado en Desarrollo)' 
-              : 'Your email has been successfully verified! (Dev Simulated)';
+          message = locale === 'es'
+            ? '¡Tu correo ha sido verificado con éxito! Ya eres parte del Club.'
+            : 'Your email has been successfully verified! You are now part of the Club.';
+        } else {
+          // User not found in DB but token was valid
+          message = locale === 'es' ? 'No se encontró tu registro en el sistema.' : 'Registration not found in the system.';
         }
       } catch (error) {
         console.error('Error updating Firebase:', error);

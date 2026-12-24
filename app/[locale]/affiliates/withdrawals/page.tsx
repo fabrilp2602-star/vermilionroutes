@@ -1,9 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { auth, db } from '@/lib/firebase';
+import { auth } from '@/lib/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
-import { addDoc, collection } from 'firebase/firestore';
+import { authFetch } from '@/lib/authFetch';
 import { Banknote, Clock, CheckCircle2, AlertCircle, Info } from 'lucide-react';
 import { getAffiliateByEmail, AffiliateAccount } from '@/lib/affiliates';
 
@@ -55,24 +55,21 @@ export default function WithdrawalsPage() {
     }
 
     try {
-      if (db && affiliate) {
-        await addDoc(collection(db, 'affiliate_withdrawals'), {
-          affiliateUsername: affiliate.username,
-          affiliateName: affiliate.name,
-          amountUsd: numAmount,
-          method,
-          accountDetails: detail,
-          status: 'pending',
-          createdAt: new Date().toISOString(),
-        });
-      }
+      await authFetch('/api/affiliates/withdrawals', {
+        method: 'POST',
+        body: JSON.stringify({ amount: numAmount, method, accountDetails: detail }),
+      });
       setSubmitted(true);
       setAmount('');
       setMethod('');
       setDetail('');
       setTimeout(() => setSubmitted(false), 5000);
     } catch (err: any) {
-      setErrorMsg(err.message || 'Error al enviar la solicitud.');
+      setErrorMsg(
+        err.message === 'INSUFFICIENT_BALANCE'
+          ? 'El monto supera tu saldo disponible (cuenta los retiros que ya están pendientes).'
+          : 'Error al enviar la solicitud.'
+      );
     }
   };
 

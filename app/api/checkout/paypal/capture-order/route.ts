@@ -2,11 +2,9 @@ import { NextResponse } from 'next/server';
 import { withValidation } from '@/lib/apiHandler';
 import { paypalCaptureOrderSchema } from '@/lib/validation';
 import { capturePayPalOrder } from '@/lib/paypal';
-import { createBookingInFirestore, generateBookingCode } from '@/lib/bookings';
-import { calculateAndDistributeCommissions } from '@/lib/affiliates';
+import { generateBookingCode, saveBooking } from '@/lib/server/bookings';
+import { distributeCommissions } from '@/lib/server/affiliates';
 import { sendBookingConfirmationEmail } from '@/lib/email';
-import { db, auth } from '@/lib/firebase';
-import { signInAnonymously } from 'firebase/auth';
 
 export const runtime = 'nodejs';
 
@@ -36,6 +34,15 @@ export const POST = withValidation(paypalCaptureOrderSchema, async (_req, _ctx, 
     
     const officialAmount = capture?.amount?.value;
     const officialDescription = purchaseUnit?.description;
+
+    // Los precios son en USD: la misma cifra en otra moneda no paga la reserva.
+    if (capture?.amount?.currency_code && capture.amount.currency_code !== 'USD') {
+      console.error(`[SECURITY] PayPal capture ${capture.id} in ${capture.amount.currency_code}`);
+      return NextResponse.json(
+        { success: false, error: 'CURRENCY_MISMATCH', message: 'Payment must be in USD. Please contact support.' },
+        { status: 400 }
+      );
+    }
     const paypalCaptureId = capture?.id;
     const paypalOrderId = captureResult.id || data.orderId;
     const processorReference = paypalCaptureId || paypalOrderId;
@@ -45,20 +52,11 @@ export const POST = withValidation(paypalCaptureOrderSchema, async (_req, _ctx, 
 
     let bookingRef = data.bookingRef;
     if (!bookingRef || !bookingRef.startsWith('R-')) {
-      bookingRef = await generateBookingCode(data.tourId || 'custom', data.affiliateCode);
-    }
-
-    // Authenticate server session for Firestore security rules if needed
-    if (auth && !auth.currentUser) {
-      try {
-        await signInAnonymously(auth);
-      } catch (authErr: any) {
-        console.warn('[PayPal Capture] Server auth notice:', authErr.message);
-      }
+      bookingRef = await generateBookingCode(data.tourId || 'custom');
     }
 
     // Persist confirmed booking in Firestore
-    await createBookingInFirestore({
+    bookingRef = await saveBooking({
       refCode: bookingRef,
       bookingCode: bookingRef,
       tourId: data.tourId || 'custom',
@@ -82,12 +80,12 @@ export const POST = withValidation(paypalCaptureOrderSchema, async (_req, _ctx, 
       discountApplied: Boolean(data.affiliateCode),
       status: 'confirmed',
       sriInvoice: data.sriInvoice,
-    });
+    }, { ownerEmails: [data.clientEmail || ''] });
 
     // Distribute affiliate commission if applicable
     if (data.affiliateCode) {
       try {
-        await calculateAndDistributeCommissions({
+        await distributeCommissions({
           bookingId: bookingRef,
           saleAmount: finalAmount,
           affiliateCode: data.affiliateCode,

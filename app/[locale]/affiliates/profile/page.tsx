@@ -3,9 +3,9 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLocale } from 'next-intl';
-import { auth, db } from '@/lib/firebase';
+import { auth } from '@/lib/firebase';
 import { signOut, updatePassword, reauthenticateWithCredential, EmailAuthProvider, onAuthStateChanged } from 'firebase/auth';
-import { doc, updateDoc } from 'firebase/firestore';
+import { authFetch } from '@/lib/authFetch';
 import {
   UserCircle,
   Phone,
@@ -115,17 +115,18 @@ export default function ProfilePage() {
       }
     }
 
-    // Update Firestore contact information
-    if (db && affiliate) {
+    // Update contact information
+    if (affiliate) {
       try {
-        const docRef = doc(db, 'affiliates', affiliate.id);
-        await updateDoc(docRef, {
-          name: form.name,
-          phone: form.phone,
-          address: form.address,
+        await authFetch('/api/affiliates/me', {
+          method: 'PATCH',
+          body: JSON.stringify({ name: form.name, phone: form.phone, address: form.address }),
         });
       } catch (err) {
-        console.warn('Error updating profile in firestore:', err);
+        console.warn('Error updating profile:', err);
+        setStatus('error');
+        setMsg(isEs ? 'No se pudo guardar tu perfil. Intenta de nuevo.' : 'Could not save your profile. Try again.');
+        return;
       }
     }
 

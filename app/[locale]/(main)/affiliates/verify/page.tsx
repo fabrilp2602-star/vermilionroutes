@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useState, useEffect, Suspense } from 'react';
-import { getAuth, applyActionCode, checkActionCode, updatePassword, signInWithEmailAndPassword } from 'firebase/auth';
-import { collection, query, where, getDocs, updateDoc, doc } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
+import { applyActionCode, checkActionCode, updatePassword, signInWithEmailAndPassword } from 'firebase/auth';
+import { auth as firebaseAuth } from '@/lib/firebase';
+import { authFetch } from '@/lib/authFetch';
 import { Shield, Key, Loader2, CheckCircle2, Lock, User, AlertCircle } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useLocale } from 'next-intl';
@@ -36,7 +36,7 @@ function VerifyFormContent() {
       return;
     }
 
-    const auth = getAuth();
+    const auth = firebaseAuth!;
     
     const verifyCode = async () => {
       try {
@@ -52,18 +52,12 @@ function VerifyFormContent() {
         // 2. Apply the code to verify the email in Firebase Auth
         await applyActionCode(auth, oobCode);
 
-        // 3. Update the Firestore document to reflect verification
-        if (db) {
-          // Buscamos el documento por ID (el correo en minúsculas)
-          const cleanEmail = email.toLowerCase().trim();
-          const q = query(collection(db, 'affiliates'), where('email', '==', cleanEmail));
-          const snap = await getDocs(q);
-          
-          if (!snap.empty) {
-            const docRef = doc(db, 'affiliates', snap.docs[0].id);
-            await updateDoc(docRef, { isEmailVerified: true });
-          }
-        }
+        // 3. El servidor copia a Firestore lo que diga Firebase Auth
+        await fetch('/api/affiliates/email-verified', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        }).catch((syncErr) => console.warn('Verification sync notice:', syncErr));
 
         // Ya está verificado. Ahora le pedimos que asigne su clave definitiva.
         setStep('setPassword');
@@ -101,7 +95,7 @@ function VerifyFormContent() {
     setErrorMsg('');
 
     try {
-      const auth = getAuth();
+      const auth = firebaseAuth!;
       const currentUser = auth.currentUser;
       
       // Para cambiar la contraseña con updatePassword, el usuario debe estar autenticado.
@@ -116,14 +110,8 @@ function VerifyFormContent() {
       }
 
       // Marcar que ya no se le fuerce el cambio
-      if (db && verifiedEmail) {
-          const q = query(collection(db, 'affiliates'), where('email', '==', verifiedEmail.toLowerCase().trim()));
-          const snap = await getDocs(q);
-          if (!snap.empty) {
-            const docRef = doc(db, 'affiliates', snap.docs[0].id);
-            await updateDoc(docRef, { forcePasswordChange: false });
-          }
-      }
+      await authFetch('/api/affiliates/me', { method: 'PATCH', body: JSON.stringify({ passwordChanged: true }) }, currentUser)
+        .catch((syncErr) => console.warn('Profile sync notice:', syncErr));
 
       setStep('success');
       

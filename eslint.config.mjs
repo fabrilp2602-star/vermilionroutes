@@ -33,6 +33,7 @@ export default defineConfig([
     'build/**',
     'next-env.d.ts',
     'scratch/**',
+    '.claude/**',
     'scripts/ops/fix-images.js',
   ]),
 ])

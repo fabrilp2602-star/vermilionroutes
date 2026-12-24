@@ -16,7 +16,7 @@ export const zh: LegalCopy = {
         { kind: 'ul', items: [
           '报价与联系信息：姓名、电子邮箱、电话、旅行日期、旅客人数、目的地、偏好以及您填写的任何消息。',
           '预订信息（仅在您确认预订时）：预订人的姓名、邮箱和电话、旅客人数及儿童年龄，以及您填写的备注。如服务商需要更多信息以确认您的服务，我们会直接向您索取。',
-          '支付信息：付款状态、金额、货币、交易参考号和反欺诈信号。我们不保存银行卡号、安全码或有效期；这些由 Stripe 和 PayPal 处理。',
+          '支付信息：付款状态、金额、货币、交易参考号和反欺诈信号。我们不保存银行卡号、安全码或有效期；这些由 PayPal 处理。',
           '大使账户信息：姓名、电子邮箱、电话、cédula（国民身份证号）、地址、收款信息以及佣金记录。',
           '对话内容：与我们 AI 助手的消息，以及与我们团队的 WhatsApp 对话。',
           '技术数据：Cookie 及类似技术（见我们的 Cookie 政策）、语言与货币偏好，以及仅在您接受相关 Cookie 时才收集的分析数据。',
@@ -34,7 +34,7 @@ export const zh: LegalCopy = {
       ]},
       { id: 'recipients', title: '4. 数据接收方', blocks: [
         { kind: 'ul', items: [
-          '代我们处理数据的服务商：Google（Firebase、Analytics 4、Tag Manager、Google Ads）、Meta（WhatsApp，若您通过该渠道联系我们）、用于发送确认与通知的 SMTP 邮件服务器、Stripe、PayPal，以及您在结账时选择 Payoneer 时的 Payoneer。',
+          '代我们处理数据的服务商：Google（Firebase、Analytics 4、Tag Manager、Google Ads）、Meta（WhatsApp，若您通过该渠道联系我们）、用于发送确认与通知的 SMTP 邮件服务器、PayPal，以及您在结账时选择 Payoneer 时的 Payoneer。',
           '分析与广告工具（Google Analytics、Google Ads、Meta Pixel、Microsoft Clarity、Ahrefs Web Analytics）仅在您接受分析或广告 Cookie 后运行。',
           '根据我们的配置处理助手消息的 AI 模型提供方：Google（Gemini）、NVIDIA、DeepSeek 或智谱 AI（GLM）。',
           '旅游服务提供方（酒店、邮轮公司、航空公司、导游），仅提供确认服务所需的数据。',
@@ -151,7 +151,6 @@ export const zh: LegalCopy = {
           ['vr_consent', 'Cookie', '记住您的 Cookie 选择', '180 天'],
           ['NEXT_LOCALE', 'Cookie', '记住您的语言', '1 年'],
           ['vr_privacy_consent_v1 与 vr_privacy_consent_v1_record', 'localStorage', '保存您的选择及其记录（日期、来源、版本）', '直至您删除'],
-          ['__stripe_mid、__stripe_sid', 'Cookie', '安全支付与反欺诈（Stripe）', '依 Stripe 规定'],
           ['Firebase 身份验证', 'IndexedDB', '保持大使和团队的登录会话', '直至您退出登录'],
         ]},
       ]},

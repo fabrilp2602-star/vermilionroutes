@@ -297,21 +297,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             }}
           />
         ))}
-        {/* LCP image preload — browser downloads before React hydrates */}
-        <link
-          rel="preload"
-          as="image"
-          href="/splash-4-worlds-mobile.webp"
-          media="(max-width: 767px)"
-          type="image/webp"
-        />
-        <link
-          rel="preload"
-          as="image"
-          href="/splash-4-worlds-original.webp"
-          media="(min-width: 768px)"
-          type="image/webp"
-        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />

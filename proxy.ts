@@ -29,7 +29,7 @@ const intlMiddleware = createMiddleware({
  * ============================================================================
  * 
  * Para mitigar ataques de Denegación de Servicio Financiera (FDoS) en endpoints
- * que consumen APIs de pago (OpenAI/NVIDIA y Stripe Checkout), se recomienda 
+ * que consumen APIs de pago (OpenAI/NVIDIA y PayPal), se recomienda 
  * implementar un algoritmo de Sliding Window en el Edge utilizando Upstash Redis 
  * o Cloudflare KV (@upstash/ratelimit).
  * 
@@ -38,7 +38,7 @@ const intlMiddleware = createMiddleware({
  *   Razón: Cada consulta ejecuta inferencia LLM que genera costos directos por token.
  * 
  * - `/api/checkout/*`      : 10 solicitudes / minuto por IP
- *   Razón: Previene la creación masiva de Stripe Checkout Sessions y ataques de 
+ *   Razón: Previene la creación masiva de órdenes de pago y ataques de 
  *   card testing / validación automatizada de tarjetas fraudulentas.
  * 
  * - `/api/leads`           : 10 solicitudes / minuto por IP

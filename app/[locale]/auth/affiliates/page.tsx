@@ -32,12 +32,11 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import {
-  getAffiliateByUsername,
   getAffiliateByEmail,
   isUsernameAvailable,
-  registerAffiliateInFirestore,
   AffiliateAccount,
 } from '@/lib/affiliates';
+import { authFetch } from '@/lib/authFetch';
 import ForcePasswordChangeModal from '@/components/auth/ForcePasswordChangeModal';
 
 function AffiliatesAuthContent() {
@@ -96,8 +95,7 @@ function AffiliatesAuthContent() {
       if (user && user.email && !errorParam) {
         try {
           const aff = await getAffiliateByEmail(user.email);
-          console.log('🕵️‍♂️ [CHISMOSO AUTH FORM] Perfil obtenido de Firestore:', aff);
-          if (!aff) {
+              if (!aff) {
             console.warn('🕵️‍♂️ [CHISMOSO AUTH FORM] No se encontró documento de afiliado para:', user.email);
             return;
           }
@@ -178,13 +176,17 @@ function AffiliatesAuthContent() {
       let targetEmail = loginEmailOrUser.trim().toLowerCase();
       let foundAffiliate: AffiliateAccount | null = null;
 
-      // Si no es un correo con @, buscamos el correo por nombre de usuario
+      // Con nombre de usuario, el servidor devuelve el correo solo si la clave es correcta
       if (!targetEmail.includes('@')) {
-        foundAffiliate = await getAffiliateByUsername(targetEmail);
-        if (!foundAffiliate || !foundAffiliate.email) {
-          throw new Error(isEs ? `No encontramos ningún embajador con el usuario @${targetEmail}` : `User @${targetEmail} not found`);
+        const res = await fetch('/api/affiliates/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: targetEmail, password: loginPassword.trim() }),
+        });
+        if (!res.ok) {
+          throw new Error(isEs ? 'Usuario o contraseña incorrectos.' : 'Incorrect username or password.');
         }
-        targetEmail = foundAffiliate.email;
+        targetEmail = (await res.json()).email;
       }
 
       console.log('🕵️‍♂️ [CHISMOSO LOGIN FORM] Intentando autenticar en Firebase Auth para:', targetEmail);
@@ -207,7 +209,6 @@ function AffiliatesAuthContent() {
         if (attempts < 3) await new Promise(r => setTimeout(r, 600));
       }
 
-      console.log('🕵️‍♂️ [CHISMOSO LOGIN FORM] Perfil encontrado en Firestore:', foundAffiliate);
 
       // Validación de Rol y Estatus (Patrón EnergyEngine: por defecto 'affiliate')
       if (foundAffiliate) {
@@ -288,44 +289,59 @@ function AffiliatesAuthContent() {
     setLoading(true);
 
     try {
-      let authUid = '';
       const cleanEmail = regEmail.trim().toLowerCase();
       const cleanCedula = regCedula.trim();
+      if (!auth) throw new Error('Auth unavailable');
 
-      if (auth) {
-        try {
-          const userCred = await createUserWithEmailAndPassword(auth, cleanEmail, cleanCedula);
-          authUid = userCred.user.uid;
-
-          // Enviar correo de verificación
-          try {
-            await sendEmailVerification(userCred.user);
-          } catch (mErr) {
-            console.warn('Notice sending verification email:', mErr);
-          }
-          
-          // CRITICAL FIX: Sign them out so they must click the email link to proceed
-          await signOut(auth);
-          
-        } catch (authErr: any) {
-          if (authErr.code === 'auth/email-already-in-use') {
-            console.warn('Email already in Firebase Auth, linking profile...');
-          } else {
-            throw authErr;
-          }
-        }
+      let user;
+      let isNewUser = true;
+      try {
+        user = (await createUserWithEmailAndPassword(auth, cleanEmail, cleanCedula)).user;
+      } catch (authErr: any) {
+        if (authErr.code !== 'auth/email-already-in-use') throw authErr;
+        // El correo ya existe: solo se enlaza el perfil si demuestra que es suyo.
+        isNewUser = false;
+        user = (
+          await signInWithEmailAndPassword(auth, cleanEmail, cleanCedula).catch(() => {
+            throw new Error(
+              isEs ? 'Ese correo ya tiene una cuenta. Inicia sesión o recupera tu contraseña.' : 'That email already has an account. Sign in or reset your password.'
+            );
+          })
+        ).user;
       }
 
-      // Guardar en Firestore con forcePasswordChange: true
-      const newAff = await registerAffiliateInFirestore({
-        username: regUsername.trim().toLowerCase(),
-        email: cleanEmail,
-        cedula: cleanCedula,
-        name: regFullName.trim(),
-        phone: regPhone.trim(),
-        sponsorUsername: regSponsor.trim() || undefined,
-        authUid,
-      });
+      try {
+        await authFetch(
+          '/api/affiliates/register',
+          {
+            method: 'POST',
+            body: JSON.stringify({
+              username: regUsername.trim().toLowerCase(),
+              cedula: cleanCedula,
+              name: regFullName.trim(),
+              phone: regPhone.trim(),
+              sponsorUsername: regSponsor.trim() || undefined,
+            }),
+          },
+          user
+        );
+        if (isNewUser) {
+          await sendEmailVerification(user).catch((mErr) => console.warn('Notice sending verification email:', mErr));
+        }
+      } catch (regErr: any) {
+        // Sin perfil no debe quedar una cuenta huérfana que bloquee el reintento.
+        if (isNewUser) await user.delete().catch(() => {});
+        const messages: Record<string, [string, string]> = {
+          USERNAME_TAKEN: ['El usuario elegido ya está en uso.', 'Username already taken.'],
+          INVALID_USERNAME: ['El usuario debe tener de 3 a 40 letras, números, punto o guion.', 'Username must be 3-40 letters, numbers, dots or dashes.'],
+          EMAIL_REGISTERED: ['Ese correo ya es embajador. Inicia sesión.', 'That email is already an ambassador. Sign in.'],
+        };
+        const message = messages[regErr.message];
+        throw message ? new Error(message[isEs ? 0 : 1]) : regErr;
+      } finally {
+        // Debe hacer clic en el enlace del correo antes de entrar.
+        await signOut(auth).catch(() => {});
+      }
 
       setSuccessMsg(
         isEs
@@ -354,20 +370,22 @@ function AffiliatesAuthContent() {
 
     setLoading(true);
     try {
-      let targetEmail = forgotEmail.trim().toLowerCase();
-      if (!targetEmail.includes('@')) {
-        const found = await getAffiliateByUsername(targetEmail);
-        if (found && found.email) targetEmail = found.email;
-      }
-
-      if (auth) {
-        await sendPasswordResetEmail(auth, targetEmail);
+      const target = forgotEmail.trim().toLowerCase();
+      if (!target.includes('@')) {
+        const res = await fetch('/api/affiliates/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: target, reset: true }),
+        });
+        if (!res.ok) throw new Error(isEs ? 'No se pudo enviar el enlace.' : 'Could not send the link.');
+      } else if (auth) {
+        await sendPasswordResetEmail(auth, target);
       }
 
       setSuccessMsg(
         isEs
-          ? `Enviamos un enlace de recuperación a ${targetEmail}. Revisa tu bandeja de entrada o spam.`
-          : `Password reset link sent to ${targetEmail}. Check your inbox or spam.`
+          ? 'Si la cuenta existe, enviamos un enlace de recuperación. Revisa tu bandeja de entrada o spam.'
+          : 'If the account exists, we sent a password reset link. Check your inbox or spam.'
       );
     } catch (err: any) {
       console.error('[Reset Error]', err);

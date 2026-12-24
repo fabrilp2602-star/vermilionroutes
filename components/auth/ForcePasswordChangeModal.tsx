@@ -5,7 +5,7 @@ import { auth, db } from '@/lib/firebase';
 import { updatePassword, EmailAuthProvider, reauthenticateWithCredential, signInWithEmailAndPassword } from 'firebase/auth';
 import { doc, updateDoc } from 'firebase/firestore';
 import { ShieldCheck, Lock, Eye, EyeOff, AlertCircle, CheckCircle2, KeyRound } from 'lucide-react';
-import { getAffiliateByUsername } from '@/lib/affiliates';
+import { authFetch } from '@/lib/authFetch';
 
 interface ForcePasswordChangeModalProps {
   isOpen: boolean;
@@ -59,11 +59,7 @@ export default function ForcePasswordChangeModal({
 
       // Si la sesión no está en memoria, autenticamos con la cédula ingresada
       if (!targetUser && auth) {
-        let targetEmail = (email || affiliateId || '').trim().toLowerCase();
-        if (targetEmail && !targetEmail.includes('@')) {
-          const aff = await getAffiliateByUsername(targetEmail);
-          if (aff && aff.email) targetEmail = aff.email;
-        }
+        const targetEmail = (email || affiliateId || '').trim().toLowerCase();
 
         if (targetEmail) {
           const userCred = await signInWithEmailAndPassword(auth, targetEmail, currentPassword.trim());
@@ -89,27 +85,20 @@ export default function ForcePasswordChangeModal({
       }
 
       // Actualizar Firestore removiendo forcePasswordChange
-      const docId = (affiliateId || targetUser.email || '').toLowerCase();
-      if (db && docId) {
+      try {
+        await authFetch('/api/affiliates/me', { method: 'PATCH', body: JSON.stringify({ passwordChanged: true }) }, targetUser);
+      } catch (affErr) {
+        console.warn('Affiliate doc update notice:', affErr);
+      }
+
+      if (db && targetUser.email) {
         try {
-          const affDocRef = doc(db, 'affiliates', docId);
-          await updateDoc(affDocRef, {
+          const userDocRef = doc(db, 'usuarios', targetUser.email.toLowerCase());
+          await updateDoc(userDocRef, {
             forcePasswordChange: false,
             updatedAt: new Date().toISOString(),
           });
-        } catch (affErr) {
-          console.warn('Affiliate doc update notice:', affErr);
-        }
-
-        if (targetUser.email) {
-          try {
-            const userDocRef = doc(db, 'usuarios', targetUser.email.toLowerCase());
-            await updateDoc(userDocRef, {
-              forcePasswordChange: false,
-              updatedAt: new Date().toISOString(),
-            });
-          } catch {}
-        }
+        } catch {}
       }
 
       onSuccess();

@@ -31,7 +31,7 @@ const DEV_ONLY_TOKEN_SECRET = 'vermilion-dev-only-token-secret';
 
 const getTokenSecret = (): string | null => {
   if (process.env.JWT_SECRET) return process.env.JWT_SECRET;
-  const serverOnly = process.env.FIREBASE_SERVICE_ACCOUNT_JSON || process.env.STRIPE_SECRET_KEY;
+  const serverOnly = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
   if (serverOnly) return createHmac('sha256', serverOnly).update('vermilion-email-tokens').digest('hex');
   return process.env.NODE_ENV === 'production' ? null : DEV_ONLY_TOKEN_SECRET;
 };
@@ -40,75 +40,6 @@ const requireTokenSecret = (): string => {
   const secret = getTokenSecret();
   if (!secret) throw new Error('JWT_SECRET no está configurado en producción');
   return secret;
-};
-
-export const generateVerificationToken = (email: string, cedula: string) => {
-  return jwt.sign({ email, cedula }, requireTokenSecret(), { expiresIn: '24h' });
-};
-
-export const verifyToken = (token: string) => {
-  const secret = getTokenSecret();
-  if (!secret) return null;
-  try {
-    return jwt.verify(token, secret) as { email: string; cedula: string };
-  } catch (error) {
-    return null;
-  }
-};
-
-export const sendVerificationEmail = async (toEmail: string, name: string, token: string) => {
-  const baseUrl = (process.env.NODE_ENV === 'production')
-    ? (process.env.NEXT_PUBLIC_BASE_URL && !process.env.NEXT_PUBLIC_BASE_URL.includes('localhost') ? process.env.NEXT_PUBLIC_BASE_URL : 'https://www.vermilionroutes.com')
-    : (process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3005');
-  const finalUrl = `${baseUrl}/es/affiliates/verify?token=${token}`;
-
-  const htmlTemplate = `
-    <div style="font-family: 'Times New Roman', serif; max-width: 600px; margin: 0 auto; background-color: #09090b; color: #ffffff; padding: 40px; border-radius: 8px; border: 1px solid #27272a;">
-      <div style="text-align: center; margin-bottom: 30px;">
-        <h1 style="color: #f59e0b; font-size: 28px; font-weight: normal; margin: 0;">Vermilion Routes</h1>
-        <p style="color: #a1a1aa; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; margin-top: 5px;">Ambassador Program</p>
-      </div>
-      
-      <h2 style="font-size: 22px; font-weight: normal; border-bottom: 1px solid #27272a; padding-bottom: 15px;">Bienvenido a la Élite, ${name}</h2>
-      
-      <p style="color: #d4d4d8; line-height: 1.6; font-family: sans-serif;">
-        Hemos recibido tu postulación al programa de embajadores de <strong>Vermilion Routes</strong>. 
-        Para garantizar la seguridad de nuestra red y de tus comisiones, necesitamos verificar tu dirección de correo electrónico.
-      </p>
-      
-      <div style="text-align: center; margin: 40px 0;">
-        <a href="${finalUrl}" style="background-color: #f59e0b; color: #09090b; padding: 14px 32px; text-decoration: none; border-radius: 4px; font-weight: bold; font-family: sans-serif; text-transform: uppercase; font-size: 14px; display: inline-block;">
-          Verificar y Crear Contraseña
-        </a>
-      </div>
-      
-      <p style="color: #a1a1aa; font-size: 12px; font-family: sans-serif; text-align: center; border-top: 1px solid #27272a; padding-top: 20px;">
-        Este enlace expirará en 24 horas por motivos de seguridad.<br>
-        Si no solicitaste esta cuenta, ignora este correo.
-      </p>
-    </div>
-  `;
-
-  try {
-    if (!SMTP_PASSWORD) {
-      console.warn('⚠️ SMTP_PASSWORD no configurado en .env - Simulando envío de correo en la consola:');
-      console.log(`\n\n=== SIMULACRO DE CORREO A ${toEmail} ===`);
-      console.log(`URL DE VERIFICACIÓN: ${finalUrl}`);
-      console.log(`=========================================\n\n`);
-      return true; // Simular éxito en desarrollo si no hay password
-    }
-
-    await transporter.sendMail({
-      from: `"Vermilion Ambassadors" <${SMTP_EMAIL}>`,
-      to: toEmail,
-      subject: 'Activa tu cuenta de Embajador | Vermilion Routes',
-      html: htmlTemplate,
-    });
-    return true;
-  } catch (error) {
-    console.error('Error enviando correo de verificación:', error);
-    throw error;
-  }
 };
 
 export const generateNewsletterToken = (email: string, affiliateId: string | null) => {
@@ -292,7 +223,7 @@ export const sendBookingConfirmationEmail = async (
 
   const isEs = locale === 'es';
   const methodLabel = paymentMethod === 'card' 
-    ? (isEs ? 'Tarjeta de Crédito / Débito (Stripe)' : 'Credit / Debit Card (Stripe)')
+    ? (isEs ? 'Tarjeta de Crédito / Débito' : 'Credit / Debit Card')
     : (paymentMethod === 'bank_wire' ? (isEs ? 'Transferencia Bancaria / Zelle' : 'Bank Wire / Zelle') : paymentMethod);
 
   const formattedAmount = `$${amountPaid.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`;
