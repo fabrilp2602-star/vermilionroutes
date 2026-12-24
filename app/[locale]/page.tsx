@@ -5,7 +5,6 @@ import { HeroSlider } from '@/components/home/HeroSlider';
 import FluidBackgroundCursor from '@/components/home/FluidBackgroundCursor';
 import { StatsSection } from '@/components/home/StatsSection';
 import { DestinationsGrid } from '@/components/home/DestinationsGrid';
-import { CombinedExperienceSection } from '@/components/home/CombinedExperienceSection';
 import { FeaturedTours } from '@/components/home/FeaturedTours';
 import { QuoteCtaBand } from '@/components/home/QuoteCtaBand';
 import { HomeBlogSection } from '@/components/home/HomeBlogSection';
@@ -143,12 +142,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <FeaturedTours />
       </div>
 
-      {/* 4. Confianza: reseñas TripAdvisor y quiénes somos (#about / #experience) */}
-      <div className="home-deferred-section">
-        <CombinedExperienceSection />
-      </div>
-
-      {/* 5. Atajo a la cotización a mitad de página */}
+      {/* 4. Confianza unificada (#about / #experience) + atajo a la cotización */}
       <div className="home-deferred-section">
         <QuoteCtaBand locale={locale} />
       </div>

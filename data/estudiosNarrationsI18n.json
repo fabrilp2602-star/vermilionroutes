@@ -1,0 +1,242 @@
+{
+  "es": {
+    "lujo": {
+      "audio": "/audio/estudios/lujo-es.mp3",
+      "duration": 42.96,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "En la modalidad Lujo, el aprendizaje comienza en el corazón histórico de Quito, con hoteles de categoría superior."
+        },
+        {
+          "start": 9.13,
+          "caption": "Continúa entre las comunidades de Otavalo y los volcanes de los Andes, con acompañamiento privado en cada etapa."
+        },
+        {
+          "start": 17.52,
+          "caption": "En la Amazonía, la selva se convierte en un aula viva junto a guías expertos."
+        },
+        {
+          "start": 24.25,
+          "caption": "Luego, el viaje navega siete días por Galápagos a bordo del crucero ECO Galaxy."
+        },
+        {
+          "start": 31.42,
+          "caption": "Una experiencia académica de primer nivel, con atención directa y respaldo ante emergencias. Descarga el PDF o reserva con nuestro equipo."
+        }
+      ]
+    },
+    "valor": {
+      "audio": "/audio/estudios/valor-es.mp3",
+      "duration": 41.71,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "La modalidad Relación calidad-precio equilibra comodidad, cultura y ciencia en veintidós días de expedición."
+        },
+        {
+          "start": 8.39,
+          "caption": "Desde el Quito colonial hasta los mercados de Otavalo, cada encuentro conecta teoría y vida real."
+        },
+        {
+          "start": 15.96,
+          "caption": "Atraviesa los Andes y desciende hacia la Amazonía para descubrir su biodiversidad junto a comunidades locales."
+        },
+        {
+          "start": 24.23,
+          "caption": "En Galápagos, cinco días de crucero en el NEMO I acercan a los estudiantes a la fauna en libertad."
+        },
+        {
+          "start": 32.18,
+          "caption": "Todo organizado con atención directa y respaldo ante emergencias. Descarga el PDF o escríbenos por WhatsApp."
+        }
+      ]
+    },
+    "economico": {
+      "audio": "/audio/estudios/economico-es.mp3",
+      "duration": 44.37,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "La modalidad Económico mantiene la ruta completa de veintidós días por Ecuador, cuidando cada detalle del aprendizaje."
+        },
+        {
+          "start": 8.94,
+          "caption": "Recorre Quito, Otavalo, los Andes y la Amazonía con actividades educativas, culturales y comunitarias."
+        },
+        {
+          "start": 18.12,
+          "caption": "Explora cascadas y montañas en Baños antes de volar hacia el archipiélago."
+        },
+        {
+          "start": 24.25,
+          "caption": "En Galápagos, una estancia terrestre de siete días en Santa Cruz e Isabela permite explorar las islas con mayor flexibilidad."
+        },
+        {
+          "start": 34.18,
+          "caption": "Acompañamiento cercano y respaldo ante emergencias durante todo el viaje. Descarga el PDF o consulta con nuestro equipo."
+        }
+      ]
+    }
+  },
+  "en": {
+    "lujo": {
+      "audio": "/audio/estudios/lujo-en.mp3",
+      "duration": 35.06,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "In the Luxury edition, learning begins in historic Quito with upscale boutique accommodations."
+        },
+        {
+          "start": 6.71,
+          "caption": "Continue through Otavalo communities and the Avenue of the Volcanoes with private support at every step."
+        },
+        {
+          "start": 13.7,
+          "caption": "In the Amazon, the rainforest becomes a living classroom guided by local specialists."
+        },
+        {
+          "start": 20.08,
+          "caption": "Then sail for seven days through the Galápagos aboard the ECO Galaxy cruise."
+        },
+        {
+          "start": 25.97,
+          "caption": "A premier academic expedition with direct support and emergency backing. Download the PDF or speak with our team."
+        }
+      ]
+    },
+    "valor": {
+      "audio": "/audio/estudios/valor-en.mp3",
+      "duration": 35.88,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "The Best Value edition balances comfort, culture, and field science across twenty-two days."
+        },
+        {
+          "start": 6.78,
+          "caption": "From colonial Quito to the markets of Otavalo, every stop connects classroom ideas to real life."
+        },
+        {
+          "start": 13.75,
+          "caption": "Cross the Andes and descend into the Amazon to explore biodiversity alongside local communities."
+        },
+        {
+          "start": 20.89,
+          "caption": "In the Galápagos, a five-day NEMO I cruise brings students close to wildlife roaming free."
+        },
+        {
+          "start": 27.46,
+          "caption": "All coordinated with direct support and emergency backing. Download the PDF or message us on WhatsApp."
+        }
+      ]
+    },
+    "economico": {
+      "audio": "/audio/estudios/economico-en.mp3",
+      "duration": 36.81,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "The Economy edition keeps the full twenty-two-day Ecuador journey while optimizing costs smartly."
+        },
+        {
+          "start": 6.76,
+          "caption": "Explore Quito, Otavalo, the Andes, and the Amazon through hands-on cultural and educational activities."
+        },
+        {
+          "start": 14.54,
+          "caption": "Visit waterfalls and highlands in Baños before flying out to the archipelago."
+        },
+        {
+          "start": 20.32,
+          "caption": "In the Galápagos, a seven-day land-based stay across Santa Cruz and Isabela offers flexible island discovery."
+        },
+        {
+          "start": 28.13,
+          "caption": "Dedicated guidance and emergency backing throughout the entire trip. Download the PDF or reach out to our team."
+        }
+      ]
+    }
+  },
+  "zh": {
+    "lujo": {
+      "audio": "/audio/estudios/lujo-zh.mp3",
+      "duration": 37.34,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "在奢华方案中，研学之旅从历史悠久的基多老城启程，下榻高品质酒店。"
+        },
+        {
+          "start": 7.48,
+          "caption": "随后前往奥塔瓦洛社区与安第斯火山区，全程享受专属团队陪伴。"
+        },
+        {
+          "start": 14.38,
+          "caption": "深入亚马逊雨林，在专业导师带领下把自然变成生动的课堂。"
+        },
+        {
+          "start": 20.99,
+          "caption": "接着搭乘生态银河号游轮，在加拉帕戈斯开启七天海上探索。"
+        },
+        {
+          "start": 27.86,
+          "caption": "高标准国际研学体验，专人对接并提供应急保障。欢迎下载 PDF 或联系我们的顾问团队。"
+        }
+      ]
+    },
+    "valor": {
+      "audio": "/audio/estudios/valor-zh.mp3",
+      "duration": 37.58,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "超值方案在二十二天行程中，兼顾舒适住宿、文化交流与自然科考。"
+        },
+        {
+          "start": 7.24,
+          "caption": "从基多殖民老城到奥塔瓦洛集市，让课堂知识与真实世界紧密相连。"
+        },
+        {
+          "start": 14.42,
+          "caption": "穿越安第斯山脉并进入亚马逊雨林，与当地社区共同探索生物多样性。"
+        },
+        {
+          "start": 21.59,
+          "caption": "在加拉帕戈斯搭乘 NEMO I 游轮五日航行，近距离观察自由栖息的珍稀动物。"
+        },
+        {
+          "start": 29.14,
+          "caption": "全程专人对接并提供应急保障。欢迎下载 PDF 或通过 WhatsApp 联系我们。"
+        }
+      ]
+    },
+    "economico": {
+      "audio": "/audio/estudios/economico-zh.mp3",
+      "duration": 36.55,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "经济方案完整保留二十二天厄瓜多尔研学路线，合理控制预算不减体验。"
+        },
+        {
+          "start": 7.31,
+          "caption": "深入基多、奥塔瓦洛、安第斯与亚马逊，参与丰富的文化与社区实践。"
+        },
+        {
+          "start": 14.69,
+          "caption": "在巴尼奥斯探索瀑布与山地风貌后，飞往加拉帕戈斯群岛。"
+        },
+        {
+          "start": 20.89,
+          "caption": "群岛段安排七天陆地住宿，灵活探访圣克鲁斯岛与伊莎贝拉岛。"
+        },
+        {
+          "start": 27.82,
+          "caption": "全程贴心陪伴并提供应急保障。欢迎下载 PDF 或联系我们的顾问咨询详情。"
+        }
+      ]
+    }
+  }
+}

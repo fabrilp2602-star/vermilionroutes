@@ -67,8 +67,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       siteName: 'Vermilion Routes',
       images: [
         {
-          url: 'https://www.vermilionroutes.com/og-image.jpg',
-          secureUrl: 'https://www.vermilionroutes.com/og-image.jpg',
+          url: 'https://www.vermilionroutes.com/images/og-vermilion.jpg',
+          secureUrl: 'https://www.vermilionroutes.com/images/og-vermilion.jpg',
           width: 1200,
           height: 630,
           type: 'image/jpeg',

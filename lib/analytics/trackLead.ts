@@ -51,6 +51,7 @@ export type EngagementEvent =
   | 'hero_impression'
   | 'hero_slide_change'
   | 'destination_category_click'
+  | 'destination_audio_play'
   | 'tour_card_click'
   | 'planner_started'
   | 'planner_completed'

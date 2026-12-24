@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { ChevronDown } from 'lucide-react';
 import type { Dia } from '../_lib/types';
 import type { PageLang, UiStrings } from '../_lib/ui';
@@ -31,9 +32,8 @@ export function ZonaGrupo({ zona, dias, lang, ui, foto }: Props) {
         <ChevronDown className="h-4 w-4 shrink-0 text-[#6B6B6B] transition-transform duration-300 group-open:rotate-180" aria-hidden="true" />
       </summary>
       {foto && (
-        <div className="mx-6 mb-4 overflow-hidden rounded-2xl border border-white/8 sm:mx-8">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={foto} alt={nombre} className="h-48 w-full object-cover" loading="lazy" />
+        <div className="relative mx-6 mb-4 h-48 overflow-hidden rounded-2xl border border-white/8 sm:mx-8">
+          <Image src={foto} alt={nombre} fill loading="lazy" sizes="(max-width: 768px) 100vw, 900px" className="object-cover" />
         </div>
       )}
       <ol className="divide-y divide-white/8 border-t border-white/8">

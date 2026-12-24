@@ -7,7 +7,7 @@ import { EstudiosProgram } from './_components/EstudiosProgram';
 import { construirJsonLd } from './_lib/jsonld';
 
 const PATH = '/estudios-ecuador';
-const STUDY_SOCIAL_IMAGE = 'https://www.vermilionroutes.com/intro-hero-bg.webp';
+const STUDY_SOCIAL_IMAGE = 'https://www.vermilionroutes.com/images/og-vermilion.jpg';
 
 const SEO: Record<string, { title: string; description: string }> = {
   es: {
@@ -19,24 +19,24 @@ const SEO: Record<string, { title: string; description: string }> = {
     description: '厄瓜多尔与加拉帕戈斯游学三种行程方案：22天每日行程、包含项目与可下载PDF。2026–2027年有效价格。',
   },
   en: {
-    title: 'Ecuador & Galápagos Study Trip | Vermilion Routes',
-    description: 'Three options for the study trip to Ecuador and the Galápagos: 22-day day-by-day itinerary, inclusions and a downloadable PDF. Prices valid 2026–2027.',
+    title: 'Ecuador & Galápagos Study Trip 22 Days | Vermilion',
+    description: 'Three options for the study trip to Ecuador and the Galápagos: 22-day day-by-day itinerary, inclusions and downloadable PDF. Valid 2026–2027.',
   },
   fr: {
-    title: 'Voyage d’études en Équateur et aux Galápagos | Vermilion Routes',
-    description: 'Trois formules de voyage d’études de 22 jours en Équateur et aux Galápagos, avec itinéraire, tarifs et PDF.',
+    title: 'Voyage d’études en Équateur & Galápagos | Vermilion',
+    description: 'Trois formules de voyage d’études de 22 jours en Équateur et aux Galápagos : itinéraire complet, services inclus, tarifs et PDF téléchargeable.',
   },
   de: {
     title: 'Studienreise Ecuador und Galápagos | Vermilion Routes',
-    description: 'Drei 22-tägige Studienreiseoptionen in Ecuador und auf den Galápagos-Inseln mit Tagesprogramm, Preisen und PDF.',
+    description: 'Drei 22-tägige Studienreiseoptionen in Ecuador und auf den Galápagos-Inseln mit Tagesprogramm, Inklusivleistungen, Preisen und PDF-Download.',
   },
   it: {
     title: 'Viaggio di studio in Ecuador e Galápagos | Vermilion Routes',
-    description: 'Tre opzioni di viaggio studio di 22 giorni in Ecuador e alle Galápagos, con itinerario, prezzi e PDF.',
+    description: 'Tre opzioni di viaggio studio di 22 giorni in Ecuador e alle Galápagos con itinerario completo, servizi inclusi, prezzi e PDF scaricabile.',
   },
   pt: {
     title: 'Viagem de estudos ao Equador e Galápagos | Vermilion Routes',
-    description: 'Três opções de viagem de estudos de 22 dias no Equador e nas Galápagos, com roteiro, preços e PDF.',
+    description: 'Três opções de viagem de estudos de 22 dias no Equador e nas Galápagos com roteiro completo, serviços incluídos, preços e PDF para download.',
   },
   ja: {
     title: 'エクアドルとガラパゴスへのスタディツアー | Vermilion Routes',

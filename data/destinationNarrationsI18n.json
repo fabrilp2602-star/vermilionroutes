@@ -1,0 +1,738 @@
+{
+  "es": {
+    "ecuador": {
+      "audio": "/audio/destinations/ecuador-es.mp3",
+      "duration": 45.37,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "En lo alto de los Andes, Quito guarda siglos de historia, arte y oro en cada iglesia."
+        },
+        {
+          "start": 7.36,
+          "caption": "A pocos kilómetros, la Avenida de los Volcanes despierta frente al Cotopaxi."
+        },
+        {
+          "start": 13.8,
+          "caption": "En lo profundo de un cráter volcánico, la laguna de Quilotoa cambia de color con el cielo."
+        },
+        {
+          "start": 20.87,
+          "caption": "El agua ruge con fuerza al caer por el Pailón del Diablo, entre neblina y selva nublada."
+        },
+        {
+          "start": 28.08,
+          "caption": "Y más allá de la cordillera, el río se abre paso hacia la Amazonía viva."
+        },
+        {
+          "start": 34.48,
+          "caption": "Un país de cuatro mundos, con atención directa y respaldo ante emergencias. Escríbenos por WhatsApp o explora las rutas aquí abajo."
+        }
+      ]
+    },
+    "galapagos": {
+      "audio": "/audio/destinations/galapagos-es.mp3",
+      "duration": 40.95,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "En medio del océano Pacífico, la naturaleza sigue escribiendo sus propias reglas."
+        },
+        {
+          "start": 7.07,
+          "caption": "Islotes volcánicos y aguas turquesa rodean las costas de Isabela."
+        },
+        {
+          "start": 12.89,
+          "caption": "Aquí, los lobos marinos descansan en la arena, sin temor al ser humano."
+        },
+        {
+          "start": 19.28,
+          "caption": "Y el piquero de patas azules habita las rocas como dueño del paisaje."
+        },
+        {
+          "start": 25.13,
+          "caption": "Bajo la superficie, cada inmersión revela un ecosistema irrepetible."
+        },
+        {
+          "start": 31.12,
+          "caption": "Galápagos se vive con tranquilidad y respaldo ante emergencias. Escríbenos por WhatsApp o explora las rutas aquí abajo."
+        }
+      ]
+    },
+    "combined": {
+      "audio": "/audio/destinations/combined-es.mp3",
+      "duration": 43.14,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "Todo comienza en el corazón colonial de Quito, a dos mil ochocientos metros de altura."
+        },
+        {
+          "start": 6.85,
+          "caption": "Asciende hacia el Chimborazo, el punto más cercano al sol desde el centro de la Tierra."
+        },
+        {
+          "start": 13.63,
+          "caption": "Recorre tradiciones vivas entre los telares y mercados de los Andes."
+        },
+        {
+          "start": 19.28,
+          "caption": "Desciende hasta la Amazonía, donde el bosque late con vida en cada esquina."
+        },
+        {
+          "start": 25.39,
+          "caption": "Y cruza hacia las islas encantadas para encontrarte con fauna única en libertad."
+        },
+        {
+          "start": 31.88,
+          "caption": "De la cordillera al archipiélago, con atención directa y respaldo ante emergencias. Escríbenos por WhatsApp o explora las rutas aquí abajo."
+        }
+      ]
+    }
+  },
+  "en": {
+    "ecuador": {
+      "audio": "/audio/destinations/ecuador-en.mp3",
+      "duration": 39.15,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "High in the Andes, Quito holds centuries of history, art, and gold inside every church."
+        },
+        {
+          "start": 6.68,
+          "caption": "Just beyond the city, the Avenue of the Volcanoes awakens beneath Cotopaxi."
+        },
+        {
+          "start": 12.65,
+          "caption": "Deep within a volcanic crater, Quilotoa Lagoon shifts color with the passing sky."
+        },
+        {
+          "start": 18.88,
+          "caption": "Water thunders down Pailón del Diablo, wrapped in mist and cloud forest."
+        },
+        {
+          "start": 24.58,
+          "caption": "And across the mountains, the river winds deep into the living Amazon."
+        },
+        {
+          "start": 29.99,
+          "caption": "Four worlds in one journey, with direct support and emergency backing. Message us on WhatsApp or explore the routes below."
+        }
+      ]
+    },
+    "galapagos": {
+      "audio": "/audio/destinations/galapagos-en.mp3",
+      "duration": 35.89,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "In the middle of the Pacific Ocean, nature still writes its own rules."
+        },
+        {
+          "start": 5.2,
+          "caption": "Volcanic islets and turquoise waters surround the shores of Isabela."
+        },
+        {
+          "start": 10.37,
+          "caption": "Here, sea lions rest calmly on the shore, unafraid of human presence."
+        },
+        {
+          "start": 16.0,
+          "caption": "And the blue-footed booby stands over the rocks as keeper of the coast."
+        },
+        {
+          "start": 21.17,
+          "caption": "Beneath the surface, every swim reveals a remarkable living ecosystem."
+        },
+        {
+          "start": 26.72,
+          "caption": "Experience Galápagos with direct guidance and emergency backing. Message us on WhatsApp or explore the routes below."
+        }
+      ]
+    },
+    "combined": {
+      "audio": "/audio/destinations/combined-en.mp3",
+      "duration": 37.18,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "It begins in the colonial heart of Quito, high at twenty-eight hundred meters."
+        },
+        {
+          "start": 5.56,
+          "caption": "Rise toward Chimborazo, the closest point to the sun from the center of the Earth."
+        },
+        {
+          "start": 11.35,
+          "caption": "Walk through living traditions across the markets and looms of the Andes."
+        },
+        {
+          "start": 16.55,
+          "caption": "Descend into the Amazon, where the rainforest pulses with life at every turn."
+        },
+        {
+          "start": 22.37,
+          "caption": "Then cross to the enchanted islands to meet remarkable wildlife roaming free."
+        },
+        {
+          "start": 28.07,
+          "caption": "From mountains to islands, with direct support and emergency backing. Message us on WhatsApp or explore the routes below."
+        }
+      ]
+    }
+  },
+  "fr": {
+    "ecuador": {
+      "audio": "/audio/destinations/ecuador-fr.mp3",
+      "duration": 38.38,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "Sur les hauteurs des Andes, Quito abrite des siècles d’histoire, d’art et d’or."
+        },
+        {
+          "start": 5.94,
+          "caption": "À quelques kilomètres, l’Avenue des Volcans s’éveille face au Cotopaxi."
+        },
+        {
+          "start": 11.26,
+          "caption": "Au cœur d’un cratère volcanique, la lagune de Quilotoa change de couleur avec le ciel."
+        },
+        {
+          "start": 17.48,
+          "caption": "Les eaux rugissent au Pailón del Diablo, au milieu de la brume et de la forêt nuageuse."
+        },
+        {
+          "start": 23.33,
+          "caption": "Et au-delà de la cordillère, le fleuve s’ouvre vers l’Amazonie vivante."
+        },
+        {
+          "start": 28.5,
+          "caption": "Un pays aux quatre mondes, avec accompagnement direct et assistance en cas d’urgence. Écrivez-nous sur WhatsApp ou explorez les itinéraires."
+        }
+      ]
+    },
+    "galapagos": {
+      "audio": "/audio/destinations/galapagos-fr.mp3",
+      "duration": 33.61,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "Au milieu de l’océan Pacifique, la nature écrit encore ses propres règles."
+        },
+        {
+          "start": 5.27,
+          "caption": "Îlots volcaniques et eaux turquoise entourent les côtes d’Isabela."
+        },
+        {
+          "start": 9.6,
+          "caption": "Ici, les otaries se reposent sur le rivage sans craindre l’homme."
+        },
+        {
+          "start": 14.6,
+          "caption": "Et le fou à pieds bleus veille sur les rochers volcaniques."
+        },
+        {
+          "start": 18.84,
+          "caption": "Sous la surface, chaque plongée révèle un écosystème unique."
+        },
+        {
+          "start": 23.94,
+          "caption": "Vivez les Galápagos avec accompagnement direct et assistance en cas d’urgence. Écrivez-nous sur WhatsApp ou explorez les itinéraires."
+        }
+      ]
+    },
+    "combined": {
+      "audio": "/audio/destinations/combined-fr.mp3",
+      "duration": 36.56,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "Tout commence dans le cœur colonial de Quito, à deux mille huit cents mètres d’altitude."
+        },
+        {
+          "start": 5.63,
+          "caption": "Montez vers le Chimborazo, le point le plus proche du soleil depuis le centre de la Terre."
+        },
+        {
+          "start": 11.78,
+          "caption": "Découvrez des traditions vivantes parmi les marchés des Andes."
+        },
+        {
+          "start": 16.24,
+          "caption": "Descendez vers l’Amazonie, où la forêt vibre de vie à chaque instant."
+        },
+        {
+          "start": 21.38,
+          "caption": "Puis rejoignez les îles enchantées pour rencontrer une faune libre et unique."
+        },
+        {
+          "start": 26.63,
+          "caption": "Des Andes à l’archipel, avec accompagnement direct et assistance en cas d’urgence. Écrivez-nous sur WhatsApp ou explorez les itinéraires."
+        }
+      ]
+    }
+  },
+  "de": {
+    "ecuador": {
+      "audio": "/audio/destinations/ecuador-de.mp3",
+      "duration": 40.09,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "Hoch in den Anden bewahrt Quito Jahrhunderte an Geschichte, Kunst und Gold."
+        },
+        {
+          "start": 5.7,
+          "caption": "Nur wenige Kilometer entfernt erwacht die Straße der Vulkane vor dem Cotopaxi."
+        },
+        {
+          "start": 12.02,
+          "caption": "Tief in einem Vulkankrater wechselt die Lagune Quilotoa ihre Farbe mit dem Himmel."
+        },
+        {
+          "start": 18.25,
+          "caption": "Tosendes Wasser stürzt am Pailón del Diablo durch Nebel und Bergregenwald."
+        },
+        {
+          "start": 24.12,
+          "caption": "Und jenseits der Kordillere führt der Fluss tief in den lebendigen Amazonas."
+        },
+        {
+          "start": 29.89,
+          "caption": "Vier Welten in einer Reise, mit direkter Betreuung und Notfallabsicherung. Schreiben Sie uns per WhatsApp oder entdecken Sie die Routen."
+        }
+      ]
+    },
+    "galapagos": {
+      "audio": "/audio/destinations/galapagos-de.mp3",
+      "duration": 36.94,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "Mitten im Pazifik schreibt die Natur noch immer ihre eigenen Regeln."
+        },
+        {
+          "start": 5.24,
+          "caption": "Vulkanische Inseln und türkisfarbenes Wasser umgeben die Küste von Isabela."
+        },
+        {
+          "start": 11.23,
+          "caption": "Hier ruhen Seelöwen entspannt am Ufer, ohne Scheu vor dem Menschen."
+        },
+        {
+          "start": 16.5,
+          "caption": "Und der Blaufußtölpel wacht über die dunklen Lavafelsen."
+        },
+        {
+          "start": 21.14,
+          "caption": "Unter der Wasseroberfläche zeigt jeder Tauchgang ein einzigartiges Ökosystem."
+        },
+        {
+          "start": 27.08,
+          "caption": "Erleben Sie Galápagos mit direkter Betreuung und Notfallabsicherung. Schreiben Sie uns per WhatsApp oder entdecken Sie die Routen."
+        }
+      ]
+    },
+    "combined": {
+      "audio": "/audio/destinations/combined-de.mp3",
+      "duration": 39.51,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "Alles beginnt im kolonialen Herzen von Quito auf zweitausendachthundert Metern Höhe."
+        },
+        {
+          "start": 6.32,
+          "caption": "Steigen Sie auf zum Chimborazo, dem sonnennächsten Punkt vom Erdmittelpunkt."
+        },
+        {
+          "start": 12.43,
+          "caption": "Erleben Sie lebendige Traditionen auf den Märkten der Anden."
+        },
+        {
+          "start": 17.44,
+          "caption": "Hinab geht es in den Amazonas, wo der Regenwald voller Leben pulsiert."
+        },
+        {
+          "start": 23.02,
+          "caption": "Und weiter auf die verzauberten Inseln zu einzigartiger Wildnis in Freiheit."
+        },
+        {
+          "start": 28.98,
+          "caption": "Von den Anden bis zu den Inseln, mit direkter Betreuung und Notfallabsicherung. Schreiben Sie uns per WhatsApp oder entdecken Sie die Routen."
+        }
+      ]
+    }
+  },
+  "it": {
+    "ecuador": {
+      "audio": "/audio/destinations/ecuador-it.mp3",
+      "duration": 43.33,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "In alto sulle Ande, Quito custodisce secoli di storia, arte e oro in ogni chiesa."
+        },
+        {
+          "start": 6.97,
+          "caption": "Poco oltre la città, il Viale dei Vulcani si risveglia davanti al Cotopaxi."
+        },
+        {
+          "start": 13.54,
+          "caption": "Nel cuore di un cratere vulcanico, la laguna di Quilotoa cambia colore con il cielo."
+        },
+        {
+          "start": 20.32,
+          "caption": "L’acqua ruggisce scendendo dal Pailón del Diablo, tra nebbia e foresta nebulosa."
+        },
+        {
+          "start": 26.83,
+          "caption": "E oltre la cordigliera, il fiume si apre verso l’Amazzonia viva."
+        },
+        {
+          "start": 32.48,
+          "caption": "Quattro mondi in un solo viaggio, con assistenza diretta e supporto per emergenze. Scrivici su WhatsApp o esplora gli itinerari qui sotto."
+        }
+      ]
+    },
+    "galapagos": {
+      "audio": "/audio/destinations/galapagos-it.mp3",
+      "duration": 39.37,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "In mezzo all’oceano Pacifico, la natura scrive ancora le sue regole."
+        },
+        {
+          "start": 5.7,
+          "caption": "Isolotti vulcanici e acque turchesi circondano le coste di Isabela."
+        },
+        {
+          "start": 11.57,
+          "caption": "Qui i leoni marini riposano sulla sabbia senza timore dell’uomo."
+        },
+        {
+          "start": 16.98,
+          "caption": "E la sula dalle zampe azzurre osserva l’orizzonte dalle rocce vulcaniche."
+        },
+        {
+          "start": 22.94,
+          "caption": "Sotto la superficie, ogni immersione rivela un ecosistema straordinario."
+        },
+        {
+          "start": 29.2,
+          "caption": "Vivi le Galápagos con assistenza diretta e supporto per emergenze. Scrivici su WhatsApp o esplora gli itinerari qui sotto."
+        }
+      ]
+    },
+    "combined": {
+      "audio": "/audio/destinations/combined-it.mp3",
+      "duration": 40.5,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "Tutto inizia nel cuore coloniale di Quito, a duemilaottocento metri d’altezza."
+        },
+        {
+          "start": 6.56,
+          "caption": "Sali verso il Chimborazo, il punto più vicino al sole dal centro della Terra."
+        },
+        {
+          "start": 12.94,
+          "caption": "Scopri tradizioni vive tra i tessuti e i mercati delle Ande."
+        },
+        {
+          "start": 18.04,
+          "caption": "Scendi fino all’Amazzonia, dove la foresta batte di vita in ogni angolo."
+        },
+        {
+          "start": 23.83,
+          "caption": "E attraversa l’oceano verso le isole per incontrare una fauna unica in libertà."
+        },
+        {
+          "start": 29.84,
+          "caption": "Dalle Ande all’arcipelago, con assistenza diretta e supporto per emergenze. Scrivici su WhatsApp o esplora gli itinerari qui sotto."
+        }
+      ]
+    }
+  },
+  "pt": {
+    "ecuador": {
+      "audio": "/audio/destinations/ecuador-pt.mp3",
+      "duration": 41.34,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "No alto dos Andes, Quito guarda séculos de história, arte e ouro em cada igreja."
+        },
+        {
+          "start": 6.59,
+          "caption": "Logo adiante, a Avenida dos Vulcões desperta diante do majestoso Cotopaxi."
+        },
+        {
+          "start": 13.15,
+          "caption": "No fundo de uma cratera vulcânica, a lagoa de Quilotoa muda de cor com o céu."
+        },
+        {
+          "start": 19.33,
+          "caption": "A água ruge com força no Pailón del Diablo, entre neblina e floresta nublada."
+        },
+        {
+          "start": 25.54,
+          "caption": "E além da cordilheira, o rio se abre caminho pela Amazônia viva."
+        },
+        {
+          "start": 30.88,
+          "caption": "Um país de quatro mundos, com atendimento direto e suporte em emergências. Fale conosco no WhatsApp ou explore os roteiros abaixo."
+        }
+      ]
+    },
+    "galapagos": {
+      "audio": "/audio/destinations/galapagos-pt.mp3",
+      "duration": 37.88,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "No meio do oceano Pacífico, a natureza ainda escreve as próprias regras."
+        },
+        {
+          "start": 6.04,
+          "caption": "Ilhotas vulcânicas e águas turquesa cercam as costas de Isabela."
+        },
+        {
+          "start": 11.64,
+          "caption": "Aqui, os leões-marinhos descansam na areia sem medo da presença humana."
+        },
+        {
+          "start": 17.53,
+          "caption": "E o atobá-de-pés-azuis domina as rochas vulcânicas à beira do mar."
+        },
+        {
+          "start": 22.75,
+          "caption": "Sob a superfície, cada mergulho revela um ecossistema único."
+        },
+        {
+          "start": 28.26,
+          "caption": "Viva Galápagos com atendimento direto e suporte em emergências. Fale conosco no WhatsApp ou explore os roteiros abaixo."
+        }
+      ]
+    },
+    "combined": {
+      "audio": "/audio/destinations/combined-pt.mp3",
+      "duration": 40.38,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "Tudo começa no coração colonial de Quito, a dois mil e oitocentos metros de altitude."
+        },
+        {
+          "start": 6.71,
+          "caption": "Suba até o Chimborazo, o ponto mais próximo do sol a partir do centro da Terra."
+        },
+        {
+          "start": 13.18,
+          "caption": "Percorra tradições vivas entre os mercados e teares dos Andes."
+        },
+        {
+          "start": 18.52,
+          "caption": "Desça até a Amazônia, onde a floresta pulsa com vida em cada esquina."
+        },
+        {
+          "start": 23.98,
+          "caption": "E cruze para as ilhas encantadas para encontrar uma fauna única em liberdade."
+        },
+        {
+          "start": 29.7,
+          "caption": "Da cordilheira ao arquipélago, com atendimento direto e suporte em emergências. Fale conosco no WhatsApp ou explore os roteiros abaixo."
+        }
+      ]
+    }
+  },
+  "ja": {
+    "ecuador": {
+      "audio": "/audio/destinations/ecuador-ja.mp3",
+      "duration": 42.94,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "アンデス高地のキトには、何世紀もの歴史と芸術、黄金の建築が息づいています。"
+        },
+        {
+          "start": 7.86,
+          "caption": "街を抜けると、コトパクシ山を望む火山の街道が広がります。"
+        },
+        {
+          "start": 13.85,
+          "caption": "火口に広がるキロトア湖は、空の光に合わせて色を変えます。"
+        },
+        {
+          "start": 19.69,
+          "caption": "霧深い雲霧林の中、パイロン・デル・ディアブロの滝が力強く響き渡ります。"
+        },
+        {
+          "start": 26.88,
+          "caption": "そして山脈を越えると、豊かなアマゾンの川へと道が開けます。"
+        },
+        {
+          "start": 33.04,
+          "caption": "専任サポートと緊急時対応で安心の旅を。WhatsAppでお問い合わせいただくか、下のルートをご覧ください。"
+        }
+      ]
+    },
+    "galapagos": {
+      "audio": "/audio/destinations/galapagos-ja.mp3",
+      "duration": 39.97,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "太平洋の真ん中で、自然はいまも独自のルールを刻み続けています。"
+        },
+        {
+          "start": 6.42,
+          "caption": "火山性の小島とターコイズブルーの海がイサベラ島を包みます。"
+        },
+        {
+          "start": 11.95,
+          "caption": "ここではアシカたちが人を恐れることなく、静かに海辺でくつろいでいます。"
+        },
+        {
+          "start": 18.28,
+          "caption": "アオアシカツオドリが火山岩の上から美しい海を見渡します。"
+        },
+        {
+          "start": 23.76,
+          "caption": "海の下では、潜るたびにかけがえのない生態系が広がります。"
+        },
+        {
+          "start": 29.6,
+          "caption": "専任サポートと緊急時対応で安心のガラパゴスを。WhatsAppでお問い合わせいただくか、下のルートをご覧ください。"
+        }
+      ]
+    },
+    "combined": {
+      "audio": "/audio/destinations/combined-ja.mp3",
+      "duration": 41.65,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "旅は標高二千八百メートル、歴史あるキトの旧市街から始まります。"
+        },
+        {
+          "start": 6.66,
+          "caption": "地球の中心から太陽に最も近い山、チンボラソへと向かいます。"
+        },
+        {
+          "start": 13.03,
+          "caption": "アンデスの市場や織物の中に息づく伝統に触れます。"
+        },
+        {
+          "start": 18.16,
+          "caption": "そして生命あふれるアマゾンの熱帯雨林へと下っていきます。"
+        },
+        {
+          "start": 23.47,
+          "caption": "さらに海を越えて、野生の動物たちが自由に暮らすガラパゴス諸島へ。"
+        },
+        {
+          "start": 29.87,
+          "caption": "山脈から島々まで、専任サポートと緊急時対応で安心の旅を。WhatsAppでお問い合わせいただくか、下のルートをご覧ください。"
+        }
+      ]
+    }
+  },
+  "zh": {
+    "ecuador": {
+      "audio": "/audio/destinations/ecuador-zh.mp3",
+      "duration": 40.04,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "在安第斯高原之上，基多保存着数百年历史、艺术与金色教堂的辉煌。"
+        },
+        {
+          "start": 7.31,
+          "caption": "离开城市不久，火山大道便在科托帕希雪峰前缓缓展开。"
+        },
+        {
+          "start": 13.51,
+          "caption": "深邃的火山口中，基洛托阿湖随着天色变换出迷人的碧蓝。"
+        },
+        {
+          "start": 19.81,
+          "caption": "在雾气缭绕的云雾林里，魔鬼之锅瀑布奔腾轰鸣。"
+        },
+        {
+          "start": 25.32,
+          "caption": "翻越山脉之后，蜿蜒的河流带你进入生机勃勃的亚马逊雨林。"
+        },
+        {
+          "start": 31.52,
+          "caption": "全程专人对接，并提供应急保障。欢迎通过 WhatsApp 联系我们，或浏览下方路线。"
+        }
+      ]
+    },
+    "galapagos": {
+      "audio": "/audio/destinations/galapagos-zh.mp3",
+      "duration": 35.89,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "在辽阔的太平洋中央，大自然依然书写着自己的法则。"
+        },
+        {
+          "start": 5.58,
+          "caption": "火山小岛与碧绿海水环抱着伊莎贝拉岛的海岸。"
+        },
+        {
+          "start": 10.94,
+          "caption": "在这里，海狮安然栖息在沙滩上，毫不畏惧人类。"
+        },
+        {
+          "start": 16.24,
+          "caption": "蓝脚鲣鸟傲立于黑色熔岩之上，宛如海岸的主人。"
+        },
+        {
+          "start": 21.89,
+          "caption": "潜入水下，每一次探索都揭示着独特的海洋生态。"
+        },
+        {
+          "start": 27.37,
+          "caption": "全程专人对接，并提供应急保障。欢迎通过 WhatsApp 联系我们，或浏览下方路线。"
+        }
+      ]
+    },
+    "combined": {
+      "audio": "/audio/destinations/combined-zh.mp3",
+      "duration": 38.0,
+      "slides": [
+        {
+          "start": 0.0,
+          "caption": "旅程始于海拔两千八百米的基多殖民老城。"
+        },
+        {
+          "start": 4.57,
+          "caption": "随后前往钦博拉索火山，那是距地心最接近太阳的地方。"
+        },
+        {
+          "start": 10.44,
+          "caption": "穿行于安第斯山脉的集市与织物之间，感受鲜活传统。"
+        },
+        {
+          "start": 16.14,
+          "caption": "接着深入亚马逊雨林，聆听生机盎然的自然律动。"
+        },
+        {
+          "start": 21.5,
+          "caption": "再跨越海洋，来到加拉帕戈斯群岛，邂逅自由栖息的珍奇动物。"
+        },
+        {
+          "start": 27.92,
+          "caption": "从雪山到群岛，全程专人对接并提供应急保障。欢迎通过 WhatsApp 联系我们，或浏览下方路线。"
+        }
+      ]
+    }
+  }
+}
