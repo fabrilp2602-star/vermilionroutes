@@ -66,7 +66,7 @@ export const BLOG_POSTS: BlogPost[] = [
       bestSeason: { es: 'Viaja solo con confirmación reciente de operadores y autoridades', en: 'Travel only with recent confirmation from operators and authorities', fr: 'Voyagez uniquement avec une confirmation récente des opérateurs et autorités', de: 'Reisen Sie nur mit aktueller Bestätigung von Veranstaltern und Behörden', it: 'Viaggia solo con conferme recenti di operatori e autorità', pt: 'Viaje somente com confirmação recente de operadores e autoridades', ja: '事業者と当局の最新確認を得て旅行', zh: '仅在获得运营商和当局最新确认后出行' },
       idealDuration: { es: '6 a 8 días', en: '6 to 8 days', fr: '6 à 8 jours', de: '6 bis 8 Tage', it: 'Da 6 a 8 giorni', pt: '6 a 8 dias', ja: '6〜8日間', zh: '6至8天' },
       activityLevel: { es: 'Flexible; depende del clima', en: 'Flexible; weather-dependent', fr: 'Flexible ; dépend de la météo', de: 'Flexibel; wetterabhängig', it: 'Flessibile; dipende dal clima', pt: 'Flexível; depende do clima', ja: '柔軟な日程。天候に左右されます', zh: '行程灵活，取决于天气' },
-      estimatedPrice: { es: 'Desde $2,890 USD', en: 'From $2,890 USD', fr: 'À partir de 2 890 USD', de: 'Ab 2.890 USD', it: 'A partire da 2.890 USD', pt: 'A partir de US$ 2.890', ja: '2,890米ドルから', zh: '2,890美元起' },
+      estimatedPrice: { es: 'Desde $2,200 USD', en: 'From $2,200 USD', fr: 'À partir de 2 890 USD', de: 'Ab 2.200 USD', it: 'A partire da 2.200 USD', pt: 'A partir de US$ 2.200', ja: '2,200米ドルから', zh: '2,200美元起' },
       keyHighlight: { es: 'Turismo activo y recuperación responsable', en: 'Active tourism and responsible recovery', fr: 'Tourisme actif et reconstruction responsable', de: 'Aktiver Tourismus und verantwortungsvolle Erholung', it: 'Turismo attivo e ripresa responsabile', pt: 'Turismo ativo e recuperação responsável', ja: '観光の再開と責任ある復旧', zh: '积极旅游与负责任的恢复' },
     },
     faqs: [
@@ -187,14 +187,14 @@ export const BLOG_POSTS: BlogPost[] = [
         "zh": "低至中等强度"
       },
       "estimatedPrice": {
-        "en": "From $2,890 USD",
-        "es": "Desde $2,890 USD",
+        "en": "From $2,200 USD",
+        "es": "Desde $2,200 USD",
         "fr": "À partir de 2 890 $ USD",
-        "de": "Ab 2.890 $ USD",
-        "it": "Da $2.890 USD",
-        "pt": "A partir de $2.890 USD",
-        "ja": "$2,890 USD〜",
-        "zh": "$2,890 USD 起"
+        "de": "Ab 2.200 $ USD",
+        "it": "Da $2.200 USD",
+        "pt": "A partir de $2.200 USD",
+        "ja": "$2,200 USD〜",
+        "zh": "$2,200 USD 起"
       },
       "keyHighlight": {
         "en": "Smart Island Monitoring & Floreana Restoration",

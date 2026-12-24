@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { setConsentCookie, type ConsentRegion } from '@/lib/consent/constants';
+import { CONSENT_STORAGE_KEY } from '@/lib/consent/clientConsent';
 
 /** 'essential' se mantiene por compatibilidad con la clave guardada en localStorage. */
 type ConsentChoice = 'accepted' | 'essential';
@@ -12,6 +13,8 @@ type ConsentManagerProps = {
   gaId: string | string[];
   metaPixelId?: string;
   clarityProjectId?: string;
+  /** Clave de Ahrefs Web Analytics. Solo se carga después de aceptar. */
+  ahrefsKey?: string;
 };
 
 declare global {
@@ -23,8 +26,6 @@ declare global {
   }
 }
 
-const STORAGE_KEY = 'vr_privacy_consent_v1';
-
 function ensureGtag() {
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function gtagShim(...args: unknown[]) {
@@ -32,18 +33,19 @@ function ensureGtag() {
   };
 }
 
-function loadExternalScript(id: string, src: string) {
+function loadExternalScript(id: string, src: string, attributes: Record<string, string> = {}) {
   if (document.getElementById(id)) return;
   const script = document.createElement('script');
   script.id = id;
   script.async = true;
   script.src = src;
+  Object.entries(attributes).forEach(([name, value]) => script.setAttribute(name, value));
   document.head.appendChild(script);
 }
 
 function readSavedChoice(): ConsentChoice | null {
   try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
+    const saved = window.localStorage.getItem(CONSENT_STORAGE_KEY);
     return saved === 'accepted' || saved === 'essential' ? saved : null;
   } catch {
     return null;
@@ -66,7 +68,7 @@ function browserSendsGpc(): boolean {
   return (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
 }
 
-export function ConsentManager({ locale, gaId, metaPixelId, clarityProjectId }: ConsentManagerProps) {
+export function ConsentManager({ locale, gaId, metaPixelId, clarityProjectId, ahrefsKey }: ConsentManagerProps) {
   const t = useTranslations('consent');
   const [visible, setVisible] = useState(false);
   const [region, setRegion] = useState<ConsentRegion>('optin');
@@ -116,6 +118,12 @@ export function ConsentManager({ locale, gaId, metaPixelId, clarityProjectId }: 
         };
         loadExternalScript('vr-microsoft-clarity', `https://www.clarity.ms/tag/${clarityProjectId}`);
       }
+
+      if (ahrefsKey) {
+        loadExternalScript('vr-ahrefs-analytics', 'https://analytics.ahrefs.com/analytics.js', {
+          'data-key': ahrefsKey,
+        });
+      }
     } else {
       window.gtag?.('consent', 'update', {
         ad_storage: 'denied',
@@ -128,12 +136,12 @@ export function ConsentManager({ locale, gaId, metaPixelId, clarityProjectId }: 
         event: 'cookie_consent_rejected',
       });
     }
-  }, [clarityProjectId, gaId, metaPixelId]);
+  }, [ahrefsKey, clarityProjectId, gaId, metaPixelId]);
 
   const saveChoice = useCallback((choice: ConsentChoice, source: 'user' | 'gpc', regionUsed: ConsentRegion) => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, choice);
-      window.localStorage.setItem(`${STORAGE_KEY}_record`, JSON.stringify({
+      window.localStorage.setItem(CONSENT_STORAGE_KEY, choice);
+      window.localStorage.setItem(`${CONSENT_STORAGE_KEY}_record`, JSON.stringify({
         choice,
         source,
         region: regionUsed,

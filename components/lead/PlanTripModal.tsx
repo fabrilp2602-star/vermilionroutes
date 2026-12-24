@@ -17,6 +17,7 @@ import {
 } from '@/data/planTrip';
 import { trackEngagement, trackGenerateLead, trackQuoteFormSubmitted } from '@/lib/analytics/trackLead';
 import { useActivePromotion } from '@/hooks/useActivePromotion';
+import { useDialogKeyboard } from '@/hooks/useDialogKeyboard';
 import { getStoredUserProfile, saveStoredUserProfile } from '@/lib/userProfile';
 
 const TOTAL_STEPS = 4;
@@ -103,15 +104,8 @@ export function PlanTripModal() {
     return () => window.removeEventListener(PLAN_TRIP_EVENT, onOpen);
   }, [status]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close();
-    };
-    window.addEventListener('keydown', onKey);
-    dialogRef.current?.focus();
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, close]);
+  // Escape, trampa de foco y restauración del foco: useDialogKeyboard.
+  useDialogKeyboard(open, dialogRef, close);
 
   if (!open) return null;
 

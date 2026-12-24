@@ -1,6 +1,6 @@
 import { db } from './firebase';
 import { doc, setDoc } from 'firebase/firestore';
-import { mockTours, mockDestinations, mockReviews } from '@/data/mock';
+import { mockTours, mockDestinations } from '@/data/mock';
 
 export const defaultSettings = {
   contact: {
@@ -249,12 +249,7 @@ export async function seedAllDataToFirestore(): Promise<void> {
     }
     console.log(`Seeded ${toursToSeed.length} official 2026 tours.`);
 
-    // 4. Seed reviews
-    for (const rev of mockReviews) {
-      const revRef = doc(db, 'reviews', rev.id);
-      await setDoc(revRef, rev, { merge: true });
-    }
-    console.log('Seeded reviews.');
+    // 4. Reseñas: no se siembran reseñas de ejemplo (mockReviews eliminado del seed).
   } catch (error) {
     console.error('Failed to seed all data to Firestore:', error);
     throw error;

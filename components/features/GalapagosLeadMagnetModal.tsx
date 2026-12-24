@@ -3,6 +3,7 @@
 import { trackFormSubmit } from '@/lib/analytics/trackLead';
 
 import React, { useState, useEffect, useRef } from 'react';
+import { useDialogKeyboard } from '@/hooks/useDialogKeyboard';
 import { useLocale } from 'next-intl';
 import {
   X,
@@ -445,16 +446,7 @@ function GalapagosLeadMagnetModalContent() {
     }
   }, []);
 
-  // Close with Escape key
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) {
-        handleClose();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen]);
+  // Escape y trampa de foco: los gestiona useDialogKeyboard (más abajo).
 
   const handleClose = () => {
     setIsOpen(false);
@@ -462,6 +454,8 @@ function GalapagosLeadMagnetModalContent() {
       sessionStorage.setItem('vermilion_guide_modal_dismissed', 'true');
     } catch {}
   };
+
+  useDialogKeyboard(isOpen, modalRef, handleClose);
 
   const triggerPdfDownload = () => {
     try {

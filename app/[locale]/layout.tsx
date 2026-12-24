@@ -141,6 +141,7 @@ export default async function RootLayout({
 }) {
   const { locale } = await params;
   const messages = await getMessages();
+  const tA11y = await getTranslations({ locale, namespace: 'a11y' });
 
   // Google Analytics 4 activo oficial: G-TTL8J3N88S (nuevo limpio) y G-0YLF960DJG
   const gaIds = Array.from(new Set([process.env.NEXT_PUBLIC_GA_ID, 'G-TTL8J3N88S', 'G-0YLF960DJG'].filter(Boolean))) as string[];
@@ -330,6 +331,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         />
       </head>
       <body className="paper-bg text-zinc-900 dark:text-zinc-50 font-sans antialiased selection:bg-emerald-600 selection:text-white flex flex-col min-h-screen" suppressHydrationWarning>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-zinc-900 focus:shadow-lg"
+        >
+          {tA11y('skipToContent')}
+        </a>
         {/* Google Tag Manager (noscript) */}
         {gtmContainerIds.map((gtmId) => (
           <noscript key={gtmId}>
@@ -350,16 +357,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               strategy="afterInteractive"
             />
           ))}
-          {/* Ahrefs Web Analytics: clave del proyecto vermilionroutes.com en NEXT_PUBLIC_AHREFS_KEY */}
-          {process.env.NEXT_PUBLIC_AHREFS_KEY && (
-            <Script id="ahrefs-analytics" src="https://analytics.ahrefs.com/analytics.js" data-key={process.env.NEXT_PUBLIC_AHREFS_KEY} strategy="afterInteractive" />
-          )}
+          {/* Ahrefs Web Analytics se carga solo tras aceptar cookies de analítica (ConsentManager). */}
 
           <LuxuryThemeProvider>
             <CurrencyProvider>
               <NextIntlClientProvider messages={messages} locale={locale}>
                 <ConditionalNavbar />
-                <main className="flex-grow">
+                <main id="main-content" className="flex-grow">
                   {children}
                 </main>
                 <ConditionalFooter />
@@ -376,6 +380,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                   gaId={gaIds}
                   metaPixelId={process.env.NEXT_PUBLIC_META_PIXEL_ID}
                   clarityProjectId={process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID}
+                  ahrefsKey={process.env.NEXT_PUBLIC_AHREFS_KEY}
                 />
               </NextIntlClientProvider>
             </CurrencyProvider>

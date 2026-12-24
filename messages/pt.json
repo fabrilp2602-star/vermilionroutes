@@ -244,7 +244,8 @@
     "sendMessage": "Enviar mensagem",
     "openMenu": "Abrir assistente de viagem",
     "voiceStart": "Ditar por voz",
-    "voiceStop": "Parar ditado"
+    "voiceStop": "Parar ditado",
+    "aiDisclosure": "Assistente de IA: as respostas são automáticas e podem conter erros. Confirme reservas e preços finais com nossa equipe pelo WhatsApp."
   },
   "adminNav": {
     "tiktok": "TikTok"
@@ -553,14 +554,39 @@
     "colVisitor": "ID anônimo",
     "networkError": "Não foi possível ligar ao servidor."
   },
-  "privacyCookies": {
-    "title": "8. Links do TikTok e do Facebook e cookies de rastreamento",
-    "intro": "Quando chega ao WhatsApp a partir de um link do TikTok ou do Facebook, podemos registrar a origem da visita para medir campanhas. Só guardamos dados de visitante com o seu consentimento, neste âmbito:",
-    "item1": "Cookie de escolha: guarda durante 180 dias se aceitou ou recusou os cookies opcionais.",
-    "item2": "Cookie de visitante (identificador anônimo aleatório, HttpOnly, SameSite=Lax): expira após 90 dias. Só é criado se aceitar.",
-    "item3": "Dados registrados apenas com consentimento: canal, vídeo, campanha, página, idioma, país (código de 2 letras), data e hora, e identificador anônimo. Não guardamos telefone, nome, e-mail nem o endereço IP completo: o IP serve apenas para obter o país e é descartado.",
-    "item4": "Se recusar, ou se o seu navegador enviar Global Privacy Control, nenhum identificador é guardado: o clique é apenas somado a um contador anônimo diário por canal, sem cookies.",
-    "regions": "Conforme o seu país, o consentimento é pedido antes de ativar o rastreamento (União Europeia, Reino Unido, Suíça, Noruega, Islândia e Liechtenstein). No resto do mundo, pode recusar desde o primeiro momento.",
-    "rights": "Pode alterar a sua escolha a qualquer momento através da ligação «Cookies» no rodapé e exercer os seus direitos conforme a secção 7."
+  "legalPage": {
+    "controllerTitle": "Responsável pelo tratamento",
+    "companyName": "Razão social",
+    "taxId": "RUC (identificação fiscal)",
+    "ministry": "Registro no Ministério do Turismo",
+    "headquarters": "Equador (sede principal)",
+    "branch": "Espanha (escritório Coral Tour)",
+    "email": "E-mail",
+    "phone": "WhatsApp / telefone",
+    "manageCookies": "Gerenciar preferências de cookies",
+    "copyright": "© {year} Agencia de Viajes Vermilion Cia. Ltda. · RUC 1711992808001 · Todos os direitos reservados."
+  },
+  "account": {
+    "title": "Excluir minha conta de embaixador",
+    "intro": "Isso remove seu acesso e seus dados pessoais. Comissões e pagamentos são mantidos sem dados pessoais, sob seu código de embaixador, pelos prazos legais. Só é possível excluir a conta sem saldo e sem saques pendentes.",
+    "confirmLabel": "Entendo que a exclusão não pode ser desfeita e que perderei o acesso a esta conta.",
+    "button": "Excluir minha conta",
+    "working": "Excluindo sua conta...",
+    "done": "Sua conta foi excluída. Você será redirecionado para a página inicial.",
+    "error": "Não conseguimos excluir sua conta. Tente novamente em alguns minutos.",
+    "balanceBlocked": "Você tem saldo de {amount}. Solicite o saque antes de excluir a conta.",
+    "withdrawalBlocked": "Você tem um saque pendente. Aguarde o processamento antes de excluir a conta.",
+    "protectedBlocked": "Esta conta não pode ser excluída por aqui. Escreva para info@vermilionroutes.com."
+  },
+  "unsubscribe": {
+    "h1": "Gerencie os e-mails comerciais da Vermilion Routes",
+    "confirmTitle": "Confirme o cancelamento da inscrição",
+    "confirmBody": "Ao confirmar, você deixará de receber e-mails comerciais da Vermilion Routes neste endereço. As mensagens sobre suas reservas continuarão chegando.",
+    "confirmButton": "Confirmar cancelamento",
+    "errorTitle": "Não conseguimos registrar seu cancelamento",
+    "errorBody": "Tente novamente mais tarde ou escreva para info@vermilionroutes.com e removeremos você manualmente das nossas listas."
+  },
+  "a11y": {
+    "skipToContent": "Ir para o conteúdo"
   }
 }

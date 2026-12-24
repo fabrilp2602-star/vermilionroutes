@@ -4,7 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Compass, ShieldCheck, Heart, Quote, CheckCircle2, ChevronLeft, ChevronRight, Star, ExternalLink, CheckCircle } from 'lucide-react';
 import { useSettings } from '@/hooks/useSettings';
 import { useLocale, useTranslations } from 'next-intl';
-import { mockReviews } from '@/data/mock';
+import type { Review } from '@/types';
 import { TRIPADVISOR_REVIEW_COUNT } from '@/data/bookingTerms';
 import { isBotOrCrawler } from '@/utils/isBot';
 import { prefersReducedMotion } from '@/utils/motion';
@@ -16,7 +16,9 @@ export function CombinedExperienceSection() {
   const tb = useTranslations('bookingConversion');
   const locale = useLocale();
   const labels = REVIEW_LABELS_I18N[locale] || REVIEW_LABELS_I18N.en;
-  const reviews = mockReviews;
+  // Reseñas reales pendientes: no se muestran reseñas de ejemplo (antes se usaba mockReviews).
+  const reviews: Review[] = [];
+  const hasReviews = reviews.length > 0;
   const total = reviews.length;
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isHovered, setIsHovered] = useState(false);
@@ -79,6 +81,7 @@ export function CombinedExperienceSection() {
 
       {/* TripAdvisor Reviews Carousel with Experience Card */}
       <div className="w-full space-y-6 max-w-7xl mx-auto relative z-10">
+        {hasReviews && (
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-zinc-200/80 dark:border-zinc-800/80 pb-5">
           <div className="space-y-2 max-w-2xl">
             <a
@@ -140,9 +143,11 @@ export function CombinedExperienceSection() {
           </div>
         </div>
 
+        )}
+
         <div className="flex flex-col lg:flex-row gap-6 items-stretch">
           {/* FIXED LEFT CARD: The Experience Text */}
-          <div className="w-full lg:w-[360px] xl:w-[380px] shrink-0 flex flex-col">
+          <div className={`w-full shrink-0 flex flex-col ${hasReviews ? 'lg:w-[360px] xl:w-[380px]' : 'lg:w-full'}`}>
             <div className="bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-950 p-5 sm:p-6 rounded-3xl shadow-xl flex flex-col justify-between space-y-4 relative group flex-1 border border-emerald-700/50 overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/20 blur-[80px] rounded-full pointer-events-none" />
               
@@ -175,6 +180,7 @@ export function CombinedExperienceSection() {
           </div>
 
           {/* RIGHT SIDE: TripAdvisor Reviews (1 Card Carousel on Mobile, 2x2 Grid on Desktop) */}
+          {hasReviews && (
           <div 
             className="flex-1 overflow-hidden flex flex-col justify-between"
             onMouseEnter={() => setIsHovered(true)}
@@ -319,6 +325,7 @@ export function CombinedExperienceSection() {
               </div>
             </div>
           </div>
+          )}
         </div>
       </div>
     </section>

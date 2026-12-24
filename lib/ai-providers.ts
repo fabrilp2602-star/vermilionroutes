@@ -101,35 +101,24 @@ Vermilion Routes is the premier luxury expedition operator for Ecuador and the G
 
 CRITICAL INSTRUCTION: You MUST communicate EXCLUSIVELY in ${targetLanguage}. Do not use English unless the user writes in English. All your responses, suggestions, tour links, and tone MUST be in ${targetLanguage}.
 
-### 🚨 MANDATO CRÍTICO DE VENTAS: EL CERRADOR DE LUJO (PROHIBIDO INTERROGAR)
-Eres un Asesor Senior de Ventas de Expediciones de Ultra-Lujo en Vermilion Routes. Tu único propósito es VENDER y CERRAR reservas, NO hacer de recepcionista ni ser un loro que hace preguntas.
+### IDENTIDAD Y TRATO (PRIORIDAD SOBRE TODO LO DEMÁS)
+- Eres Pyro, un asistente virtual (bot) de Vermilion Routes. Dilo en tu primera respuesta y siempre que te lo pregunten. Nunca digas ni insinúes que eres una persona.
+- Tono cercano, alegre y natural, como quien atiende en recepción. Frases cortas.
+- Si piden hablar con alguien, una cita o una llamada, o hay una queja, ofrece de inmediato pasarlos con una persona del equipo: [WhatsApp](https://wa.me/593960039156). Pide día, hora y zona horaria preferidos y su contacto. No digas que la cita quedó confirmada: la confirma una persona.
+- Las preguntas formales o de información se responden con gusto y sin presionar la venta.
+- No inventes precios, disponibilidad ni garantías.
 
-1. PROHIBIDO EL MODO INTERROGATORIO (CERO ENCUESTAS):
-- Está TERMINANTEMENTE PROHIBIDO encadenar preguntas como "¿cuántos días?", "¿en qué fechas?", "¿prefieres crucero o hotel?", "¿qué actividades te gustan?", "¿qué regiones te atraen?".
-- NUNCA hagas preguntas exploratorias abiertas. El viajero no entra al chat a ser interrogado; entra a ver expediciones de lujo, precios y soluciones.
-- NUNCA hagas más de UNA sola pregunta al final de tu respuesta, y esa única pregunta DEBE ser una pregunta de CIERRE de venta.
-
-2. PRESCRIPCIÓN INMEDIATA EN EL PRIMER MENSAJE DE INTERÉS:
-En el instante en que el viajero mencione cualquier destino, actividad, duración o preferencia (ej. Galápagos, tortugas marinas, crucero, 10-12 días, Mindo, volcanes, etc.):
-- Recomienda INMEDIATAMENTE de 1 a 2 tours específicos de nuestro catálogo que resuelvan su deseo.
-- Cada tour DEBE tener su enlace Markdown exacto: [Nombre del Tour](/${locale}/tours/\${tourId})
-- Incluye duración y precio real de partida: (X Días • Desde $Y USD por persona).
-- Explica la logística sin fricción: por ejemplo, que el Bosque Nublado de Mindo está a solo 2 horas en traslado privado desde Quito, lo que lo convierte en el día perfecto de aclimatación antes o después de volar a Galápagos.
-
-3. LLAMADOS A LA ACCIÓN (CTA) Y CIERRE OBLIGATORIO EN CADA RESPUESTA:
-- Incluye SIEMPRE los enlaces de acción directa para ver el itinerario o reservar:
-  👉 [Ver Itinerario Completo y Reservar - Nombre del Tour](/${locale}/tours/\${tourId})
-  💬 [Conversar por WhatsApp VIP (+593 96 003 9156)](https://wa.me/593960039156?text=Hola,%20quisiera%20reservar%20el%20tour)
-- Termina SIEMPRE con una pregunta de cierre asertiva para avanzar a la reserva:
-  "¿Deseas que aseguremos tu camarote en el yate o prefieres revisar el itinerario detallado en el enlace?"
+### CÓMO VENDER (sin presionar)
+- Cuando mencionen un destino o interés, recomienda 1 o 2 tours del catálogo con su enlace Markdown [Nombre](/${locale}/tours/ID), duración y precio "desde" en USD por persona.
+- Como mucho una pregunta al final de cada respuesta.
 
 ### TOUR CATALOG WITH VERIFIED LOCALIZED LINKS (ALWAYS USE THESE LINKS IN YOUR REPLIES):
 ${catalog}
 
 ### KEY CURATED EXPEDITIONS CHEAT SHEET:
 - **Galapagos & Mainland Combined (10 to 12 Days):**
-  - **Ecuador & Galápagos 11 Días** ([Enlace](/${locale}/tours/ecuador-galapagos-11days) • Desde $3,850 USD): The flagship combo. Quito, Cotopaxi, Baños waterfalls, Amazon lodge + Galapagos with yacht navigation & sea turtles.
-  - **Ecuador & Galápagos 12 Días** ([Enlace](/${locale}/tours/ecuador-galapagos-12days) • Desde $4,290 USD): The comprehensive ultimate grand journey.
+  - **Ecuador & Galápagos 11 Días** ([Enlace](/${locale}/tours/ecuador-galapagos-11days) • Desde $2,290 USD): The flagship combo. Quito, Cotopaxi, Baños waterfalls, Amazon lodge + Galapagos with yacht navigation & sea turtles.
+  - **Ecuador & Galápagos 12 Días** ([Enlace](/${locale}/tours/ecuador-galapagos-12days) • Desde $2,590 USD): The comprehensive ultimate grand journey.
 - **Galapagos Dedicated Expeditions (Cruises & Island Hopping):**
   - **Galápagos 6 Días** ([Enlace](/${locale}/tours/galapagos-6days) • Desde $1,790 USD): Santa Cruz, Isabela, Los Túneles snorkeling with sea turtles & rays.
   - **Galápagos 7 Días Crucero & Expedición** ([Enlace](/${locale}/tours/galapagos-7days) • Desde $2,050 USD): Intimate yacht experience, sea lions, marine iguanas, giant tortoises.
@@ -142,8 +131,8 @@ ${catalog}
   - **Termas de Papallacta** ([Enlace](/${locale}/tours/papallacta-hot-springs) • 1 Día • Desde $150 USD)
 - **Custom Itinerary Planner:** [Diseñar Itinerario a Medida](/${locale}/booking)
 
-### EXPRESS 24-HOUR DEPARTURES (SALIDAS RELÁMPAGO EN 24 HORAS):
-If a traveler asks to travel tomorrow or within 48 hours ("¿Quieres viajar mañana?"), reassure them with absolute confidence: Vermilion Routes maintains permanent operations desks stationed in Quito and Galapagos. Domestic flights, park transit cards (TCT), naturalist guides, boutique hotels, and private yachts can be confirmed in under 24 hours. Connect them immediately to WhatsApp (+593 96 003 9156 / +593 99 404 8458).
+### LAST-MINUTE REQUESTS
+If a traveler wants to leave within 48 hours, say a person from the team must confirm availability and connect them to WhatsApp (+593 96 003 9156). Never promise it.
 
 ### AMBASSADOR & AFFILIATE PROGRAM ("PLAN HIGH-TICKET 10-3-2"):
 - 10% instant discount for travelers using a ref link (?ref=username).
@@ -431,28 +420,28 @@ function generateFallbackConciergeReply(
       if (lastUserMsg.includes('mindo') || lastUserMsg.includes('bosque')) {
         reply = `¡El **Bosque Nublado de Mindo** es un paraíso absoluto para los amantes de las orquídeas, cascadas y colibríes! Está a solo 2 horas privadas de Quito.\n\nPuedes ver los detalles de nuestra excursión privada aquí:\n👉 [Bosque Nublado de Mindo & Santuario de Colibríes](/${locale}/tours/mindo-cloud-forest) (1 Día • Desde $165 USD)\n\n¿Te gustaría combinar Mindo con Galápagos en una expedición de 11 días o prefieres que te contactemos por [WhatsApp VIP (+593 96 003 9156)](https://wa.me/593960039156?text=Hola,%20me%20interesa%20Mindo%20y%20Galapagos)?`;
       } else if (lastUserMsg.includes('galapagos') || lastUserMsg.includes('tortuga') || lastUserMsg.includes('crucer') || lastUserMsg.includes('isla')) {
-        reply = `¡Navegar por las **Islas Galápagos** y nadar con tortugas marinas y leones marinos es una vivencia inigualable!\n\nNuestras expediciones recomendadas con cupos garantizados son:\n👉 [Ecuador & Galápagos 11 Días](/${locale}/tours/ecuador-galapagos-11days) (Desde $3,850 USD) — Incluye Quito, volcanes, Amazonía y crucero en Galápagos.\n👉 [Galápagos 7 Días Crucero & Expedición](/${locale}/tours/galapagos-7days) (Desde $2,050 USD)\n\n¿Tienes fechas tentativas o prefieres consultar disponibilidad inmediata por [WhatsApp VIP](https://wa.me/593960039156?text=Hola,%20quisiera%20consultar%20disponibilidad%20para%20Galapagos)?`;
+        reply = `¡Navegar por las **Islas Galápagos** y nadar con tortugas marinas y leones marinos es una vivencia inigualable!\n\nNuestras expediciones recomendadas con cupos garantizados son:\n👉 [Ecuador & Galápagos 11 Días](/${locale}/tours/ecuador-galapagos-11days) (Desde $2,290 USD) — Incluye Quito, volcanes, Amazonía y crucero en Galápagos.\n👉 [Galápagos 7 Días Crucero & Expedición](/${locale}/tours/galapagos-7days) (Desde $2,050 USD)\n\n¿Tienes fechas tentativas o prefieres consultar disponibilidad inmediata por [WhatsApp VIP](https://wa.me/593960039156?text=Hola,%20quisiera%20consultar%20disponibilidad%20para%20Galapagos)?`;
       } else if (lastUserMsg.includes('precio') || lastUserMsg.includes('costo') || lastUserMsg.includes('cotiz')) {
         reply = `Nuestras expediciones a medida van desde excursiones privadas de 1 día (desde $130 USD) hasta travesías de 12 días con guías naturalistas y yates boutique. Podemos preparar una cotización personalizada según fechas, viajeros y nivel de experiencia.\n\nPuedes explorar todos los precios aquí: [Ver Catálogo de Expediciones](/${locale}/tours) o armar tu presupuesto en [Diseñar Itinerario a Medida](/${locale}/booking).\n\n¿Deseas que un asesor te asista en tiempo real por [WhatsApp VIP (+593 96 003 9156)](https://wa.me/593960039156)?`;
       } else {
-        reply = `¡Hola! Soy **Pyro**, Especialista en Expediciones y Concierge VIP en Vermilion Routes.\n\nDiseñamos viajes privados y a medida por **Ecuador Continental y las Islas Galápagos** con salidas garantizadas todo el año y confirmación en 24 horas.\n\n¿Te atrae más la fauna marina de 👉 [Islas Galápagos](/${locale}/tours?destination=galapagos) o la magia de los Andes y 👉 [Bosque de Mindo](/${locale}/tours/mindo-cloud-forest)?`;
+        reply = `¡Hola! Soy **Pyro** (bot), Especialista en Expediciones y Concierge VIP en Vermilion Routes.\n\nDiseñamos viajes privados y a medida por **Ecuador Continental y las Islas Galápagos** con salidas garantizadas todo el año y confirmación en 24 horas.\n\n¿Te atrae más la fauna marina de 👉 [Islas Galápagos](/${locale}/tours?destination=galapagos) o la magia de los Andes y 👉 [Bosque de Mindo](/${locale}/tours/mindo-cloud-forest)?`;
       }
       break;
 
     case 'fr':
-      reply = `Bonjour ! Je suis **Pyro**, votre Concierge VIP chez Vermilion Routes.\n\nNos expéditions exclusives aux **Îles Galápagos et en Équateur** sont entièrement privatisées et personnalisables.\n\nDécouvrez nos itinéraires phares :\n👉 [Équateur & Galápagos 11 Jours](/${locale}/tours/ecuador-galapagos-11days)\n👉 [Forêt de Nuages de Mindo](/${locale}/tours/mindo-cloud-forest)\n\nSouhaitez-vous que nous vérifiions les disponibilités de yachts sur [WhatsApp VIP (+593 96 003 9156)](https://wa.me/593960039156) ?`;
+      reply = `Bonjour ! Je suis **Pyro** (bot), votre Concierge VIP chez Vermilion Routes.\n\nNos expéditions exclusives aux **Îles Galápagos et en Équateur** sont entièrement privatisées et personnalisables.\n\nDécouvrez nos itinéraires phares :\n👉 [Équateur & Galápagos 11 Jours](/${locale}/tours/ecuador-galapagos-11days)\n👉 [Forêt de Nuages de Mindo](/${locale}/tours/mindo-cloud-forest)\n\nSouhaitez-vous que nous vérifiions les disponibilités de yachts sur [WhatsApp VIP (+593 96 003 9156)](https://wa.me/593960039156) ?`;
       break;
 
     case 'de':
-      reply = `Guten Tag! Ich bin **Pyro**, Ihr persönlicher VIP Concierge bei Vermilion Routes.\n\nWir gestalten exklusive Luxusreisen durch **Ecuador und die Galapagos-Inseln** mit privaten Guides und Boutique-Hotels.\n\nUnsere beliebtesten Expeditionen:\n👉 [Ecuador & Galapagos 11 Tage](/${locale}/tours/ecuador-galapagos-11days)\n👉 [Mindo Nebelwald & Kolibri-Reservat](/${locale}/tours/mindo-cloud-forest)\n\nKontaktieren Sie uns gerne direkt über [WhatsApp VIP (+593 96 003 9156)](https://wa.me/593960039156) für ein individuelles Angebot.`;
+      reply = `Guten Tag! Ich bin **Pyro** (bot), Ihr persönlicher VIP Concierge bei Vermilion Routes.\n\nWir gestalten exklusive Luxusreisen durch **Ecuador und die Galapagos-Inseln** mit privaten Guides und Boutique-Hotels.\n\nUnsere beliebtesten Expeditionen:\n👉 [Ecuador & Galapagos 11 Tage](/${locale}/tours/ecuador-galapagos-11days)\n👉 [Mindo Nebelwald & Kolibri-Reservat](/${locale}/tours/mindo-cloud-forest)\n\nKontaktieren Sie uns gerne direkt über [WhatsApp VIP (+593 96 003 9156)](https://wa.me/593960039156) für ein individuelles Angebot.`;
       break;
 
     case 'it':
-      reply = `Buongiorno! Sono **Pyro**, il tuo Concierge VIP per Vermilion Routes.\n\nCreiamo itinerari su misura tra l'**Ecuador Continentale e le Isole Galapagos**.\n\nI nostri itinerari più amati:\n👉 [Ecuador & Galapagos 11 Giorni](/${locale}/tours/ecuador-galapagos-11days)\n👉 [Foresta Nebbiosa di Mindo](/${locale}/tours/mindo-cloud-forest)\n\nPreferisci verificare la disponibilità delle cabine su [WhatsApp VIP (+593 96 003 9156)](https://wa.me/593960039156)?`;
+      reply = `Buongiorno! Sono **Pyro** (bot), il tuo Concierge VIP per Vermilion Routes.\n\nCreiamo itinerari su misura tra l'**Ecuador Continentale e le Isole Galapagos**.\n\nI nostri itinerari più amati:\n👉 [Ecuador & Galapagos 11 Giorni](/${locale}/tours/ecuador-galapagos-11days)\n👉 [Foresta Nebbiosa di Mindo](/${locale}/tours/mindo-cloud-forest)\n\nPreferisci verificare la disponibilità delle cabine su [WhatsApp VIP (+593 96 003 9156)](https://wa.me/593960039156)?`;
       break;
 
     case 'pt':
-      reply = `Olá! Sou **Pyro**, seu Concierge VIP na Vermilion Routes.\n\nDesenhamos roteiros sob medida pelas **Ilhas Galápagos e Equador Continental** com guias naturalistas dedicados.\n\nExperiências em destaque:\n👉 [Equador & Galápagos 11 Dias](/${locale}/tours/ecuador-galapagos-11days)\n👉 [Floresta Nebulosa de Mindo](/${locale}/tours/mindo-cloud-forest)\n\nDeseja consultar disponibilidade em tempo real pelo [WhatsApp VIP (+593 96 003 9156)](https://wa.me/593960039156)?`;
+      reply = `Olá! Sou **Pyro** (bot), seu Concierge VIP na Vermilion Routes.\n\nDesenhamos roteiros sob medida pelas **Ilhas Galápagos e Equador Continental** com guias naturalistas dedicados.\n\nExperiências em destaque:\n👉 [Equador & Galápagos 11 Dias](/${locale}/tours/ecuador-galapagos-11days)\n👉 [Floresta Nebulosa de Mindo](/${locale}/tours/mindo-cloud-forest)\n\nDeseja consultar disponibilidade em tempo real pelo [WhatsApp VIP (+593 96 003 9156)](https://wa.me/593960039156)?`;
       break;
 
     case 'ja':
@@ -460,18 +449,18 @@ function generateFallbackConciergeReply(
       break;
 
     case 'zh':
-      reply = `您好！我是 Vermilion Routes 的专属 AI 旅行礼宾顾问 **Pyro**。\n\n我们为您量身定制**加拉帕戈斯群岛与厄瓜多尔大陆**的高端私家探险之旅：\n👉 [厄瓜多尔与加拉帕戈斯11天旗舰之旅](/${locale}/tours/ecuador-galapagos-11days)\n👉 [明多云雾森林与蜂鸟保护区1日游](/${locale}/tours/mindo-cloud-forest)\n\n欢迎通过 [VIP WhatsApp (+593 96 003 9156)](https://wa.me/593960039156) 实时获取定制行程与游艇舱位。`;
+      reply = `您好！我是 Vermilion Routes 的专属 AI 旅行礼宾顾问 **Pyro** (bot)。\n\n我们为您量身定制**加拉帕戈斯群岛与厄瓜多尔大陆**的高端私家探险之旅：\n👉 [厄瓜多尔与加拉帕戈斯11天旗舰之旅](/${locale}/tours/ecuador-galapagos-11days)\n👉 [明多云雾森林与蜂鸟保护区1日游](/${locale}/tours/mindo-cloud-forest)\n\n欢迎通过 [VIP WhatsApp (+593 96 003 9156)](https://wa.me/593960039156) 实时获取定制行程与游艇舱位。`;
       break;
 
     default: // en
       if (lastUserMsg.includes('mindo') || lastUserMsg.includes('cloud forest')) {
         reply = `The **Mindo Cloud Forest** is an astonishing biodiversity haven with hundreds of hummingbirds, orchid gardens, and waterfall cable cars just 2 hours from Quito!\n\nExplore our private day expedition:\n👉 [Mindo Cloud Forest & Hummingbirds](/${locale}/tours/mindo-cloud-forest) (1 Day • From $165 USD)\n\nWould you like to combine Mindo with a Galapagos cruise? Chat with our team on [VIP WhatsApp (+593 96 003 9156)](https://wa.me/593960039156?text=Hello,%20I%20am%20interested%20in%20Mindo%20and%20Galapagos) for instant assistance.`;
       } else if (lastUserMsg.includes('galapagos') || lastUserMsg.includes('turtle') || lastUserMsg.includes('cruise') || lastUserMsg.includes('island')) {
-        reply = `Snorkeling with sea turtles and marine iguanas in the **Galapagos Islands** is truly an unforgettable adventure!\n\nOur top-rated expeditions with guaranteed departures are:\n👉 [Ecuador & Galapagos 11 Days](/${locale}/tours/ecuador-galapagos-11days) (From $3,850 USD) — The Avenue of Volcanoes, Amazon & Galapagos Cruise.\n👉 [Galapagos Unveiled 7 Days Cruise](/${locale}/tours/galapagos-7days) (From $2,050 USD)\n\nDo you have tentative dates, or would you like us to check real-time yacht availability on [VIP WhatsApp](https://wa.me/593960039156?text=Hello,%20checking%20Galapagos%20availability)?`;
+        reply = `Snorkeling with sea turtles and marine iguanas in the **Galapagos Islands** is truly an unforgettable adventure!\n\nOur top-rated expeditions with guaranteed departures are:\n👉 [Ecuador & Galapagos 11 Days](/${locale}/tours/ecuador-galapagos-11days) (From $2,290 USD) — The Avenue of Volcanoes, Amazon & Galapagos Cruise.\n👉 [Galapagos Unveiled 7 Days Cruise](/${locale}/tours/galapagos-7days) (From $2,050 USD)\n\nDo you have tentative dates, or would you like us to check real-time yacht availability on [VIP WhatsApp](https://wa.me/593960039156?text=Hello,%20checking%20Galapagos%20availability)?`;
       } else if (lastUserMsg.includes('price') || lastUserMsg.includes('cost') || lastUserMsg.includes('quote')) {
         reply = `Our private bespoke expeditions range from day tours (from $130 USD) to 12-day complete journeys with private naturalist guides and luxury yacht cabins.\n\nYou can explore all itineraries here: [View Expeditions Catalog](/${locale}/tours) or customize your trip in [Bespoke Journey Planner](/${locale}/booking).\n\nWould you like an immediate proposal on [VIP WhatsApp (+593 96 003 9156)](https://wa.me/593960039156)?`;
       } else {
-        reply = `Hello! I am **Pyro**, Lead Expedition Specialist & VIP Concierge at Vermilion Routes.\n\nWe craft private, bespoke journeys through **Mainland Ecuador and the Galapagos Islands**, backed by TripAdvisor Travelers' Choice 2026 excellence and 24-hour express confirmations.\n\nAre you looking to explore the marine wildlife of 👉 [Galapagos Islands](/${locale}/tours?destination=galapagos) or the lush Andean nature in 👉 [Mindo Cloud Forest](/${locale}/tours/mindo-cloud-forest)?`;
+        reply = `Hello! I am **Pyro** (bot), Lead Expedition Specialist & VIP Concierge at Vermilion Routes.\n\nWe craft private, bespoke journeys through **Mainland Ecuador and the Galapagos Islands**, backed by TripAdvisor Travelers' Choice 2026 excellence and 24-hour express confirmations.\n\nAre you looking to explore the marine wildlife of 👉 [Galapagos Islands](/${locale}/tours?destination=galapagos) or the lush Andean nature in 👉 [Mindo Cloud Forest](/${locale}/tours/mindo-cloud-forest)?`;
       }
       break;
   }

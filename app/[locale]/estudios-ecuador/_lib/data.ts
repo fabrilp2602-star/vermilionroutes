@@ -1,3 +1,4 @@
+// Datos del estudio Ecuador 2023
 import diasLujo from '@/data/estudios/ecuador-2023/dias-lujo.json';
 import diasValor from '@/data/estudios/ecuador-2023/dias-valor.json';
 import diasEconomico from '@/data/estudios/ecuador-2023/dias-economico.json';

@@ -35,13 +35,7 @@ export function TourJsonLd({ tour, locale }: TourJsonLdProps) {
       url: 'https://www.vermilionroutes.com',
       telephone: '+593960039156',
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: (tour.rating || 5).toString(),
-      reviewCount: (tour.reviewsCount || 32).toString(),
-      bestRating: '5',
-      worstRating: '1',
-    },
+    // aggregateRating omitido: solo se publicaría con reseñas reales y visibles en la página.
   };
 
   return (

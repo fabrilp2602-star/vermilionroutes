@@ -244,7 +244,8 @@
     "sendMessage": "发送消息",
     "openMenu": "打开旅行助手",
     "voiceStart": "语音输入",
-    "voiceStop": "停止语音输入"
+    "voiceStop": "停止语音输入",
+    "aiDisclosure": "AI 助手：回复由系统自动生成，可能有误。预订及最终价格请通过 WhatsApp 与我们的团队确认。"
   },
   "adminNav": {
     "tiktok": "TikTok"
@@ -553,14 +554,39 @@
     "colVisitor": "匿名 ID",
     "networkError": "无法连接到服务器。"
   },
-  "privacyCookies": {
-    "title": "8. TikTok 与 Facebook 链接及追踪 Cookie",
-    "intro": "当您通过 TikTok 或 Facebook 链接进入 WhatsApp 时，我们可能会记录访问来源以衡量推广效果。只有在您同意的情况下，我们才会保存访客数据，范围如下：",
-    "item1": "选择 Cookie：保存您是否接受或拒绝可选 Cookie 的选择，期限 180 天。",
-    "item2": "访客 Cookie（随机匿名标识符，HttpOnly，SameSite=Lax）：90 天后过期。仅在您同意后创建。",
-    "item3": "仅在获得同意时记录的数据：渠道、视频、活动、页面、语言、国家（2 位代码）、日期和时间，以及匿名标识符。我们不保存电话、姓名、电子邮箱或完整 IP 地址：IP 仅用于判断国家，随后即被丢弃。",
-    "item4": "如果您拒绝，或您的浏览器发送了 Global Privacy Control 信号，则不保存任何标识符：点击仅计入按渠道和日期统计的匿名计数器，不使用 Cookie。",
-    "regions": "根据您所在的国家或地区，在启用追踪前会先征求同意（欧盟、英国、瑞士、挪威、冰岛和列支敦士登）。其他地区的用户可从一开始就拒绝。",
-    "rights": "您可随时通过页脚的“Cookie”链接更改选择，并按第 7 节所述行使您的权利。"
+  "legalPage": {
+    "controllerTitle": "数据控制者",
+    "companyName": "公司名称",
+    "taxId": "RUC（税号）",
+    "ministry": "厄瓜多尔旅游部登记编号",
+    "headquarters": "厄瓜多尔（总部）",
+    "branch": "西班牙（Coral Tour 办事处）",
+    "email": "邮箱",
+    "phone": "WhatsApp / 电话",
+    "manageCookies": "管理 Cookie 设置",
+    "copyright": "© {year} Agencia de Viajes Vermilion Cia. Ltda. · RUC 1711992808001 · 版权所有"
+  },
+  "account": {
+    "title": "删除我的大使账户",
+    "intro": "这将删除您的访问权限和个人数据。佣金和付款记录将在法定保存期限内以您的大使代码保留，且不含个人数据。只有在没有余额且没有待处理提现时才能删除账户。",
+    "confirmLabel": "我了解删除无法撤销，并且我将失去对此账户的访问权限。",
+    "button": "删除我的账户",
+    "working": "正在删除账户...",
+    "done": "您的账户已删除。即将跳转到首页。",
+    "error": "无法删除您的账户，请几分钟后重试。",
+    "balanceBlocked": "您有 {amount} 的余额。请先申请提现，再删除账户。",
+    "withdrawalBlocked": "您有一笔待处理的提现。请等待其处理完成后再删除账户。",
+    "protectedBlocked": "此账户无法在此删除。请联系 info@vermilionroutes.com。"
+  },
+  "unsubscribe": {
+    "h1": "在此管理您从 Vermilion Routes 收到的营销邮件，您可随时取消订阅或修改偏好设置",
+    "confirmTitle": "请确认取消订阅",
+    "confirmBody": "确认后，您将不再收到 Vermilion Routes 发送到此邮箱的营销邮件。与您的预订相关的消息仍会正常送达。",
+    "confirmButton": "确认取消订阅",
+    "errorTitle": "无法登记您的取消订阅请求",
+    "errorBody": "请稍后再试，或发送邮件至 info@vermilionroutes.com，我们会为您手动移除。"
+  },
+  "a11y": {
+    "skipToContent": "跳到主要内容"
   }
 }

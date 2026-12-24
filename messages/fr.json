@@ -244,7 +244,8 @@
     "sendMessage": "Envoyer le message",
     "openMenu": "Ouvrir l'assistant de voyage",
     "voiceStart": "Dicter à la voix",
-    "voiceStop": "Arrêter la dictée"
+    "voiceStop": "Arrêter la dictée",
+    "aiDisclosure": "Assistant IA : les réponses sont automatiques et peuvent contenir des erreurs. Confirmez les réservations et les prix définitifs avec notre équipe sur WhatsApp."
   },
   "adminNav": {
     "tiktok": "TikTok"
@@ -553,14 +554,39 @@
     "colVisitor": "ID anonyme",
     "networkError": "Impossible de joindre le serveur."
   },
-  "privacyCookies": {
-    "title": "8. Liens TikTok et Facebook et cookies de suivi",
-    "intro": "Lorsque vous arrivez sur WhatsApp depuis un lien TikTok ou Facebook, nous pouvons enregistrer l’origine de la visite pour mesurer nos campagnes. Nous ne conservons des données de visiteur qu’avec votre consentement, dans ce cadre :",
-    "item1": "Cookie de choix : conserve pendant 180 jours votre acceptation ou refus des cookies optionnels.",
-    "item2": "Cookie visiteur (identifiant anonyme aléatoire, HttpOnly, SameSite=Lax) : expire après 90 jours. Il n’est créé que si vous acceptez.",
-    "item3": "Données enregistrées uniquement avec consentement : canal, vidéo, campagne, page, langue, pays (code à 2 lettres), date et heure, et identifiant anonyme. Nous ne stockons ni téléphone, ni nom, ni e-mail, ni adresse IP complète : l’IP ne sert qu’à déduire le pays, puis elle est supprimée.",
-    "item4": "Si vous refusez, ou si votre navigateur envoie Global Privacy Control, aucun identifiant n’est enregistré : le clic est seulement ajouté à un compteur anonyme par canal et par jour, sans cookies.",
-    "regions": "Selon votre pays, le consentement est demandé avant l’activation du suivi (Union européenne, Royaume-Uni, Suisse, Norvège, Islande et Liechtenstein). Dans le reste du monde, vous pouvez refuser dès le premier instant.",
-    "rights": "Vous pouvez modifier votre choix à tout moment via le lien « Cookies » du pied de page et exercer vos droits comme indiqué à la section 7."
+  "legalPage": {
+    "controllerTitle": "Responsable du traitement",
+    "companyName": "Raison sociale",
+    "taxId": "RUC (identifiant fiscal)",
+    "ministry": "Immatriculation au ministère du Tourisme",
+    "headquarters": "Équateur (siège)",
+    "branch": "Espagne (bureau Coral Tour)",
+    "email": "E-mail",
+    "phone": "WhatsApp / téléphone",
+    "manageCookies": "Gérer mes préférences de cookies",
+    "copyright": "© {year} Agencia de Viajes Vermilion Cia. Ltda. · RUC 1711992808001 · Tous droits réservés."
+  },
+  "account": {
+    "title": "Supprimer mon compte ambassadeur",
+    "intro": "Cela supprime votre accès et vos données personnelles. Les commissions et les paiements sont conservés sans données personnelles, sous votre code ambassadeur, pendant les délais légaux. Vous ne pouvez supprimer le compte qu’en l’absence de solde et de retrait en attente.",
+    "confirmLabel": "Je comprends que la suppression est irréversible et que je perdrai l’accès à ce compte.",
+    "button": "Supprimer mon compte",
+    "working": "Suppression de votre compte...",
+    "done": "Votre compte a été supprimé. Redirection vers la page d’accueil.",
+    "error": "Nous n’avons pas pu supprimer votre compte. Réessayez dans quelques minutes.",
+    "balanceBlocked": "Vous avez un solde de {amount}. Demandez le retrait avant de supprimer le compte.",
+    "withdrawalBlocked": "Vous avez un retrait en attente. Attendez son traitement avant de supprimer le compte.",
+    "protectedBlocked": "Ce compte ne peut pas être supprimé ici. Écrivez-nous à info@vermilionroutes.com."
+  },
+  "unsubscribe": {
+    "h1": "Gérez les e-mails commerciaux de Vermilion Routes",
+    "confirmTitle": "Confirmez votre désinscription",
+    "confirmBody": "Une fois confirmée, vous ne recevrez plus d’e-mails commerciaux de Vermilion Routes à cette adresse. Les messages concernant vos réservations vous parviendront toujours.",
+    "confirmButton": "Confirmer la désinscription",
+    "errorTitle": "Nous n’avons pas pu enregistrer votre désinscription",
+    "errorBody": "Réessayez plus tard ou écrivez à info@vermilionroutes.com et nous vous retirerons manuellement de nos listes."
+  },
+  "a11y": {
+    "skipToContent": "Aller au contenu"
   }
 }

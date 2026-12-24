@@ -5,6 +5,7 @@ type PageKey =
   | 'terms'
   | 'privacy-policy'
   | 'cancellation'
+  | 'cookies'
   | 'wildlife-photography-expeditions'
   | 'couples-anniversary-galapagos'
   | 'family-friendly-ecuador'
@@ -28,6 +29,11 @@ const LABELS: Record<PageKey, Labels> = {
     es: 'Cancelaciones y reembolsos', en: 'Cancellation & Refunds', fr: 'Annulation et remboursement',
     de: 'Stornierung und Erstattung', it: 'Cancellazione e rimborso', pt: 'Cancelamento e reembolso',
     ja: 'キャンセル・返金', zh: '取消与退款',
+  },
+  cookies: {
+    es: 'Política de cookies', en: 'Cookie Policy', fr: 'Politique de cookies',
+    de: 'Cookie-Richtlinie', it: 'Cookie policy', pt: 'Política de cookies',
+    ja: 'Cookieポリシー', zh: 'Cookie 政策',
   },
   'wildlife-photography-expeditions': {
     es: 'Fotografía de fauna', en: 'Wildlife photography', fr: 'Photographie animalière',
@@ -63,7 +69,7 @@ const NAV_LABEL: Labels = {
 };
 
 const GROUPS: Record<'legal' | 'experiences', PageKey[]> = {
-  legal: ['terms', 'privacy-policy', 'cancellation'],
+  legal: ['terms', 'privacy-policy', 'cancellation', 'cookies'],
   experiences: [
     'wildlife-photography-expeditions',
     'couples-anniversary-galapagos',

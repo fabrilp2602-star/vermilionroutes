@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { useDialogKeyboard } from '@/hooks/useDialogKeyboard';
 import {
   Sparkles,
   Gift,
@@ -70,7 +71,7 @@ const MODAL_I18N: Record<string, {
     passwordLabel: 'Contraseña',
     passwordPlaceholder: 'Crea una contraseña segura (mínimo 6 caracteres)',
     ageCheck: 'Declaro que tengo',
-    ageBold: 'más de 14 años',
+    ageBold: 'más de 18 años',
     termsPre: 'He leído y acepto los',
     termsLink: 'Términos y Condiciones',
     privacyLink: 'Política de Privacidad',
@@ -84,7 +85,7 @@ const MODAL_I18N: Record<string, {
     successTitle: '¡Tu 10% de Descuento Está Activo!',
     successSubtitle: 'Utiliza tu código de cupón exclusivo durante el checkout o menciónalo a tu diseñador de viajes:',
     successBtn: 'Continuar Explorando Expediciones',
-    ageError: 'Debes ser mayor de 14 años para registrarte.',
+    ageError: 'Debes ser mayor de 18 años para registrarte.',
     termsError: 'Debes aceptar los Términos y Condiciones y la Política de Privacidad.'
   },
   en: {
@@ -100,7 +101,7 @@ const MODAL_I18N: Record<string, {
     passwordLabel: 'Password',
     passwordPlaceholder: 'Create a secure password (at least 6 characters)',
     ageCheck: 'I declare that I am',
-    ageBold: 'over 14 years old',
+    ageBold: 'over 18 years old',
     termsPre: 'I have read and accept the',
     termsLink: 'Terms & Conditions',
     privacyLink: 'Privacy Policy',
@@ -114,7 +115,7 @@ const MODAL_I18N: Record<string, {
     successTitle: 'Your 10% Discount is Active!',
     successSubtitle: 'Use your exclusive coupon code during checkout or mention it to your travel designer:',
     successBtn: 'Continue Exploring Expeditions',
-    ageError: 'You must be over 14 years of age to register.',
+    ageError: 'You must be over 18 years of age to register.',
     termsError: 'You must accept the Terms & Conditions and Privacy Policy to proceed.'
   },
   fr: {
@@ -130,7 +131,7 @@ const MODAL_I18N: Record<string, {
     passwordLabel: 'Mot de passe',
     passwordPlaceholder: 'Créez un mot de passe sécurisé',
     ageCheck: 'Je déclare avoir',
-    ageBold: 'plus de 14 ans',
+    ageBold: 'plus de 18 ans',
     termsPre: "J'ai lu et j'accepte les",
     termsLink: 'Conditions Générales',
     privacyLink: 'Politique de Confidentialité',
@@ -144,7 +145,7 @@ const MODAL_I18N: Record<string, {
     successTitle: 'Votre réduction de 10% est active !',
     successSubtitle: 'Utilisez votre code coupon lors de la réservation ou transmettez-le à votre conseiller :',
     successBtn: 'Explorer les expéditions',
-    ageError: 'Vous devez avoir plus de 14 ans pour vous inscrire.',
+    ageError: 'Vous devez avoir plus de 18 ans pour vous inscrire.',
     termsError: 'Veuillez accepter les conditions générales et la politique de confidentialité.'
   },
   de: {
@@ -160,7 +161,7 @@ const MODAL_I18N: Record<string, {
     passwordLabel: 'Passwort',
     passwordPlaceholder: 'Sicheres Passwort erstellen',
     ageCheck: 'Ich bestätige, dass ich',
-    ageBold: 'über 14 Jahre alt bin',
+    ageBold: 'über 18 Jahre alt bin',
     termsPre: 'Ich habe die',
     termsLink: 'AGB',
     privacyLink: 'Datenschutzerklärung',
@@ -174,7 +175,7 @@ const MODAL_I18N: Record<string, {
     successTitle: 'Ihr 10%-Rabatt ist aktiv!',
     successSubtitle: 'Verwenden Sie Ihren Gutscheincode bei der Buchung:',
     successBtn: 'Expeditionen entdecken',
-    ageError: 'Sie müssen mindestens 14 Jahre alt sein.',
+    ageError: 'Sie müssen mindestens 18 Jahre alt sein.',
     termsError: 'Bitte akzeptieren Sie die AGB und Datenschutzerklärung.'
   },
   it: {
@@ -190,7 +191,7 @@ const MODAL_I18N: Record<string, {
     passwordLabel: 'Password',
     passwordPlaceholder: 'Crea una password sicura',
     ageCheck: 'Dichiaro di avere',
-    ageBold: 'più di 14 anni',
+    ageBold: 'più di 18 anni',
     termsPre: 'Ho letto e accetto i',
     termsLink: 'Termini e Condizioni',
     privacyLink: 'Informativa sulla Privacy',
@@ -204,7 +205,7 @@ const MODAL_I18N: Record<string, {
     successTitle: 'Il tuo sconto del 10% è attivo!',
     successSubtitle: 'Usa il codice promozionale al momento del pagamento:',
     successBtn: 'Continua a esplorare',
-    ageError: 'Devi avere più di 14 anni per registrarti.',
+    ageError: 'Devi avere più di 18 anni per registrarti.',
     termsError: 'Devi accettare i Termini e l’Informativa sulla Privacy.'
   },
   pt: {
@@ -220,7 +221,7 @@ const MODAL_I18N: Record<string, {
     passwordLabel: 'Senha',
     passwordPlaceholder: 'Crie uma senha segura',
     ageCheck: 'Declaro que tenho',
-    ageBold: 'mais de 14 anos',
+    ageBold: 'mais de 18 anos',
     termsPre: 'Li e aceito os',
     termsLink: 'Termos e Condições',
     privacyLink: 'Política de Privacidade',
@@ -234,7 +235,7 @@ const MODAL_I18N: Record<string, {
     successTitle: 'Seu desconto de 10% está ativo!',
     successSubtitle: 'Use seu cupom exclusivo no checkout:',
     successBtn: 'Continuar Explorando',
-    ageError: 'Você deve ter mais de 14 anos para se cadastrar.',
+    ageError: 'Você deve ter mais de 18 anos para se cadastrar.',
     termsError: 'Você deve aceitar os Termos e a Política de Privacidade.'
   },
   ja: {
@@ -250,7 +251,7 @@ const MODAL_I18N: Record<string, {
     passwordLabel: 'パスワード',
     passwordPlaceholder: '安全なパスワードを入力（6文字以上）',
     ageCheck: '私は',
-    ageBold: '14歳以上であることを宣言します',
+    ageBold: '18歳以上であることを宣言します',
     termsPre: '',
     termsLink: '利用規約',
     privacyLink: 'プライバシーポリシー',
@@ -264,7 +265,7 @@ const MODAL_I18N: Record<string, {
     successTitle: '10%割引が有効になりました！',
     successSubtitle: '予約時に以下の限定クーポンコードをご利用ください：',
     successBtn: 'ツアーを引き続き探す',
-    ageError: '登録には14歳以上である必要があります。',
+    ageError: '登録には18歳以上である必要があります。',
     termsError: '利用規約とプライバシーポリシーに同意してください。'
   },
   zh: {
@@ -280,7 +281,7 @@ const MODAL_I18N: Record<string, {
     passwordLabel: '密码',
     passwordPlaceholder: '创建安全密码（至少6位）',
     ageCheck: '我声明我已',
-    ageBold: '年满 14 周岁',
+    ageBold: '年满 18 周岁',
     termsPre: '我已阅读并同意',
     termsLink: '服务条款',
     privacyLink: '隐私政策',
@@ -294,7 +295,7 @@ const MODAL_I18N: Record<string, {
     successTitle: '您的 10% 优惠已激活！',
     successSubtitle: '结账时请使用您的专属优惠券代码，或告知您的旅行顾问：',
     successBtn: '继续探索精选行程',
-    ageError: '您必须年满 14 周岁才能注册。',
+    ageError: '您必须年满 18 周岁才能注册。',
     termsError: '请阅读并接受服务条款和隐私政策。'
   }
 };
@@ -309,13 +310,16 @@ export function AffiliateClubModal({ isOpen, onClose, onApplyDiscount }: Affilia
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [acceptedTerms, setAcceptedTerms] = useState(false);
-  const [isAge14Plus, setIsAge14Plus] = useState(false);
+  const [isAge18Plus, setIsAge18Plus] = useState(false);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
   const [promoCode, setPromoCode] = useState('VERMILION10');
   const [copied, setCopied] = useState(false);
+
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialogKeyboard(isOpen, dialogRef, onClose);
 
   if (!isOpen) return null;
 
@@ -324,7 +328,7 @@ export function AffiliateClubModal({ isOpen, onClose, onApplyDiscount }: Affilia
     setError('');
 
     if (!isLoginMode) {
-      if (!isAge14Plus) {
+      if (!isAge18Plus) {
         setError(t.ageError);
         return;
       }
@@ -369,7 +373,7 @@ export function AffiliateClubModal({ isOpen, onClose, onApplyDiscount }: Affilia
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in font-sans">
-      <div className="relative w-full max-w-lg bg-zinc-900 border border-emerald-900/60 rounded-3xl p-6 sm:p-8 shadow-2xl overflow-hidden text-white space-y-6">
+      <div ref={dialogRef} role="dialog" aria-modal="true" className="relative w-full max-w-lg bg-zinc-900 border border-emerald-900/60 rounded-3xl p-6 sm:p-8 shadow-2xl overflow-hidden text-white space-y-6">
         
         {/* Glow accent */}
         <div className="absolute -top-24 -right-24 w-48 h-48 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none" />
@@ -510,8 +514,8 @@ export function AffiliateClubModal({ isOpen, onClose, onApplyDiscount }: Affilia
                   <label className="flex items-start gap-2 cursor-pointer select-none">
                     <input
                       type="checkbox"
-                      checked={isAge14Plus}
-                      onChange={(e) => setIsAge14Plus(e.target.checked)}
+                      checked={isAge18Plus}
+                      onChange={(e) => setIsAge18Plus(e.target.checked)}
                       className="mt-0.5 w-4 h-4 rounded border-zinc-700 bg-zinc-950 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
                     />
                     <span>

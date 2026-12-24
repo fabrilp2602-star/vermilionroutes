@@ -298,8 +298,10 @@ function mergeLead(prev: ConversationRecord['lead'], next: ConversationRecord['l
 async function reply(ctx: Ctx, body: string): Promise<boolean> {
   const { conv, msg, now, deps } = ctx;
   if (now - conv.lastInboundAt > LIMITS.customerWindowMs) return false;
-  const res = await deps.sender.sendText(msg.phoneNumberId, msg.from, body);
-  if (res.ok) conv.history = pushTurn(conv.history, { role: 'model', text: body.slice(0, LIMITS.maxReplyChars) });
+  const first = !conv.history.some((turn) => turn.role === 'model') && conv.state !== 'opted_out';
+  const text = first ? `${FIXED_TEXTS[conv.locale].intro}\n\n${body}` : body;
+  const res = await deps.sender.sendText(msg.phoneNumberId, msg.from, text);
+  if (res.ok) conv.history = pushTurn(conv.history, { role: 'model', text: text.slice(0, LIMITS.maxReplyChars) });
   return res.ok;
 }
 

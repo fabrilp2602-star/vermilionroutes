@@ -244,7 +244,8 @@
     "sendMessage": "Enviar mensaje",
     "openMenu": "Abrir asistente de viaje",
     "voiceStart": "Dictar por voz",
-    "voiceStop": "Detener dictado"
+    "voiceStop": "Detener dictado",
+    "aiDisclosure": "Asistente de IA: las respuestas son automáticas y pueden contener errores. Para reservas y precios definitivos, confírmalos con nuestro equipo por WhatsApp."
   },
   "adminNav": {
     "tiktok": "TikTok"
@@ -553,14 +554,39 @@
     "colVisitor": "ID anónimo",
     "networkError": "No se pudo conectar con el servidor."
   },
-  "privacyCookies": {
-    "title": "8. Enlaces de TikTok y Facebook y cookies de seguimiento",
-    "intro": "Cuando llegas a WhatsApp desde un enlace de TikTok o Facebook, podemos registrar el origen de la visita para medir campañas. Solo guardamos datos de visitante con tu consentimiento, con este alcance:",
-    "item1": "Cookie de elección: guarda si aceptaste o rechazaste las cookies opcionales durante 180 días.",
-    "item2": "Cookie de visitante (identificador anónimo aleatorio, HttpOnly, SameSite=Lax): caduca a los 90 días. Solo se crea si aceptas.",
-    "item3": "Datos registrados solo con consentimiento: canal, video, campaña, página, idioma, país (código de 2 letras), fecha y hora, e identificador anónimo. No guardamos teléfono, nombre, correo electrónico ni la dirección IP completa: la IP solo sirve para obtener el país y se descarta.",
-    "item4": "Si rechazas, o tu navegador envía Global Privacy Control, no se guarda ningún identificador: el clic solo suma a un contador anónimo por canal y día, sin cookies.",
-    "regions": "Según tu país, el consentimiento se pide antes de activar el seguimiento (Unión Europea, Reino Unido, Suiza, Noruega, Islandia y Liechtenstein). En el resto del mundo puedes rechazarlo desde el primer momento.",
-    "rights": "Puedes cambiar tu elección en cualquier momento con el enlace «Cookies» del pie de página y ejercer tus derechos como indica la sección 7."
+  "legalPage": {
+    "controllerTitle": "Responsable del tratamiento",
+    "companyName": "Razón social",
+    "taxId": "RUC",
+    "ministry": "Registro en el Ministerio de Turismo",
+    "headquarters": "Ecuador (sede principal)",
+    "branch": "España (oficina Coral Tour)",
+    "email": "Correo",
+    "phone": "WhatsApp / teléfono",
+    "manageCookies": "Gestionar preferencias de cookies",
+    "copyright": "© {year} Agencia de Viajes Vermilion Cia. Ltda. · RUC 1711992808001 · Todos los derechos reservados."
+  },
+  "account": {
+    "title": "Eliminar mi cuenta de embajador",
+    "intro": "Borra tu acceso y tus datos personales. Las comisiones y los pagos se conservan sin datos personales, con tu código de embajador, durante los plazos legales. Solo puedes eliminar la cuenta sin saldo ni retiros pendientes.",
+    "confirmLabel": "Entiendo que la eliminación no se puede deshacer y que perderé el acceso a esta cuenta.",
+    "button": "Eliminar mi cuenta",
+    "working": "Eliminando tu cuenta...",
+    "done": "Tu cuenta se ha eliminado. Te redirigimos a la portada.",
+    "error": "No pudimos eliminar tu cuenta. Inténtalo de nuevo en unos minutos.",
+    "balanceBlocked": "Tienes {amount} de saldo. Solicita el retiro antes de eliminar la cuenta.",
+    "withdrawalBlocked": "Tienes un retiro pendiente. Espera a que se procese antes de eliminar la cuenta.",
+    "protectedBlocked": "Esta cuenta no se puede eliminar desde aquí. Escríbenos a info@vermilionroutes.com."
+  },
+  "unsubscribe": {
+    "h1": "Gestiona los correos comerciales de Vermilion Routes",
+    "confirmTitle": "Confirma que quieres darte de baja",
+    "confirmBody": "Al confirmar, dejarás de recibir correos comerciales de Vermilion Routes en esta dirección. Los mensajes sobre tus reservas seguirán llegándote.",
+    "confirmButton": "Confirmar la baja",
+    "errorTitle": "No hemos podido registrar tu baja",
+    "errorBody": "Inténtalo de nuevo más tarde o escribe a info@vermilionroutes.com y te quitaremos manualmente de nuestras listas."
+  },
+  "a11y": {
+    "skipToContent": "Saltar al contenido"
   }
 }

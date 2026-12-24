@@ -244,7 +244,8 @@
     "sendMessage": "Invia messaggio",
     "openMenu": "Apri l'assistente di viaggio",
     "voiceStart": "Detta a voce",
-    "voiceStop": "Interrompi dettatura"
+    "voiceStop": "Interrompi dettatura",
+    "aiDisclosure": "Assistente IA: le risposte sono automatiche e possono contenere errori. Conferma prenotazioni e prezzi definitivi con il nostro team su WhatsApp."
   },
   "adminNav": {
     "tiktok": "TikTok"
@@ -553,14 +554,39 @@
     "colVisitor": "ID anonimo",
     "networkError": "Impossibile connettersi al server."
   },
-  "privacyCookies": {
-    "title": "8. Link di TikTok e Facebook e cookie di tracciamento",
-    "intro": "Quando raggiungi WhatsApp da un link di TikTok o Facebook, possiamo registrare la provenienza della visita per misurare le campagne. Conserviamo dati del visitatore solo con il tuo consenso, nei limiti seguenti:",
-    "item1": "Cookie di scelta: memorizza per 180 giorni se hai accettato o rifiutato i cookie opzionali.",
-    "item2": "Cookie visitatore (identificativo anonimo casuale, HttpOnly, SameSite=Lax): scade dopo 90 giorni. Viene creato solo se accetti.",
-    "item3": "Dati registrati solo con consenso: canale, video, campagna, pagina, lingua, paese (codice a 2 lettere), data e ora, e identificativo anonimo. Non conserviamo telefono, nome, e-mail né l’indirizzo IP completo: l’IP serve solo a ricavare il paese e viene poi eliminato.",
-    "item4": "Se rifiuti, o il tuo browser invia Global Privacy Control, non viene salvato alcun identificativo: il clic si aggiunge solo a un contatore anonimo giornaliero per canale, senza cookie.",
-    "regions": "A seconda del paese, il consenso viene richiesto prima di attivare il tracciamento (Unione Europea, Regno Unito, Svizzera, Norvegia, Islanda e Liechtenstein). Nel resto del mondo puoi rifiutarlo fin dal primo momento.",
-    "rights": "Puoi cambiare la tua scelta in qualsiasi momento con il link «Cookie» nel piè di pagina ed esercitare i tuoi diritti come indicato nella sezione 7."
+  "legalPage": {
+    "controllerTitle": "Titolare del trattamento",
+    "companyName": "Ragione sociale",
+    "taxId": "RUC (codice fiscale)",
+    "ministry": "Registrazione presso il Ministero del Turismo",
+    "headquarters": "Ecuador (sede principale)",
+    "branch": "Spagna (ufficio Coral Tour)",
+    "email": "E-mail",
+    "phone": "WhatsApp / telefono",
+    "manageCookies": "Gestisci le preferenze sui cookie",
+    "copyright": "© {year} Agencia de Viajes Vermilion Cia. Ltda. · RUC 1711992808001 · Tutti i diritti riservati."
+  },
+  "account": {
+    "title": "Elimina il mio account ambasciatore",
+    "intro": "Questo elimina il tuo accesso e i tuoi dati personali. Commissioni e pagamenti vengono conservati senza dati personali, con il tuo codice ambasciatore, per i termini di legge. È possibile eliminare l’account solo senza saldo e senza prelievi in sospeso.",
+    "confirmLabel": "Capisco che l’eliminazione non può essere annullata e che perderò l’accesso a questo account.",
+    "button": "Elimina il mio account",
+    "working": "Eliminazione dell’account in corso...",
+    "done": "Il tuo account è stato eliminato. Ti reindirizziamo alla homepage.",
+    "error": "Non siamo riusciti a eliminare il tuo account. Riprova tra qualche minuto.",
+    "balanceBlocked": "Hai un saldo di {amount}. Richiedi il prelievo prima di eliminare l’account.",
+    "withdrawalBlocked": "Hai un prelievo in sospeso. Attendi che venga elaborato prima di eliminare l’account.",
+    "protectedBlocked": "Questo account non può essere eliminato da qui. Scrivi a info@vermilionroutes.com."
+  },
+  "unsubscribe": {
+    "h1": "Gestisci le email commerciali di Vermilion Routes",
+    "confirmTitle": "Conferma la cancellazione",
+    "confirmBody": "Confermando, non riceverai più email commerciali di Vermilion Routes a questo indirizzo. I messaggi sulle tue prenotazioni continueranno ad arrivarti.",
+    "confirmButton": "Conferma la cancellazione",
+    "errorTitle": "Non siamo riusciti a registrare la tua richiesta",
+    "errorBody": "Riprova più tardi o scrivi a info@vermilionroutes.com e ti rimuoveremo manualmente dalle nostre liste."
+  },
+  "a11y": {
+    "skipToContent": "Vai al contenuto"
   }
 }

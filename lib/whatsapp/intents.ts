@@ -45,6 +45,9 @@ const HUMAN_PATTERNS: RegExp[] = [
   /(担当者|人間|オペレーター|スタッフと話|电话|人工|客服|真人)/,
 ];
 
+// Citas y videollamadas: también las atiende una persona.
+HUMAN_PATTERNS.push(/\b(una cita|agendar|videollamada|appointment|schedule a call|book a call|video call|rendez-vous|termin vereinbaren|appuntamento|videochiamada|marcar uma|videochamada)\b/, /(面談|ビデオ通話|预约通话|视频通话)/);
+
 const PAY_PATTERNS: RegExp[] = [
   /\b(quiero (pagar|reservar)|como pago|como (puedo )?pagar|listo para (pagar|reservar)|enviame (el )?(link|enlace) de pago|transferencia|tarjeta de credito|pagar (ya|ahora)|reservo|confirmo la reserva)\b/,
   /\b(i want to (pay|book)|how (do|can) i pay|ready to (pay|book)|payment link|bank transfer|wire transfer|pay (now|the deposit)|book it|i'?ll book)\b/,

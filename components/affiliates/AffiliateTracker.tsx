@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Sparkles, X, Check } from 'lucide-react';
+import { Sparkles, X } from 'lucide-react';
 import { useLocale } from 'next-intl';
+import { hasAcceptedConsent } from '@/lib/consent/clientConsent';
 
 export const AFFILIATE_STORAGE_KEY = 'vermilion_vid';
 
@@ -26,7 +27,8 @@ export function getStoredAffiliateRef(): string | null {
 }
 
 /**
- * Helper to store affiliate VID for 30 days
+ * Helper to store affiliate VID for 30 days.
+ * Solo debe llamarse después de que el visitante acepte las cookies (ver /cookies).
  */
 export function setStoredAffiliateRef(ref: string) {
   if (typeof window === 'undefined' || !ref) return;
@@ -50,24 +52,34 @@ export function isBookingCode(val: string): boolean {
  * Global component that captures ?vid= (Vermilion ID) in the URL,
  * saves it to storage (localStorage + 30-day cookie), and shows a VIP discount notice.
  * Also supports legacy ?ref= and ?affiliate= for backwards compatibility.
+ * Sin aceptación de cookies no guarda nada ni muestra el aviso.
  */
 export function AffiliateTracker() {
   const searchParams = useSearchParams();
   const locale = useLocale();
-  const isEs = locale === 'es';
   const [activeRef, setActiveRef] = useState<string | null>(null);
   const [bannerVisible, setBannerVisible] = useState(false);
+  // Cambia cuando el visitante elige: si acepta en esta visita, se guarda el referido de la URL.
+  const [consentRevision, setConsentRevision] = useState(0);
 
   useEffect(() => {
+    const onConsentChanged = () => setConsentRevision((n) => n + 1);
+    window.addEventListener('vr-consent-changed', onConsentChanged);
+    return () => window.removeEventListener('vr-consent-changed', onConsentChanged);
+  }, []);
+
+  useEffect(() => {
+    if (!hasAcceptedConsent()) return;
+
     // 1. Check URL params — vid= is the canonical param, affiliate/code are fallbacks
     const explicitAffiliate = searchParams.get('vid') || searchParams.get('affiliate') || searchParams.get('code') || searchParams.get('affiliateCode');
     const refParam = searchParams.get('ref');
-    
+
     let candidateRef = explicitAffiliate;
     if (!candidateRef && refParam && !isBookingCode(refParam)) {
       candidateRef = refParam;
     }
-    
+
     // Ignore internal order/booking reference codes like VR-... or 1.1-2026-0001
     if (candidateRef && !isBookingCode(candidateRef)) {
       const clean = candidateRef.toLowerCase().trim();
@@ -88,8 +100,7 @@ export function AffiliateTracker() {
         document.cookie = `${AFFILIATE_STORAGE_KEY}=; path=/; max-age=0`;
       } catch (e) {}
     }
-  }, [searchParams]);
-
+  }, [searchParams, consentRevision]);
 
   // Auto-dismiss banner after 6 seconds
   useEffect(() => {

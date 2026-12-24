@@ -244,7 +244,8 @@
     "sendMessage": "メッセージを送信",
     "openMenu": "旅行アシスタントを開く",
     "voiceStart": "音声で入力",
-    "voiceStop": "音声入力を停止"
+    "voiceStop": "音声入力を停止",
+    "aiDisclosure": "AIアシスタント：回答は自動生成され、誤りを含む場合があります。予約と最終的な料金は、WhatsAppで当社チームにご確認ください。"
   },
   "adminNav": {
     "tiktok": "TikTok"
@@ -553,14 +554,39 @@
     "colVisitor": "匿名ID",
     "networkError": "サーバーに接続できませんでした。"
   },
-  "privacyCookies": {
-    "title": "8. TikTok・Facebook のリンクと追跡 Cookie",
-    "intro": "TikTok または Facebook のリンクから WhatsApp に移動した場合、キャンペーンの効果を測るために訪問の経路を記録することがあります。訪問者データは、以下の範囲で同意をいただいた場合にのみ保存します。",
-    "item1": "選択 Cookie：任意 Cookie を許可したか拒否したかを 180 日間保存します。",
-    "item2": "訪問者 Cookie（ランダムな匿名識別子、HttpOnly、SameSite=Lax）：90 日後に失効します。同意いただいた場合にのみ作成されます。",
-    "item3": "同意をいただいた場合にのみ記録するデータ：チャネル、動画、キャンペーン、ページ、言語、国（2 文字のコード）、日時、匿名識別子。電話番号、氏名、メールアドレス、IP アドレスの全体は保存しません。IP アドレスは国の判定にのみ使用し、その後破棄します。",
-    "item4": "拒否された場合、またはブラウザが Global Privacy Control を送信している場合、識別子は一切保存しません。クリックは、チャネルごと・日ごとの匿名カウンターに加算されるだけで、Cookie は使用しません。",
-    "regions": "お住まいの国・地域により、追跡を有効にする前に同意をお願いします（欧州連合、英国、スイス、ノルウェー、アイスランド、リヒテンシュタイン）。それ以外の地域では、最初から拒否することができます。",
-    "rights": "フッターの「Cookie」リンクからいつでも選択を変更でき、第 7 項に従って権利を行使できます。"
+  "legalPage": {
+    "controllerTitle": "データ管理者",
+    "companyName": "会社名",
+    "taxId": "RUC（納税者番号）",
+    "ministry": "観光省への登録番号",
+    "headquarters": "エクアドル（本社）",
+    "branch": "スペイン（Coral Tour 事務所）",
+    "email": "メール",
+    "phone": "WhatsApp / 電話",
+    "manageCookies": "Cookie設定を管理",
+    "copyright": "© {year} Agencia de Viajes Vermilion Cia. Ltda. · RUC 1711992808001 · 全著作権所有"
+  },
+  "account": {
+    "title": "アンバサダーアカウントを削除",
+    "intro": "アクセス権と個人データを削除します。コミッションと支払いの記録は、アンバサダーコードのもとで個人データを除いて法定期間保管されます。残高と保留中の出金がない場合にのみ削除できます。",
+    "confirmLabel": "削除は取り消せず、このアカウントへのアクセスを失うことを理解しました。",
+    "button": "アカウントを削除",
+    "working": "アカウントを削除しています...",
+    "done": "アカウントを削除しました。トップページへ移動します。",
+    "error": "アカウントを削除できませんでした。数分後にもう一度お試しください。",
+    "balanceBlocked": "{amount} の残高があります。アカウントを削除する前に出金を申請してください。",
+    "withdrawalBlocked": "保留中の出金があります。処理が完了するまでお待ちください。",
+    "protectedBlocked": "このアカウントはここから削除できません。info@vermilionroutes.com までご連絡ください。"
+  },
+  "unsubscribe": {
+    "h1": "Vermilion Routesからのマーケティングメールを管理し、いつでも配信停止できます",
+    "confirmTitle": "配信停止を確定してください",
+    "confirmBody": "確定すると、このアドレスに届くVermilion Routesからのマーケティングメールは停止されます。ご予約に関するお知らせは引き続きお届けします。",
+    "confirmButton": "配信停止を確定する",
+    "errorTitle": "配信停止の登録ができませんでした",
+    "errorBody": "しばらくしてから再度お試しいただくか、info@vermilionroutes.com までご連絡ください。手動で配信リストから削除いたします。"
+  },
+  "a11y": {
+    "skipToContent": "本文へスキップ"
   }
 }

@@ -1,5 +1,9 @@
+import { createHmac } from 'node:crypto';
 import nodemailer from 'nodemailer';
 import jwt from 'jsonwebtoken';
+import { getLegalCopy } from '@/lib/legal';
+import { isSupportedLocale } from '@/lib/consent/constants';
+import { isEmailOptedOut, unsubscribeLinks } from '@/lib/emailOptOut';
 
 const SMTP_EMAIL = process.env.SMTP_EMAIL || 'info@vermilionroutes.com';
 const SMTP_PASSWORD = process.env.SMTP_PASSWORD || '';
@@ -20,13 +24,31 @@ const transporter = nodemailer.createTransport({
   },
 });
 
+// Secreto de firma de los enlaces de verificación (embajadores y boletín).
+// En producción no hay valor público por defecto. Sin JWT_SECRET se deriva de una
+// credencial que solo existe en el servidor, así los enlaces siguen funcionando.
+const DEV_ONLY_TOKEN_SECRET = 'vermilion-dev-only-token-secret';
+
+const getTokenSecret = (): string | null => {
+  if (process.env.JWT_SECRET) return process.env.JWT_SECRET;
+  const serverOnly = process.env.FIREBASE_SERVICE_ACCOUNT_JSON || process.env.STRIPE_SECRET_KEY;
+  if (serverOnly) return createHmac('sha256', serverOnly).update('vermilion-email-tokens').digest('hex');
+  return process.env.NODE_ENV === 'production' ? null : DEV_ONLY_TOKEN_SECRET;
+};
+
+const requireTokenSecret = (): string => {
+  const secret = getTokenSecret();
+  if (!secret) throw new Error('JWT_SECRET no está configurado en producción');
+  return secret;
+};
+
 export const generateVerificationToken = (email: string, cedula: string) => {
-  const secret = process.env.JWT_SECRET || 'vermilion_secret_key_2026';
-  return jwt.sign({ email, cedula }, secret, { expiresIn: '24h' });
+  return jwt.sign({ email, cedula }, requireTokenSecret(), { expiresIn: '24h' });
 };
 
 export const verifyToken = (token: string) => {
-  const secret = process.env.JWT_SECRET || 'vermilion_secret_key_2026';
+  const secret = getTokenSecret();
+  if (!secret) return null;
   try {
     return jwt.verify(token, secret) as { email: string; cedula: string };
   } catch (error) {
@@ -90,12 +112,12 @@ export const sendVerificationEmail = async (toEmail: string, name: string, token
 };
 
 export const generateNewsletterToken = (email: string, affiliateId: string | null) => {
-  const secret = process.env.JWT_SECRET || 'vermilion_secret_key_2026';
-  return jwt.sign({ email, affiliateId }, secret, { expiresIn: '48h' });
+  return jwt.sign({ email, affiliateId }, requireTokenSecret(), { expiresIn: '48h' });
 };
 
 export const verifyNewsletterToken = (token: string) => {
-  const secret = process.env.JWT_SECRET || 'vermilion_secret_key_2026';
+  const secret = getTokenSecret();
+  if (!secret) return null;
   try {
     return jwt.verify(token, secret) as { email: string; affiliateId: string | null };
   } catch (error) {
@@ -156,8 +178,19 @@ export const sendNewsletterVerificationEmail = async (toEmail: string, token: st
 };
 
 export const sendLeadMagnetEmail = async (toEmail: string, locale: string = 'es') => {
+  // Es un correo comercial: no se envía a quien pidió no recibirlos (lista de bajas, sin correo en claro).
+  if (await isEmailOptedOut(toEmail)) {
+    console.info('Guía no enviada: la dirección pidió no recibir correos comerciales.');
+    return false;
+  }
+
   const isEs = locale === 'es';
   const downloadUrl = 'https://www.vermilionroutes.com/guides/guia-ecuador-galapagos-2026.pdf';
+  const footerLocale = isSupportedLocale(locale) ? locale : 'en';
+  const footer = getLegalCopy(footerLocale).emailFooter;
+  const { pageUrl, oneClickUrl } = unsubscribeLinks(toEmail, footerLocale);
+  // Los textos de baja terminan en coma (o en "、"/"，" en japonés y chino): se cierra con el signo del idioma.
+  const footerEnd = /[、，]$/.test(footer.text) ? '。' : '.';
 
   const htmlTemplate = `
     <div style="font-family: 'Times New Roman', serif; max-width: 600px; margin: 0 auto; background-color: #042f2e; color: #ffffff; padding: 40px; border-radius: 12px; border: 1px solid #134e4a;">
@@ -194,6 +227,9 @@ export const sendLeadMagnetEmail = async (toEmail: string, locale: string = 'es'
       <p style="color: #5eead4; font-size: 11px; font-family: sans-serif; text-align: center; border-top: 1px solid #134e4a; padding-top: 20px; margin-top: 30px;">
         © 2026 Vermilion Routes. ${isEs ? 'Todos los derechos reservados.' : 'All rights reserved.'}
       </p>
+      <p style="color: #5eead4; font-size: 11px; font-family: sans-serif; text-align: center; margin-top: 12px;">
+        ${footer.text} <a href="${pageUrl}" style="color: #99f6e4;">${footer.link}</a>${footerEnd}
+      </p>
     </div>
   `;
 
@@ -209,6 +245,10 @@ export const sendLeadMagnetEmail = async (toEmail: string, locale: string = 'es'
       subject: isEs 
         ? '✨ Tu Guía Exclusiva de Viaje: Ecuador & Galápagos | Vermilion Routes' 
         : '✨ Your Exclusive Travel Guide: Ecuador & Galapagos | Vermilion Routes',
+      headers: {
+        'List-Unsubscribe': `<${oneClickUrl}>`,
+        'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+      },
       html: htmlTemplate,
     });
     return true;

@@ -3,7 +3,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { Review } from '@/types';
-import { mockReviews } from '@/data/mock';
 import { Compass, ShieldCheck, Heart, Quote, ChevronLeft, ChevronRight, Star, ExternalLink, CheckCircle } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { TRIPADVISOR_REVIEW_COUNT, TRIPADVISOR_URL } from '@/data/bookingTerms';
@@ -139,8 +138,11 @@ const EXPERIENCE_CARD_I18N: Record<string, { badge: string; title: string; descr
   zh: { badge: '100% 私人定制旅行', title: '非凡体验，卓越不凡', description: '我们为您打造独特、难忘且完全定制的厄瓜多尔与加拉帕戈斯探险之旅。作为当地直营运营商，我们将深厚的区域经验与始终如一的卓越服务相结合。', certified: '认证运营商', sustainable: '可持续影响' },
 };
 
+// Sin reseñas reales no se muestra ninguna: antes se pintaban reseñas de ejemplo.
+const NO_REVIEWS: Review[] = [];
+
 export function TripAdvisorReviews({
-  reviews = mockReviews,
+  reviews = NO_REVIEWS,
   title,
   subtitle,
   locale
@@ -195,6 +197,9 @@ export function TripAdvisorReviews({
     touchEndX.current = null;
     setIsHovered(false);
   };
+
+  // Sin reseñas reales no se renderiza nada (antes se mostraban reseñas de ejemplo).
+  if (total === 0) return null;
 
   return (
     <section className="w-full space-y-6">

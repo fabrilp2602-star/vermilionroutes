@@ -19,6 +19,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { getAffiliateByEmail, AffiliateAccount } from '@/lib/affiliates';
+import { DeleteAccountSection } from '@/components/affiliates/DeleteAccountSection';
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -348,6 +349,8 @@ export default function ProfilePage() {
         </button>
 
       </form>
+
+      {affiliate && <DeleteAccountSection />}
 
     </div>
   );

@@ -67,3 +67,7 @@ brag-output-*/
 scripts/tiktok/grabacion/
 followup_drafts/
 __pycache__/
+
+# Documentación legal interna (no versionar)
+docs/legal/
+docs/marketing/piezas/

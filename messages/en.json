@@ -244,7 +244,8 @@
     "sendMessage": "Send message",
     "openMenu": "Open travel assistant",
     "voiceStart": "Dictate by voice",
-    "voiceStop": "Stop dictation"
+    "voiceStop": "Stop dictation",
+    "aiDisclosure": "AI assistant: replies are automated and may contain errors. Confirm bookings and final prices with our team on WhatsApp."
   },
   "adminNav": {
     "tiktok": "TikTok"
@@ -553,14 +554,39 @@
     "colVisitor": "Anonymous ID",
     "networkError": "Could not connect to the server."
   },
-  "privacyCookies": {
-    "title": "8. TikTok and Facebook links and tracking cookies",
-    "intro": "When you reach WhatsApp from a TikTok or Facebook link, we may record where the visit came from to measure campaigns. We only store visitor data with your consent, within this scope:",
-    "item1": "Choice cookie: stores whether you accepted or rejected optional cookies for 180 days.",
-    "item2": "Visitor cookie (random anonymous identifier, HttpOnly, SameSite=Lax): expires after 90 days. It is only created if you accept.",
-    "item3": "Data recorded only with consent: channel, video, campaign, page, language, country (2-letter code), date and time, and the anonymous identifier. We do not store phone number, name, email or the full IP address: the IP is only used to derive the country and is then discarded.",
-    "item4": "If you reject, or your browser sends Global Privacy Control, no identifier is stored: the click is only added to an anonymous daily counter per channel, without cookies.",
-    "regions": "Depending on your country, consent is requested before tracking is enabled (European Union, United Kingdom, Switzerland, Norway, Iceland and Liechtenstein). Elsewhere you can reject tracking from the first moment.",
-    "rights": "You can change your choice at any time with the “Cookies” link in the footer and exercise your rights as described in section 7."
+  "legalPage": {
+    "controllerTitle": "Data controller",
+    "companyName": "Company name",
+    "taxId": "Tax ID (RUC)",
+    "ministry": "Tourism Ministry registration",
+    "headquarters": "Ecuador (head office)",
+    "branch": "Spain (Coral Tour office)",
+    "email": "Email",
+    "phone": "WhatsApp / phone",
+    "manageCookies": "Manage cookie preferences",
+    "copyright": "© {year} Agencia de Viajes Vermilion Cia. Ltda. · RUC 1711992808001 · All rights reserved."
+  },
+  "account": {
+    "title": "Delete my ambassador account",
+    "intro": "This removes your access and your personal data. Commissions and payments are kept without personal data, under your ambassador code, for the legal retention periods. You can only delete the account with no balance and no pending withdrawals.",
+    "confirmLabel": "I understand that deletion cannot be undone and that I will lose access to this account.",
+    "button": "Delete my account",
+    "working": "Deleting your account...",
+    "done": "Your account has been deleted. Redirecting you to the home page.",
+    "error": "We could not delete your account. Please try again in a few minutes.",
+    "balanceBlocked": "You have {amount} balance. Request the withdrawal before deleting the account.",
+    "withdrawalBlocked": "You have a pending withdrawal. Wait until it is processed before deleting the account.",
+    "protectedBlocked": "This account cannot be deleted from here. Write to info@vermilionroutes.com."
+  },
+  "unsubscribe": {
+    "h1": "Manage the marketing emails from Vermilion Routes",
+    "confirmTitle": "Confirm that you want to unsubscribe",
+    "confirmBody": "Once you confirm, you will stop receiving marketing emails from Vermilion Routes at this address. Messages about your bookings will still reach you.",
+    "confirmButton": "Confirm unsubscribe",
+    "errorTitle": "We could not record your unsubscribe request",
+    "errorBody": "Please try again later or write to info@vermilionroutes.com and we will remove you from our lists manually."
+  },
+  "a11y": {
+    "skipToContent": "Skip to content"
   }
 }

@@ -41,14 +41,14 @@ export function ConciergeWidget() {
   // En móvil, donde hay barra inferior tipo app, Pyro se abre desde ella y el botón flotante se oculta.
   const withTabBar = showsMobileTabBar(usePathname());
   const GREETINGS_BY_LOCALE: Record<string, string> = {
-    es: '¡Hola! Soy **Pyro**, tu Especialista de Viajes en Vermilion Routes.\n\nEstoy aquí para ayudarte a diseñar y personalizar tu viaje por **Ecuador Continental y las Islas Galápagos**.\n\n¿En qué destino o fechas te gustaría comenzar a planificar?',
-    en: 'Hello! I am **Pyro**, Lead Travel Specialist at Vermilion Routes.\n\nI am here to assist you in designing and customizing your journey across **Mainland Ecuador and the Galápagos Islands**.\n\nWhat destinations or travel dates do you have in mind to get started?',
-    fr: 'Bonjour ! Je suis **Pyro**, votre conseiller de voyage chez Vermilion Routes.\n\nJe suis là pour vous aider à concevoir votre voyage sur mesure en **Équateur Continental et aux Îles Galápagos**.\n\nQuelle destination ou quelles dates avez-vous en tête pour commencer ?',
-    de: 'Guten Tag! Ich bin **Pyro**, Ihr persönlicher Reiseberater bei Vermilion Routes.\n\nIch helfe Ihnen gerne bei der Planung Ihrer maßgeschneiderten Traumreise durch **Festland-Ecuador und die Galapagos-Inseln**.\n\nWelche Reiseziele oder Reisedaten haben Sie im Sinn?',
-    it: 'Buongiorno! Sono **Pyro**, il tuo Concierge e consulente di viaggio per Vermilion Routes.\n\nSono a tua disposizione per creare il tuo viaggio su misura tra l\'**Ecuador Continentale e le Isole Galapagos**.\n\nQuale destinazione o date hai in mente per iniziare?',
-    pt: 'Olá! Sou **Pyro**, seu Concierge e consultor de viagens na Vermilion Routes.\n\nEstou aqui para ajudar você a planejar sua viagem personalizada pelo **Equador Continental e Ilhas Galápagos**.\n\nQuais destinos ou datas você tem em mente para começar?',
-    ja: 'こんにちは！Vermilion Routesの専任コンシェルジュ、**Pyro（パイロ）**です。\n\n**エクアドル本土およびガラパゴス諸岛**へのオーダーメイドの贅沢な旅のプランニングをお手伝いいたします。\n\nご希望の目的地やご旅行の時期など、お気軽にお聞かせください。',
-    zh: '您好！我是 Vermilion Routes 的专属旅行礼宾顾问 **Pyro**。\n\n我将竭诚为您定制**厄瓜多尔大陆与加拉帕戈斯群岛**的专属探索之旅。\n\n请问您心仪的目的地或预计出发日期是什么时候？',
+    es: '¡Hola! ¿Cómo estás? 👋 Soy **Pyro**, el asistente virtual (soy un bot) de Vermilion Routes.\n\nPregúntame lo que quieras sobre Ecuador y Galápagos. Y si prefieres hablar con una persona o agendar una llamada, dímelo y te paso enseguida.',
+    en: 'Hi there, how are you? 👋 I am **Pyro**, the virtual assistant (a bot) at Vermilion Routes.\n\nAsk me anything about Ecuador and Galápagos. If you would rather talk to a person or book a call, just say so and I will connect you right away.',
+    fr: 'Bonjour, comment allez-vous ? 👋 Je suis **Pyro**, l’assistant virtuel (un bot) de Vermilion Routes.\n\nPosez-moi vos questions sur l’Équateur et les Galápagos. Si vous préférez parler à une personne ou prévoir un appel, dites-le-moi et je vous mets en relation.',
+    de: 'Hallo, wie geht es Ihnen? 👋 Ich bin **Pyro**, der virtuelle Assistent (ein Bot) von Vermilion Routes.\n\nFragen Sie mich alles über Ecuador und Galápagos. Wenn Sie lieber mit einem Menschen sprechen oder einen Anruf vereinbaren möchten, sagen Sie es einfach.',
+    it: 'Ciao, come stai? 👋 Sono **Pyro**, l’assistente virtuale (un bot) di Vermilion Routes.\n\nChiedimi ciò che vuoi su Ecuador e Galápagos. Se preferisci parlare con una persona o fissare una chiamata, dimmelo e ti metto in contatto.',
+    pt: 'Olá, tudo bem? 👋 Sou **Pyro**, o assistente virtual (um bot) da Vermilion Routes.\n\nPergunte o que quiser sobre o Equador e Galápagos. Se preferir falar com uma pessoa ou agendar uma ligação, é só dizer.',
+    ja: 'こんにちは、お元気ですか？👋 Vermilion Routesのバーチャルアシスタント（ボット）の**Pyro**です。\n\nエクアドルとガラパゴスについて何でもお聞きください。担当者との会話や電話のご予約をご希望の場合は、すぐにおつなぎします。',
+    zh: '您好，最近好吗？👋 我是 Vermilion Routes 的虚拟助手（机器人）**Pyro**。\n\n关于厄瓜多尔和加拉帕戈斯，欢迎随时提问。如果您想与真人沟通或预约通话，请告诉我，我马上为您转接。',
   };
 
   const TOUR_INQUIRY_BY_LOCALE: Record<string, (title: string) => string> = {
@@ -607,6 +607,7 @@ export function ConciergeWidget() {
           </div>
 
           {/* CHAT INPUT FORM */}
+          <p className="px-4 pt-2 text-[10px] leading-snug text-zinc-400">{t('concierge.aiDisclosure')}</p>
           <form
             onSubmit={(e) => {
               e.preventDefault();

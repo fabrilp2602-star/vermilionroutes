@@ -57,11 +57,7 @@ const CONTENT: Record<string, {
         icon: 'calendar',
         title: '1. Cancellations by the Traveler',
         items: [
-          'More than 60 days before departure: Full refund minus a $50 USD administrative fee per person.',
-          '59 to 30 days before departure: 70% refund of the total amount paid.',
-          '29 to 15 days before departure: 50% refund of the total amount paid.',
-          '14 to 8 days before departure: 25% refund of the total amount paid.',
-          '7 days or less before departure, or no-show: No refund.',
+          'Refund: 100% of the amount paid, minus the card processing fees charged by the payment gateway or bank.',
           'All cancellation requests must be submitted in writing via email to info@vermilionroutes.com.',
         ],
       },
@@ -71,7 +67,7 @@ const CONTENT: Record<string, {
         items: [
           'Approved refunds will be processed within 15 to 30 business days from the date the cancellation is confirmed.',
           'Refunds will be issued to the same payment method used for the original booking (PayPal, credit card, or bank transfer).',
-          'Any bank fees, currency conversion differences, or third-party transaction charges incurred during the refund process are the responsibility of the traveler.',
+          'Card processing fees are the only deduction. They are itemized in your refund confirmation.',
         ],
       },
       {
@@ -122,11 +118,7 @@ const CONTENT: Record<string, {
         icon: 'calendar',
         title: '1. Cancelaciones por parte del Viajero',
         items: [
-          'Más de 60 días antes de la salida: Reembolso completo menos una tarifa administrativa de $50 USD por persona.',
-          'De 59 a 30 días antes de la salida: Reembolso del 70% del monto total pagado.',
-          'De 29 a 15 días antes de la salida: Reembolso del 50% del monto total pagado.',
-          'De 14 a 8 días antes de la salida: Reembolso del 25% del monto total pagado.',
-          '7 días o menos antes de la salida, o no-show: Sin reembolso.',
+          'Reembolso: 100% del monto pagado, menos los gastos de tarjeta que cobra la pasarela de pago o el banco.',
           'Todas las solicitudes de cancelación deben enviarse por escrito al correo info@vermilionroutes.com.',
         ],
       },
@@ -136,7 +128,7 @@ const CONTENT: Record<string, {
         items: [
           'Los reembolsos aprobados serán procesados dentro de 15 a 30 días hábiles desde la fecha en que se confirme la cancelación.',
           'Los reembolsos se emitirán al mismo método de pago utilizado para la reserva original (PayPal, tarjeta de crédito o transferencia bancaria).',
-          'Cualquier comisión bancaria, diferencia cambiaria o cargo de terceros generado durante el proceso de reembolso será responsabilidad del viajero.',
+          'Los gastos de tarjeta son el único descuento. Se detallan en tu confirmación de reembolso.',
         ],
       },
       {
@@ -183,8 +175,8 @@ const CONTENT: Record<string, {
     intro: 'Les politiques d\'annulation et de remboursement suivantes s\'appliquent à toutes les réservations effectuées via Vermilion Routes (Agencia de Viajes Vermilion Cia. Ltda.). En finalisant une réservation, le voyageur accepte ces conditions dans leur intégralité.',
     effectiveDate: 'En vigueur depuis le 1er janvier 2026',
     sections: [
-      { icon: 'calendar', title: '1. Annulations par le Voyageur', items: ['Plus de 60 jours avant le départ : Remboursement intégral moins des frais administratifs de 50 $ USD par personne.', 'De 59 à 30 jours avant le départ : Remboursement de 70 % du montant total payé.', 'De 29 à 15 jours avant le départ : Remboursement de 50 % du montant total payé.', 'De 14 à 8 jours avant le départ : Remboursement de 25 % du montant total payé.', '7 jours ou moins avant le départ, ou non-présentation : Aucun remboursement.', 'Toutes les demandes d\'annulation doivent être soumises par écrit à info@vermilionroutes.com.'] },
-      { icon: 'clock', title: '2. Traitement des Remboursements', items: ['Les remboursements approuvés seront traités dans un délai de 15 à 30 jours ouvrables.', 'Les remboursements seront effectués via le même mode de paiement utilisé pour la réservation.', 'Les frais bancaires ou de conversion sont à la charge du voyageur.'] },
+      { icon: 'calendar', title: '1. Annulations par le Voyageur', items: ['Remboursement : 100 % du montant payé, moins les frais de carte facturés par la passerelle de paiement ou la banque.','Toutes les demandes d\'annulation doivent être soumises par écrit à info@vermilionroutes.com.'] },
+      { icon: 'clock', title: '2. Traitement des Remboursements', items: ['Les remboursements approuvés seront traités dans un délai de 15 à 30 jours ouvrables.', 'Les remboursements seront effectués via le même mode de paiement utilisé pour la réservation.', 'Les frais de carte sont la seule déduction. Ils sont détaillés dans votre confirmation de remboursement.'] },
       { icon: 'percent', title: '3. Acomptes de Réservation', items: ['Un acompte minimum de 30 % du prix total est requis pour confirmer toute réservation.', 'Le solde restant doit être réglé au plus tard 30 jours avant le départ.', 'Le non-paiement dans les délais peut entraîner l\'annulation automatique sans remboursement de l\'acompte.'] },
       { icon: 'alert', title: '4. Modifications et Changements de Date', items: ['Les modifications demandées plus de 30 jours avant le départ peuvent être traitées sans frais supplémentaires, sous réserve de disponibilité.', 'Les modifications dans les 30 jours peuvent entraîner des frais allant jusqu\'à 15 % du total.', 'Les modifications ne sont pas garanties et dépendent de la disponibilité.'] },
       { icon: 'shield', title: '5. Annulations par Vermilion Routes', items: ['En cas de force majeure, les voyageurs se verront proposer un remboursement intégral ou une reprogrammation sans frais.', 'Vermilion Routes n\'est pas responsable des frais supplémentaires engagés par le voyageur.'] },
@@ -199,8 +191,8 @@ const CONTENT: Record<string, {
     intro: 'Die folgenden Stornierungs- und Rückerstattungsrichtlinien gelten für alle über Vermilion Routes getätigten Buchungen. Mit Abschluss einer Reservierung akzeptiert der Reisende diese Bedingungen vollständig.',
     effectiveDate: 'Gültig ab 1. Januar 2026',
     sections: [
-      { icon: 'calendar', title: '1. Stornierung durch den Reisenden', items: ['Mehr als 60 Tage vor Abreise: Vollständige Rückerstattung abzüglich 50 $ USD Verwaltungsgebühr pro Person.', '59 bis 30 Tage vor Abreise: 70 % Rückerstattung.', '29 bis 15 Tage vor Abreise: 50 % Rückerstattung.', '14 bis 8 Tage vor Abreise: 25 % Rückerstattung.', '7 Tage oder weniger vor Abreise oder Nichterscheinen: Keine Rückerstattung.', 'Stornierungsanträge müssen schriftlich an info@vermilionroutes.com gesendet werden.'] },
-      { icon: 'clock', title: '2. Rückerstattungsverarbeitung', items: ['Genehmigte Rückerstattungen werden innerhalb von 15 bis 30 Werktagen bearbeitet.', 'Die Rückerstattung erfolgt über die ursprüngliche Zahlungsmethode.', 'Bankgebühren oder Währungsumrechnungsdifferenzen gehen zu Lasten des Reisenden.'] },
+      { icon: 'calendar', title: '1. Stornierung durch den Reisenden', items: ['Erstattung: 100 % des gezahlten Betrags abzüglich der Kartengebühren des Zahlungsanbieters oder der Bank.','Stornierungsanträge müssen schriftlich an info@vermilionroutes.com gesendet werden.'] },
+      { icon: 'clock', title: '2. Rückerstattungsverarbeitung', items: ['Genehmigte Rückerstattungen werden innerhalb von 15 bis 30 Werktagen bearbeitet.', 'Die Rückerstattung erfolgt über die ursprüngliche Zahlungsmethode.', 'Kartengebühren sind der einzige Abzug. Sie werden in Ihrer Erstattungsbestätigung aufgeführt.'] },
       { icon: 'percent', title: '3. Reservierungsanzahlung', items: ['Eine Mindestanzahlung von 30 % des Gesamtpreises ist zur Buchungsbestätigung erforderlich.', 'Der Restbetrag ist spätestens 30 Tage vor Abreise fällig.', 'Nichtzahlung kann zur automatischen Stornierung ohne Erstattung der Anzahlung führen.'] },
       { icon: 'alert', title: '4. Änderungen und Terminverschiebungen', items: ['Änderungen mehr als 30 Tage vor Abreise können kostenlos vorgenommen werden, vorbehaltlich Verfügbarkeit.', 'Änderungen innerhalb von 30 Tagen können Gebühren von bis zu 15 % verursachen.', 'Änderungen sind nicht garantiert und von der Verfügbarkeit abhängig.'] },
       { icon: 'shield', title: '5. Stornierung durch Vermilion Routes', items: ['Bei höherer Gewalt wird eine vollständige Rückerstattung oder kostenlose Umbuchung angeboten.', 'Vermilion Routes haftet nicht für zusätzliche Kosten des Reisenden.'] },
@@ -215,8 +207,8 @@ const CONTENT: Record<string, {
     intro: 'Le seguenti politiche di cancellazione e rimborso si applicano a tutte le prenotazioni effettuate tramite Vermilion Routes. Completando una prenotazione, il viaggiatore accetta integralmente queste condizioni.',
     effectiveDate: 'In vigore dal 1° gennaio 2026',
     sections: [
-      { icon: 'calendar', title: '1. Cancellazioni da parte del Viaggiatore', items: ['Oltre 60 giorni prima della partenza: Rimborso completo meno $50 USD di spese amministrative per persona.', 'Da 59 a 30 giorni: Rimborso del 70%.', 'Da 29 a 15 giorni: Rimborso del 50%.', 'Da 14 a 8 giorni: Rimborso del 25%.', '7 giorni o meno, o mancata presentazione: Nessun rimborso.', 'Le richieste devono essere inviate per iscritto a info@vermilionroutes.com.'] },
-      { icon: 'clock', title: '2. Elaborazione dei Rimborsi', items: ['I rimborsi approvati saranno elaborati entro 15-30 giorni lavorativi.', 'Il rimborso sarà effettuato con lo stesso metodo di pagamento originale.', 'Le commissioni bancarie sono a carico del viaggiatore.'] },
+      { icon: 'calendar', title: '1. Cancellazioni da parte del Viaggiatore', items: ['Rimborso: 100% dell’importo pagato, meno le commissioni di carta addebitate dal gateway di pagamento o dalla banca.','Le richieste devono essere inviate per iscritto a info@vermilionroutes.com.'] },
+      { icon: 'clock', title: '2. Elaborazione dei Rimborsi', items: ['I rimborsi approvati saranno elaborati entro 15-30 giorni lavorativi.', 'Il rimborso sarà effettuato con lo stesso metodo di pagamento originale.', 'Le commissioni di carta sono l’unica trattenuta. Sono indicate nella conferma del rimborso.'] },
       { icon: 'percent', title: '3. Depositi di Prenotazione', items: ['È richiesto un deposito minimo del 30% per confermare la prenotazione.', 'Il saldo deve essere pagato almeno 30 giorni prima della partenza.', 'Il mancato pagamento può comportare la cancellazione automatica senza rimborso del deposito.'] },
       { icon: 'alert', title: '4. Modifiche e Cambi di Data', items: ['Le modifiche richieste con oltre 30 giorni di anticipo possono essere gestite senza costi aggiuntivi.', 'Le modifiche entro 30 giorni possono comportare costi fino al 15%.', 'Le modifiche non sono garantite e dipendono dalla disponibilità.'] },
       { icon: 'shield', title: '5. Cancellazioni da parte di Vermilion Routes', items: ['In caso di forza maggiore, sarà offerto un rimborso completo o la riprogrammazione gratuita.', 'Vermilion Routes non è responsabile per spese aggiuntive del viaggiatore.'] },
@@ -231,8 +223,8 @@ const CONTENT: Record<string, {
     intro: 'As seguintes políticas de cancelamento e reembolso aplicam-se a todas as reservas feitas através da Vermilion Routes. Ao concluir uma reserva, o viajante aceita estas condições na íntegra.',
     effectiveDate: 'Em vigor desde 1 de janeiro de 2026',
     sections: [
-      { icon: 'calendar', title: '1. Cancelamentos pelo Viajante', items: ['Mais de 60 dias antes da partida: Reembolso integral menos $50 USD de taxa administrativa por pessoa.', '59 a 30 dias: Reembolso de 70%.', '29 a 15 dias: Reembolso de 50%.', '14 a 8 dias: Reembolso de 25%.', '7 dias ou menos, ou não comparecimento: Sem reembolso.', 'Os pedidos devem ser enviados por escrito para info@vermilionroutes.com.'] },
-      { icon: 'clock', title: '2. Processamento de Reembolsos', items: ['Reembolsos aprovados serão processados em 15 a 30 dias úteis.', 'O reembolso será feito pelo mesmo método de pagamento original.', 'Taxas bancárias ou de conversão são de responsabilidade do viajante.'] },
+      { icon: 'calendar', title: '1. Cancelamentos pelo Viajante', items: ['Reembolso: 100% do valor pago, menos as taxas de cartão cobradas pelo gateway de pagamento ou pelo banco.','Os pedidos devem ser enviados por escrito para info@vermilionroutes.com.'] },
+      { icon: 'clock', title: '2. Processamento de Reembolsos', items: ['Reembolsos aprovados serão processados em 15 a 30 dias úteis.', 'O reembolso será feito pelo mesmo método de pagamento original.', 'As taxas de cartão são o único desconto. Constam na confirmação do reembolso.'] },
       { icon: 'percent', title: '3. Depósitos de Reserva', items: ['É necessário um depósito mínimo de 30% para confirmar a reserva.', 'O saldo deve ser pago até 30 dias antes da partida.', 'A falta de pagamento pode resultar em cancelamento automático sem reembolso do depósito.'] },
       { icon: 'alert', title: '4. Modificações e Alterações de Data', items: ['Alterações solicitadas com mais de 30 dias de antecedência podem ser atendidas sem custo adicional.', 'Alterações dentro de 30 dias podem gerar taxas de até 15%.', 'Modificações não são garantidas e dependem de disponibilidade.'] },
       { icon: 'shield', title: '5. Cancelamentos pela Vermilion Routes', items: ['Em caso de força maior, será oferecido reembolso total ou reagendamento gratuito.', 'A Vermilion Routes não é responsável por despesas adicionais do viajante.'] },
@@ -247,8 +239,8 @@ const CONTENT: Record<string, {
     intro: '以下のキャンセルおよび返金ポリシーは、Vermilion Routes（Agencia de Viajes Vermilion Cia. Ltda.）を通じて行われたすべての予約に適用されます。予約を完了することにより、旅行者はこれらの条件に完全に同意したものとみなされます。',
     effectiveDate: '2026年1月1日より有効',
     sections: [
-      { icon: 'calendar', title: '1. 旅行者によるキャンセル', items: ['出発60日以上前：1人あたり50ドルの事務手数料を差し引いた全額返金。', '出発59〜30日前：支払総額の70%を返金。', '出発29〜15日前：支払総額の50%を返金。', '出発14〜8日前：支払総額の25%を返金。', '出発7日以内またはノーショー：返金なし。', 'すべてのキャンセルリクエストはinfo@vermilionroutes.comまで書面でお送りください。'] },
-      { icon: 'clock', title: '2. 返金処理', items: ['承認された返金は15〜30営業日以内に処理されます。', '返金は元の支払い方法で行われます。', '銀行手数料や為替差額は旅行者の負担となります。'] },
+      { icon: 'calendar', title: '1. 旅行者によるキャンセル', items: ['返金：お支払い額の100%から、決済代行会社または銀行が請求するカード手数料を差し引いた金額。','すべてのキャンセルリクエストはinfo@vermilionroutes.comまで書面でお送りください。'] },
+      { icon: 'clock', title: '2. 返金処理', items: ['承認された返金は15〜30営業日以内に処理されます。', '返金は元の支払い方法で行われます。', 'カード手数料のみ差し引きます。返金確認書に明記します。'] },
       { icon: 'percent', title: '3. 予約デポジット', items: ['予約確定には、ツアー総額の30%以上のデポジットが必要です。', '残額は出発30日前までにお支払いください。', '期限内にお支払いがない場合、デポジット返金なしで自動キャンセルとなる場合があります。'] },
       { icon: 'alert', title: '4. 変更・日程変更', items: ['出発30日以上前のリクエストは追加料金なしで対応可能です（空き状況による）。', '30日以内の変更には最大15%の変更手数料が発生する場合があります。', '変更は保証されず、空き状況に依存します。'] },
       { icon: 'shield', title: '5. Vermilion Routesによるキャンセル', items: ['不可抗力の場合、全額返金または無料での日程変更をご提案します。', 'Vermilion Routesは旅行者の追加費用について責任を負いません。'] },
@@ -263,8 +255,8 @@ const CONTENT: Record<string, {
     intro: '以下取消和退款政策适用于通过Vermilion Routes（Agencia de Viajes Vermilion Cia. Ltda.）进行的所有预订。完成预订即表示旅行者完全接受这些条款。',
     effectiveDate: '自2026年1月1日起生效',
     sections: [
-      { icon: 'calendar', title: '1. 旅行者取消', items: ['出发前60天以上：全额退款，扣除每人50美元行政费用。', '出发前59至30天：退还已付总额的70%。', '出发前29至15天：退还已付总额的50%。', '出发前14至8天：退还已付总额的25%。', '出发前7天内或未到场：不予退款。', '所有取消请求必须以书面形式发送至info@vermilionroutes.com。'] },
-      { icon: 'clock', title: '2. 退款处理', items: ['批准的退款将在15至30个工作日内处理。', '退款将通过原始付款方式退还。', '银行手续费或汇率差额由旅行者承担。'] },
+      { icon: 'calendar', title: '1. 旅行者取消', items: ['退款：已付金额的100%，扣除支付网关或银行收取的刷卡手续费。','所有取消请求必须以书面形式发送至info@vermilionroutes.com。'] },
+      { icon: 'clock', title: '2. 退款处理', items: ['批准的退款将在15至30个工作日内处理。', '退款将通过原始付款方式退还。', '仅扣除刷卡手续费，并在退款确认中列明。'] },
       { icon: 'percent', title: '3. 预订定金', items: ['确认预订需支付不低于旅游总价30%的定金。', '余款须在出发前30天内支付。', '未按时支付可能导致预订自动取消且定金不予退还。'] },
       { icon: 'alert', title: '4. 修改与日期变更', items: ['出发前30天以上的修改请求可免费处理（视可用性而定）。', '30天内的修改可能产生最高15%的修改费用。', '修改不保证成功，取决于酒店、航班和服务的可用性。'] },
       { icon: 'shield', title: '5. Vermilion Routes取消', items: ['因不可抗力取消时，将提供全额退款或免费改期。', 'Vermilion Routes不对旅行者的额外费用承担责任。'] },
@@ -306,7 +298,7 @@ export default async function CancellationPolicyPage({ params }: { params: Promi
           <p className="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-3xl">
             {c.intro}
           </p>
-          <p className="text-xs text-zinc-500 uppercase tracking-wider font-semibold">{c.effectiveDate}</p>
+          <p className="text-xs text-zinc-400 uppercase tracking-wider font-semibold">{c.effectiveDate}</p>
         </div>
 
         <div className="bg-zinc-900/80 border border-emerald-900/50 rounded-3xl p-6 sm:p-8 space-y-4 backdrop-blur-sm shadow-xl">
@@ -368,7 +360,7 @@ export default async function CancellationPolicyPage({ params }: { params: Promi
 
         <RelatedPagesNav locale={locale} group="legal" current="cancellation" tone="dark" />
 
-        <p className="text-center text-xs text-zinc-600 pt-4">
+        <p className="text-center text-xs text-zinc-400 pt-4">
           © {new Date().getFullYear()} Vermilion Routes — Agencia de Viajes Vermilion Cia. Ltda. • RUC: 1711992808001
         </p>
       </div>

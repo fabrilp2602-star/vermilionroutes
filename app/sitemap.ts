@@ -8,7 +8,7 @@ const BASE_URL = 'https://www.vermilionroutes.com';
 const LOCALES = ['en', 'es', 'fr', 'de', 'zh', 'it', 'pt', 'ja'];
 
 const LAST_CATALOG_UPDATE = new Date('2026-09-11T00:00:00.000Z');
-const LAST_LEGAL_UPDATE = new Date('2026-08-15T00:00:00.000Z');
+const LAST_LEGAL_UPDATE = new Date('2026-12-21T00:00:00.000Z');
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
@@ -31,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/manifiesto',
     '/privacy-policy',
     '/terms',
+    '/cookies',
   ];
   const sitemapEntries: MetadataRoute.Sitemap = [];
 
@@ -48,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const locale of LOCALES) {
       const isHome = page === '';
       const isCatalogOrBlog = page === '/tours' || page === '/blog';
-      const isLegal = page === '/privacy-policy' || page === '/terms';
+      const isLegal = page === '/privacy-policy' || page === '/terms' || page === '/cookies';
 
       sitemapEntries.push({
         url: `${BASE_URL}/${locale}${page}`,

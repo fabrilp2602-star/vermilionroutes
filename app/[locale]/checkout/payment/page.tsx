@@ -101,24 +101,24 @@ const CHECKOUT_I18N: Record<string, Record<string, string>> = {
     zh: '支付前须知：请确认您行程的每一处细节均已得到周密安排。我们的礼宾团队随时待命为您解答任何疑问。您可通过当前预订锁定当期特惠价格，我们承诺为您带来100%符合乃至超越预期的卓越体验。',
   },
   prePaymentMedicalGuaranteeTitle: {
-    en: 'Medical Guarantee & Refund Flexibility',
-    es: 'Garantía Médica y Flexibilidad de Retorno',
-    fr: 'Garantie Médicale et Flexibilité de Remboursement',
-    de: 'Medizinische Garantie & Rückerstattungs-Flexibilität',
-    it: 'Garanzia Medica e Flessibilità di Rimborso',
-    pt: 'Garantia Médica e Flexibilidade de Reembolso',
-    ja: '医療保証および柔軟な返金規定',
-    zh: '医疗特殊保障与透明退款机制',
+    en: 'Cancellation & Refunds',
+    es: 'Cancelaciones y Reembolsos',
+    fr: 'Annulations et Remboursements',
+    de: 'Stornierung und Erstattung',
+    it: 'Cancellazioni e Rimborsi',
+    pt: 'Cancelamentos e Reembolsos',
+    ja: 'キャンセル・返金',
+    zh: '取消与退款',
   },
   prePaymentMedicalGuarantee: {
-    en: 'Medical Guarantee and Flexibility: In the event of illness or a verifiable medical emergency, your funds are returned pursuant to our protection policies: 100% of the paid amount is refunded, excluding only non-refundable gateway fees withheld by the credit card processor (and if the processor waives commission, 100% is returned in full). All managed with absolute transparency through your card or PayPal.',
-    es: 'Garantía Médica y Flexibilidad: Si te enfermas o surge una emergencia demostrable, tu dinero es devuelto conforme a nuestras políticas de protección: se reembolsa el 100% de lo pagado excepto únicamente las tarifas no reembolsables retenidas por la pasarela de tarjeta de crédito (y si la entidad procesadora no retiene comisión, se devuelve íntegramente todo). Todo gestionado con total transparencia a través de tu tarjeta o PayPal.',
-    fr: 'Garantie Médicale et Flexibilité : En cas de maladie ou d\'urgence médicale avérée, vos fonds vous sont restitués selon nos politiques de protection : 100% des montants versés sont remboursés, à la seule exception des frais non remboursables retenus par la passerelle de carte bancaire (si la passerelle ne retient aucune commission, la totalité est intégralement restituée). Tout est géré en toute transparence via votre carte ou PayPal.',
-    de: 'Medizinische Garantie und Flexibilität: Bei Krankheit oder einem nachweisbaren Notfall wird Ihr Geld gemäß unseren Schutzrichtlinien zurückerstattet: 100% des gezahlten Betrags werden erstattet, abzüglich lediglich der nicht erstattungsfähigen Gebühren des Kreditkarten-Zahlungsdienstleisters (behält der Abwickler keine Gebühr ein, wird der volle Betrag zu 100% erstattet). Alles transparent abgewickelt über Ihre Karte oder PayPal.',
-    it: 'Garanzia Medica e Flessibilità: In caso di malattia o emergenza medica documentabile, il tuo denaro viene restituito in conformità alle nostre politiche di tutela: viene rimborsato il 100% di quanto pagato, escluse unicamente le commissioni non rimborsabili trattenute dal circuito della carta di credito (se la piattaforma non trattiene commissioni, viene restituito l\'intero importo). Il tutto gestito con trasparenza totale tramite carta o PayPal.',
-    pt: 'Garantia Médica e Flexibilidade: Em caso de enfermidade ou emergência médica comprovável, seu dinheiro é devolvido em conformidade com nossas políticas de proteção: reembolsa-se 100% do valor pago, exceto exclusivamente as taxas não reembolsáveis retidas pela operadora de cartão de crédito (e se a processadora não retiver comissão, devolve-se integralmente tudo). Tudo gerenciado com total transparência via cartão ou PayPal.',
-    ja: '医療保証と柔軟な対応：病気や証明可能な緊急事態が発生した場合、当社の保護ポリシーに基づき全額返金されます。お支払いいただいた金額の100%を返金いたします（クレジットカード決済会社が差し引く返金不可手数料のみ除外され、決済会社の手数料がない場合は全額全額返還されます）。クレジットカードまたはPayPalを通じて完全に透明に手続きされます。',
-    zh: '医疗保障与退改灵活性：若遇突发疾病或经证实的不可抗力紧急情况，您的款项将依我们的旅行者保护政策全额退还：扣除信用卡支付网关不可退还的手续费后，全额退还100%已付款项（若支付网关未扣除手续费，则原路全额退款）。所有流程均通过您的银行卡或PayPal以完全透明的方式处理。',
+    en: 'Refund: 100% of the amount paid, minus the card processing fees charged by the payment gateway or bank.',
+    es: 'Reembolso: 100% del monto pagado, menos los gastos de tarjeta que cobra la pasarela de pago o el banco.',
+    fr: 'Remboursement : 100 % du montant payé, moins les frais de carte facturés par la passerelle de paiement ou la banque.',
+    de: 'Erstattung: 100 % des gezahlten Betrags abzüglich der Kartengebühren des Zahlungsanbieters oder der Bank.',
+    it: 'Rimborso: 100% dell’importo pagato, meno le commissioni di carta addebitate dal gateway di pagamento o dalla banca.',
+    pt: 'Reembolso: 100% do valor pago, menos as taxas de cartão cobradas pelo gateway de pagamento ou pelo banco.',
+    ja: '返金：お支払い額の100%から、決済代行会社または銀行が請求するカード手数料を差し引いた金額。',
+    zh: '退款：已付金额的100%，扣除支付网关或银行收取的刷卡手续费。',
   },
   usConciergeTitle: {
     en: 'US Direct Line / SMS Concierge',
@@ -171,14 +171,14 @@ const CHECKOUT_I18N: Record<string, Record<string, string>> = {
     zh: '厄瓜多尔旅游部官方特许执照 #1793215456001',
   },
   sealDepositGuarantee: {
-    en: '100% Deposit Protection Guarantee',
-    es: '100% Deposit Protection Guarantee',
-    fr: 'Garantie de Dépôt Protégé à 100%',
-    de: '100% Anzahlungsschutz-Garantie',
-    it: 'Garanzia Protezione Deposito al 100%',
-    pt: 'Garantia de Depósito 100% Protegido',
-    ja: '100%手付金保護保証制度',
-    zh: '100%定金与付款信托保护保证',
+    en: 'Cancellation & Refunds',
+    es: 'Cancelaciones y Reembolsos',
+    fr: 'Annulations et Remboursements',
+    de: 'Stornierung und Erstattung',
+    it: 'Cancellazioni e Rimborsi',
+    pt: 'Cancelamentos e Reembolsos',
+    ja: 'キャンセル・返金',
+    zh: '取消与退款',
   },
   luxuryExpeditions: {
     en: 'Bespoke Nature Expeditions',
@@ -1547,10 +1547,10 @@ export default function CheckoutPaymentPage() {
                           <span className="text-stone-500 dark:text-zinc-500 font-sans">RUC:</span>
                           <button
                             type="button"
-                            onClick={() => handleCopy('1793215456001', 'pro_ruc')}
+                            onClick={() => handleCopy('1711992808001', 'pro_ruc')}
                             className="text-stone-900 dark:text-white font-bold hover:underline flex items-center gap-1 cursor-pointer"
                           >
-                            1793215456001 {copiedKey === 'pro_ruc' ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3 text-stone-400" />}
+                            1711992808001 {copiedKey === 'pro_ruc' ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3 text-stone-400" />}
                           </button>
                         </div>
                         <div className="flex justify-between items-center">

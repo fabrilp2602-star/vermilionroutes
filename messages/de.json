@@ -244,7 +244,8 @@
     "sendMessage": "Nachricht senden",
     "openMenu": "Reiseassistent öffnen",
     "voiceStart": "Per Sprache diktieren",
-    "voiceStop": "Diktat beenden"
+    "voiceStop": "Diktat beenden",
+    "aiDisclosure": "KI-Assistent: Die Antworten werden automatisch erstellt und können Fehler enthalten. Bestätigen Sie Buchungen und endgültige Preise bitte mit unserem Team per WhatsApp."
   },
   "adminNav": {
     "tiktok": "TikTok"
@@ -553,14 +554,39 @@
     "colVisitor": "Anonyme ID",
     "networkError": "Verbindung zum Server nicht möglich."
   },
-  "privacyCookies": {
-    "title": "8. TikTok- und Facebook-Links und Tracking-Cookies",
-    "intro": "Wenn Sie über einen TikTok- oder Facebook-Link zu WhatsApp gelangen, können wir die Herkunft des Besuchs erfassen, um Kampagnen zu messen. Besucherdaten speichern wir nur mit Ihrer Einwilligung und im folgenden Umfang:",
-    "item1": "Auswahl-Cookie: speichert 180 Tage lang, ob Sie optionale Cookies akzeptiert oder abgelehnt haben.",
-    "item2": "Besucher-Cookie (zufällige anonyme Kennung, HttpOnly, SameSite=Lax): läuft nach 90 Tagen ab. Es wird nur erstellt, wenn Sie zustimmen.",
-    "item3": "Nur mit Einwilligung erfasste Daten: Kanal, Video, Kampagne, Seite, Sprache, Land (2-stelliger Code), Datum und Uhrzeit sowie die anonyme Kennung. Wir speichern weder Telefonnummer, Name, E-Mail-Adresse noch die vollständige IP-Adresse: Die IP dient nur der Ermittlung des Landes und wird danach verworfen.",
-    "item4": "Wenn Sie ablehnen oder Ihr Browser Global Privacy Control sendet, wird keine Kennung gespeichert: Der Klick wird nur einem anonymen Tageszähler pro Kanal hinzugefügt, ohne Cookies.",
-    "regions": "Je nach Land wird Ihre Einwilligung vor Aktivierung des Trackings eingeholt (Europäische Union, Vereinigtes Königreich, Schweiz, Norwegen, Island und Liechtenstein). Weltweit können Sie das Tracking von Anfang an ablehnen.",
-    "rights": "Sie können Ihre Auswahl jederzeit über den Link „Cookies“ im Fußbereich ändern und Ihre Rechte gemäß Abschnitt 7 ausüben."
+  "legalPage": {
+    "controllerTitle": "Verantwortlicher",
+    "companyName": "Firmenname",
+    "taxId": "RUC (Steuer-ID)",
+    "ministry": "Registrierung beim Tourismusministerium",
+    "headquarters": "Ecuador (Hauptsitz)",
+    "branch": "Spanien (Büro Coral Tour)",
+    "email": "E-Mail",
+    "phone": "WhatsApp / Telefon",
+    "manageCookies": "Cookie-Einstellungen verwalten",
+    "copyright": "© {year} Agencia de Viajes Vermilion Cia. Ltda. · RUC 1711992808001 · Alle Rechte vorbehalten."
+  },
+  "account": {
+    "title": "Mein Botschafterkonto löschen",
+    "intro": "Damit werden dein Zugang und deine personenbezogenen Daten gelöscht. Provisionen und Zahlungen bleiben ohne personenbezogene Daten unter deinem Botschaftercode für die gesetzlichen Aufbewahrungsfristen erhalten. Gelöscht werden kann nur ohne Guthaben und ohne ausstehende Auszahlungen.",
+    "confirmLabel": "Ich verstehe, dass die Löschung nicht rückgängig gemacht werden kann und ich den Zugang zu diesem Konto verliere.",
+    "button": "Mein Konto löschen",
+    "working": "Konto wird gelöscht...",
+    "done": "Dein Konto wurde gelöscht. Du wirst zur Startseite weitergeleitet.",
+    "error": "Dein Konto konnte nicht gelöscht werden. Bitte versuche es in einigen Minuten erneut.",
+    "balanceBlocked": "Du hast ein Guthaben von {amount}. Beantrage die Auszahlung, bevor du das Konto löschst.",
+    "withdrawalBlocked": "Du hast eine ausstehende Auszahlung. Warte, bis sie bearbeitet ist, bevor du das Konto löschst.",
+    "protectedBlocked": "Dieses Konto kann von hier aus nicht gelöscht werden. Schreibe an info@vermilionroutes.com."
+  },
+  "unsubscribe": {
+    "h1": "Verwalten Sie die Werbe-E-Mails von Vermilion Routes",
+    "confirmTitle": "Bestätigen Sie die Abmeldung",
+    "confirmBody": "Nach der Bestätigung erhalten Sie unter dieser Adresse keine Werbe-E-Mails von Vermilion Routes mehr. Nachrichten zu Ihren Buchungen erreichen Sie weiterhin.",
+    "confirmButton": "Abmeldung bestätigen",
+    "errorTitle": "Wir konnten Ihre Abmeldung nicht speichern",
+    "errorBody": "Bitte versuchen Sie es später erneut oder schreiben Sie an info@vermilionroutes.com, dann nehmen wir Sie manuell von unseren Listen."
+  },
+  "a11y": {
+    "skipToContent": "Zum Inhalt springen"
   }
 }

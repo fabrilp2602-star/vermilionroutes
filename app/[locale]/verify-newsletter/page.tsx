@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { verifyNewsletterToken } from '@/lib/email';
+import { clearEmailOptOut } from '@/lib/emailOptOut';
 import { db } from '@/lib/firebase';
 import { collection, query, where, getDocs, updateDoc } from 'firebase/firestore';
 import { CheckCircle, XCircle } from 'lucide-react';
@@ -43,6 +44,10 @@ export default async function VerifyNewsletterPage({
               updateDoc(docSnap.ref, { status: 'verificado' })
             );
             await Promise.all(promises);
+            // Confirmación explícita del propio titular: si antes se dio de baja, vuelve a recibir correos comerciales.
+            await clearEmailOptOut(decoded.email).catch((optOutError) =>
+              console.error('No se pudo levantar la baja anterior:', optOutError)
+            );
             isSuccess = true;
             message = locale === 'es' 
               ? '¡Tu correo ha sido verificado con éxito! Ya eres parte del Club.' 
