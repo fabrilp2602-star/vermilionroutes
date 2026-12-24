@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import { Tour } from '@/types';
 import { Button } from '@/components/ui/Button';
-import { createBookingInFirestore } from '@/lib/bookings';
 import { TravelDatePicker } from '@/components/booking/TravelDatePicker';
 import { filterPhoneInput, isValidEmail, isValidPhone, sanitizeText } from '@/lib/validation';
 import { useLocale, useTranslations } from 'next-intl';

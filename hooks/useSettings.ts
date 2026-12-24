@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { defaultSettings } from '@/lib/seed';
+import { defaultSettings } from '@/data/defaultSettings';
 
 let cachedSettingsPromise: Promise<typeof defaultSettings> | null = null;
 let cachedSettings: typeof defaultSettings | null = null;

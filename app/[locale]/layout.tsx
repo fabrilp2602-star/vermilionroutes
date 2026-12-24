@@ -297,8 +297,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             }}
           />
         ))}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://www.google-analytics.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://firebasestorage.googleapis.com" />
@@ -335,13 +333,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         ))}
 
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
-          {gaIds.map((id) => (
-            <Script
-              key={id}
-              src={`https://www.googletagmanager.com/gtag/js?id=${id}`}
-              strategy="afterInteractive"
-            />
-          ))}
+          {/* Una sola descarga de gtag.js: los demás IDs se activan con sus gtag('config') del <head>. */}
+          <Script
+            src={`https://www.googletagmanager.com/gtag/js?id=${gaIds[0]}`}
+            strategy="afterInteractive"
+          />
           {/* Ahrefs Web Analytics se carga solo tras aceptar cookies de analítica (ConsentManager). */}
 
           <LuxuryThemeProvider>

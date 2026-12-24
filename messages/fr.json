@@ -587,6 +587,9 @@
     "errorBody": "Réessayez plus tard ou écrivez à info@vermilionroutes.com et nous vous retirerons manuellement de nos listes."
   },
   "a11y": {
-    "skipToContent": "Aller au contenu"
+    "skipToContent": "Aller au contenu",
+    "toggleTheme": "Changer de thème clair ou sombre",
+    "changeLanguage": "Changer de langue",
+    "toggleMenu": "Ouvrir ou fermer le menu"
   }
 }

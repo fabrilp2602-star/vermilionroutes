@@ -58,6 +58,7 @@ export function NavbarWithReservations({ solid = false }: { solid?: boolean } = 
   const [clubModalOpen, setClubModalOpen] = useState(false);
   const [reservationModalOpen, setReservationModalOpen] = useState(false);
   const { currency, setCurrency } = useCurrency();
+  const tA11y = useTranslations('a11y');
   const { settings } = useSettings();
   const locale = useLocale();
   const t = useTranslations('contact');
@@ -228,7 +229,7 @@ export function NavbarWithReservations({ solid = false }: { solid?: boolean } = 
             <div className="relative w-[165px] h-[40px] sm:w-[180px] sm:h-[45px] md:w-[220px] md:h-[55px] shrink-0">
               <div className="w-full h-full absolute inset-0">
                 <Image quality={100}
-                  src="/logo_inicio.png"
+                  src="/logo_inicio.webp"
                   alt="Vermilion Routes"
                   width={220}
                   height={55}
@@ -353,7 +354,7 @@ export function NavbarWithReservations({ solid = false }: { solid?: boolean } = 
                   onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                   suppressHydrationWarning
                   className="p-2 text-zinc-700 dark:text-zinc-200 hover:text-emerald-600 bg-white/70 dark:bg-black/60 backdrop-blur-md border border-zinc-200/70 dark:border-white/10 hover:bg-white dark:hover:bg-zinc-900 rounded-xl cursor-pointer transition-colors shadow-xs"
-                  aria-label="Toggle Theme"
+                  aria-label={tA11y('toggleTheme')}
                 >
                   {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
                 </button>
@@ -362,7 +363,7 @@ export function NavbarWithReservations({ solid = false }: { solid?: boolean } = 
                   <button
                     suppressHydrationWarning
                     onClick={() => { setLangOpen(!langOpen); if (langOpen) setShowGTranslate(false); }}
-                    aria-label="Cambiar idioma / Change language"
+                    aria-label={tA11y('changeLanguage')}
                     className="flex items-center gap-2 px-3 py-2 text-xs font-semibold bg-white/70 dark:bg-black/60 backdrop-blur-md text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-white/10 hover:bg-white dark:hover:bg-zinc-900 rounded-xl cursor-pointer transition-colors shadow-xs"
                   >
                     <img
@@ -421,6 +422,7 @@ export function NavbarWithReservations({ solid = false }: { solid?: boolean } = 
                   onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                   suppressHydrationWarning
                   className="p-2 text-zinc-700 dark:text-zinc-200 hover:text-emerald-600 bg-white/70 dark:bg-black/60 backdrop-blur-md border border-zinc-200/70 dark:border-white/10 hover:bg-white dark:hover:bg-zinc-900 rounded-xl cursor-pointer transition-colors shadow-xs"
+                  aria-label={tA11y('toggleTheme')}
                 >
                   {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
                 </button>
@@ -429,6 +431,8 @@ export function NavbarWithReservations({ solid = false }: { solid?: boolean } = 
                   <button
                     onClick={() => { setLangOpen(!langOpen); if (langOpen) setShowGTranslate(false); }}
                     suppressHydrationWarning
+                    aria-label={tA11y('changeLanguage')}
+                    aria-expanded={langOpen}
                     className="flex items-center gap-1.5 p-2 text-xs font-semibold text-zinc-800 dark:text-zinc-200 bg-white/70 dark:bg-black/60 backdrop-blur-md border border-zinc-200/70 dark:border-white/10 hover:bg-white dark:hover:bg-zinc-900 rounded-xl cursor-pointer transition-colors shadow-xs"
                   >
                     <img
@@ -473,7 +477,7 @@ export function NavbarWithReservations({ solid = false }: { solid?: boolean } = 
               suppressHydrationWarning
               aria-expanded={mobileMenuOpen} aria-controls="mobile-navigation" onClick={() => { setExpandedPlaces(false); setMobileMenuOpen(!mobileMenuOpen); }}
               className="p-2 rounded-xl text-zinc-700 dark:text-zinc-200 bg-white/70 dark:bg-black/60 backdrop-blur-md hover:bg-white dark:hover:bg-zinc-900 border border-zinc-200/70 dark:border-white/10 cursor-pointer shadow-xs transition-colors"
-              aria-label="Toggle menu"
+              aria-label={tA11y('toggleMenu')}
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>

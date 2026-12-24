@@ -11,16 +11,23 @@ Vermilion Routes provides bespoke nature and comfort expeditions, Galapagos isla
 - **Secure Bookings:** Direct encrypted payments via PayPal & major credit cards, guaranteed departure dates, and 100% satisfaction commitment.
 
 ## Core Destinations & Expeditions
-- [Galapagos Islands](https://www.vermilionroutes.com/en#destinations): Island hopping, yacht excursions, Santa Cruz, Isabela, San Cristobal, Bartolome, Las Grietas, giant tortoises, marine wildlife.
-- [Avenue of the Volcanoes](https://www.vermilionroutes.com/en#destinations): Cotopaxi National Park, Quilotoa Crater Lagoon, Chimborazo Summit Reserve, Banos Pailon del Diablo Waterfall.
-- [Amazon Rainforest](https://www.vermilionroutes.com/en#destinations): Cuyabeno Wildlife Reserve, Yasuni National Park, Napo River motorized canoe expeditions, indigenous Kichwa communities.
-- [Colonial Heritage & Markets](https://www.vermilionroutes.com/en#destinations): Quito Historic Center (UNESCO), Cuenca Colonial, Otavalo Indigenous Market, Ingapirca Inca Ruins.
+- [Galapagos Islands](https://www.vermilionroutes.com/en/galapagos): Island hopping, yacht excursions, Santa Cruz, Isabela, San Cristobal, Bartolome, Las Grietas, giant tortoises, marine wildlife.
+- [Avenue of the Volcanoes](https://www.vermilionroutes.com/en/destinations/volcan-cotopaxi): Cotopaxi National Park, Quilotoa Crater Lagoon, Chimborazo Summit Reserve, Banos Pailon del Diablo Waterfall.
+- [Amazon Rainforest](https://www.vermilionroutes.com/en/destinations/amazonia-napo): Cuyabeno Wildlife Reserve, Yasuni National Park, Napo River motorized canoe expeditions, indigenous Kichwa communities.
+- [Colonial Heritage & Markets](https://www.vermilionroutes.com/en/destinations/quito-centro-historico): Quito Historic Center (UNESCO), Cuenca Colonial, Otavalo Indigenous Market, Ingapirca Inca Ruins.
 
 ## Featured Itineraries
-- [Galapagos Islands 4-Day Itinerary](https://www.vermilionroutes.com/en#tours): Santa Cruz highlands, Primicias giant tortoise ranch, Isabela full-day excursion, Tintoreras snorkeling.
-- [Galapagos Islands 5-Day Itinerary](https://www.vermilionroutes.com/en#tours): Comprehensive island hopping, Charles Darwin Research Station, Santa Fe and Bartolome excursions.
-- [Ecuador: Andes and Amazon Rainforest (7 Days / 6 Nights)](https://www.vermilionroutes.com/en#tours): Historic Quito, Cotopaxi, Quilotoa, Banos waterfalls, Amazon jungle lodge.
-- [Ecuador and Galapagos Islands Master Journey (12 Days / 11 Nights)](https://www.vermilionroutes.com/en#tours): Complete overland expedition and Galapagos archipelago discovery.
+- [Galapagos Encounter: 6-Day Expedition](https://www.vermilionroutes.com/en/tours/galapagos-6days)
+- [Galapagos Explorer: 7-Day Island Expedition](https://www.vermilionroutes.com/en/tours/galapagos-7days)
+- [Galapagos Grand Odyssey: 8-Day 3-Island Expedition](https://www.vermilionroutes.com/en/tours/galapagos-8days)
+- [Avenue Of The Volcanoes Expedition (6 days)](https://www.vermilionroutes.com/en/tours/snow-volcanoes-6days)
+- [Mystic Andes & Amazon Rainforest (7 days)](https://www.vermilionroutes.com/en/tours/andes-amazon-7days)
+- [Andes To Amazon: Volcanoes & Rivers (8 days)](https://www.vermilionroutes.com/en/tours/volcanoes-rivers-8days)
+- [Fantastic Ecuador: The Complete Circuit (8 days)](https://www.vermilionroutes.com/en/tours/ecuador-fantastic-8days)
+- [Master Journey: Mainland Ecuador To Galapagos (11 days)](https://www.vermilionroutes.com/en/tours/ecuador-galapagos-11days)
+- [The Ultimate Ecuador & Galapagos Odyssey (12 days)](https://www.vermilionroutes.com/en/tours/ecuador-galapagos-12days)
+- [All tours, including full-day trips](https://www.vermilionroutes.com/en/tours): Complete catalog.
+- [Current prices and highlights](https://www.vermilionroutes.com/llms-full.txt): Generated from the live catalog.
 
 ## Galapagos Activities Guide (30 activities, 8 languages)
 - [All Galapagos activities](https://www.vermilionroutes.com/en/galapagos-activities): Catalog of 30 activities by island, season and type; pick a base tour to see what is included and what can be added.
@@ -45,6 +52,6 @@ Vermilion Routes provides bespoke nature and comfort expeditions, Galapagos isla
 - **Phone & WhatsApp (Direct):** +593 96 003 9156
 - **Phone & Reservations (Office):** +593 99 404 8458
 - [Official Website](https://www.vermilionroutes.com/en): Direct online inquiry and tour catalog.
-- [Full AI Manifest](https://www.vermilionroutes.com/llms-full.txt): Complete 16-expedition portfolio and API reference.
+- [Full AI Manifest](https://www.vermilionroutes.com/llms-full.txt): Complete tour portfolio with current prices, destinations and travel guides.
 - [WhatsApp Booking Support](https://wa.me/593960039156): Instant 24/7 communication with travel specialists.
 - [Official Email Inquiry](mailto:info@vermilionroutes.com): Detailed customized itinerary requests.

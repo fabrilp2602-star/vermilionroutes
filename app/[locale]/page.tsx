@@ -11,7 +11,7 @@ import { HomeBlogSection } from '@/components/home/HomeBlogSection';
 import { AlsoAskedFaq } from '@/components/home/AlsoAskedFaq';
 import { ContactSection } from '@/components/home/ContactSection';
 import { getSeoAlternates, withBrandTail } from '@/utils/seoHelper';
-import { defaultSettings } from '@/lib/seed';
+import { defaultSettings } from '@/data/defaultSettings';
 import { getLocalizedText } from '@/utils/i18nHelper';
 
 export async function generateStaticParams() {

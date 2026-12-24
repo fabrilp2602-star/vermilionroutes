@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/Button';
-import { createBookingInFirestore } from '@/lib/bookings';
 import { filterPhoneInput, isValidEmail, isValidPhone, sanitizeText } from '@/lib/validation';
 import { getStoredUserProfile, saveStoredUserProfile } from '@/lib/userProfile';
 import { useTranslations, useLocale } from 'next-intl';
@@ -163,6 +162,8 @@ export function ContactSection() {
     } catch (err: any) {
       console.warn('API /api/leads contact submission failed, falling back to direct Firestore:', err);
       try {
+        // Import diferido: Firestore (~560 KB) solo se descarga si falla el envío normal.
+        const { createBookingInFirestore } = await import('@/lib/bookings');
         await createBookingInFirestore({
           tourId: 'general-inquiry',
           tourTitle: `Custom Trip to ${formData.destination}`,

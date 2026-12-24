@@ -587,6 +587,9 @@
     "errorBody": "しばらくしてから再度お試しいただくか、info@vermilionroutes.com までご連絡ください。手動で配信リストから削除いたします。"
   },
   "a11y": {
-    "skipToContent": "本文へスキップ"
+    "skipToContent": "本文へスキップ",
+    "toggleTheme": "ライト・ダークテーマを切り替える",
+    "changeLanguage": "言語を変更",
+    "toggleMenu": "メニューを開閉する"
   }
 }

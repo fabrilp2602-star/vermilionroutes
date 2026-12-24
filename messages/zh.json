@@ -587,6 +587,9 @@
     "errorBody": "请稍后再试，或发送邮件至 info@vermilionroutes.com，我们会为您手动移除。"
   },
   "a11y": {
-    "skipToContent": "跳到主要内容"
+    "skipToContent": "跳到主要内容",
+    "toggleTheme": "切换浅色或深色主题",
+    "changeLanguage": "切换语言",
+    "toggleMenu": "打开或关闭菜单"
   }
 }

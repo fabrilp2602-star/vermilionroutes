@@ -587,6 +587,9 @@
     "errorBody": "Tente novamente mais tarde ou escreva para info@vermilionroutes.com e removeremos você manualmente das nossas listas."
   },
   "a11y": {
-    "skipToContent": "Ir para o conteúdo"
+    "skipToContent": "Ir para o conteúdo",
+    "toggleTheme": "Alternar tema claro ou escuro",
+    "changeLanguage": "Mudar idioma",
+    "toggleMenu": "Abrir ou fechar o menu"
   }
 }

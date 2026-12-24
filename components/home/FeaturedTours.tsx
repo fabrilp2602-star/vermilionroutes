@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { useToursData } from '@/hooks/useToursData';
+import { mockTours } from '@/data/mock';
 import { TourCarousel } from '@/components/home/TourCarousel';
 import { Button } from '@/components/ui/Button';
 import { Sparkles, ArrowRight } from 'lucide-react';
@@ -12,7 +12,8 @@ import { useLocale } from 'next-intl';
 import { getLocalizedText } from '@/utils/i18nHelper';
 
 export function FeaturedTours() {
-  const { tours } = useToursData();
+  // Catálogo local directo: useToursData arrastra Firestore y en la web pública devuelve esto mismo.
+  const tours = mockTours;
   const t = useTranslations('tours');
   const locale = useLocale();
 
