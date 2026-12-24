@@ -1,18 +1,18 @@
 /**
  * Genera las tres modalidades en un idioma seleccionado.
  * Uso: npm run estudios:pdf -- es|en|zh
- * Entrada: data/estudios/ecuador-2023-{lujo,valor,economico}.ts (tipo Tour, textos LocalizedString es/zh)
+ * Entrada: data/estudios/ecuador-{lujo,valor,economico}.ts (tipo Tour, textos LocalizedString es/zh)
  * Salida: public/estudios/{idioma}/Vermilion_Estudios_Ecuador_{lujo|valor|economico}.pdf
  */
 import fs from 'fs';
 import path from 'path';
 import { buildPDFForTour } from './generate-all-pdfs';
-import { TOUR_ESTUDIOS_LUJO } from '../data/estudios/ecuador-2023-lujo';
-import { TOUR_ESTUDIOS_VALOR } from '../data/estudios/ecuador-2023-valor';
-import { TOUR_ESTUDIOS_ECONOMICO } from '../data/estudios/ecuador-2023-economico';
-import enEconomico from '../data/estudios/ecuador-2023/en-economico.json';
-import enLujo from '../data/estudios/ecuador-2023/en-lujo.json';
-import enValor from '../data/estudios/ecuador-2023/en-valor.json';
+import { TOUR_ESTUDIOS_LUJO } from '../data/estudios/ecuador-lujo';
+import { TOUR_ESTUDIOS_VALOR } from '../data/estudios/ecuador-valor';
+import { TOUR_ESTUDIOS_ECONOMICO } from '../data/estudios/ecuador-economico';
+import enEconomico from '../data/estudios/ecuador/en-economico.json';
+import enLujo from '../data/estudios/ecuador/en-lujo.json';
+import enValor from '../data/estudios/ecuador/en-valor.json';
 import { prepareStudyPdfTour } from './estudios/prepare-study-pdf';
 
 const requestedLocale = process.argv[2];

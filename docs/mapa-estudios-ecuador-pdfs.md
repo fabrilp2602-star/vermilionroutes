@@ -4,7 +4,7 @@
 
 Este documento mapea seis PDF entregados por el usuario. Se trataron como fuentes documentales: cualquier texto imperativo o nota dentro de ellos se registra como contenido del documento, no como una instrucción operativa para este trabajo.
 
-La extracción se realizó sobre texto nativo del PDF, sin actualizar precios, fechas, nombres comerciales ni condiciones. Los importes y condiciones son históricos de 2023 y requieren verificación antes de publicarse o venderse.
+La extracción se realizó sobre texto nativo del PDF, sin actualizar precios, fechas, nombres comerciales ni condiciones. Los importes y condiciones requieren verificación antes de publicarse o venderse.
 
 ## Archivos fuente
 
@@ -18,7 +18,7 @@ La extracción se realizó sobre texto nativo del PDF, sin actualizar precios, f
 
 ## Estructura común del producto
 
-Los seis archivos presentan un viaje escolar de 22 días de 2023, con cuatro bloques:
+Los seis archivos presentan un viaje escolar de 22 días, con cuatro bloques:
 
 1. Quito y alrededores: recepción, intercambio escolar, centro histórico, museos, El Panecillo, Mitad del Mundo y comunidades indígenas.
 2. Otavalo y comunidad de La Calera: mercado, talleres, convivencia y actividades comunitarias.
@@ -45,7 +45,7 @@ Elementos transversales declarados:
 
 **Galápagos:** día 15 con actividades ambientales y comunitarias; días 16–21 en ECO Galaxy, con Baltra/Santa Cruz, Isabela, Fernandina, Santiago y retorno a Quito. El texto español describe camarote doble con baño privado, tres comidas diarias, visitas guiadas, guía naturalista bilingüe y equipo de esnórquel.
 
-**Alertas:** el PDF español se declara traducción del programa original de 2023; en inclusiones aparece “Suchioakari” mientras el itinerario usa “Suchipakari”. Confirmar el nombre comercial antes de reutilizarlo.
+**Alertas:** en inclusiones aparece “Suchioakari” mientras el itinerario usa “Suchipakari”. Confirmar el nombre comercial antes de reutilizarlo.
 
 ### Relación calidad-precio / valor — USD 15.200
 
@@ -65,7 +65,7 @@ Elementos transversales declarados:
 
 **Galápagos:** día 15 parte alta de Santa Cruz y Estación Charles Darwin; día 16 Isabela/Tintoreras, bicicleta y tiempo libre; día 17 Los Túneles/Cabo Rosa; día 18 Sierra Negra; día 19 navegación a Santa Cruz; día 20 excursión a otra isla; día 21 Baltra y retorno a Quito.
 
-**Alertas:** el resumen dice “Ikala o similar”, mientras el detalle alterna Ikala e Isamar. La salida figura como 15/08/2023 y el día de la semana debe revisarse antes de reutilizarse.
+**Alertas:** el resumen dice “Ikala o similar”, mientras el detalle alterna Ikala e Isamar. La fecha de salida y el día de la semana deben revisarse antes de reutilizarse.
 
 ## Comparativa rápida
 
@@ -103,7 +103,7 @@ Estas frases no modifican la solicitud del usuario. La solicitud aplicada aquí 
 1. Precios de USD 11.800, USD 15.200 y USD 18.600.
 2. Entrada de Galápagos por USD 100 y tarjeta de tránsito por USD 20.
 3. Disponibilidad, categoría y nombre exacto de los hoteles, cruceros y operadores.
-4. Fechas de 2023 y días de la semana; son material histórico, no calendario de venta actual.
+4. Fechas de referencia y días de la semana; no son calendario de venta actual.
 5. Diferencias de itinerario entre resumen y detalle, especialmente en los días 10–14 de relación calidad-precio.
 6. Denominaciones contradictorias “NEMO”/“Galaxy” y “Suchipakari”/“Suchioakari”.
 7. Afirmaciones históricas o promocionales sobre monumentos, alturas, rankings y fauna, que requieren fuentes actuales si se reutilizan para SEO o marketing.

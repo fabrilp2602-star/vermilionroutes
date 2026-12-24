@@ -5,8 +5,8 @@ import type { Tour } from '../../types';
 const t = (es: string, zh: string) => ({ es, zh });
 
 export const TOUR_ESTUDIOS_ECONOMICO: Tour = {
-  id: 'estudios-ecuador-2023-economico',
-  title: t('Viaje de estudios Ecuador 2023 · Económico', '2023年厄瓜多尔游学（经济）'),
+  id: 'estudios-ecuador-economico',
+  title: t('Viaje de estudios Ecuador · Económico', '厄瓜多尔游学（经济）'),
   // El generador de PDF lee ambos idiomas; el tipo Tour declara `destination` como texto.
   destination: t('Ecuador y Galápagos', '厄瓜多尔与加拉帕戈斯') as unknown as string,
   duration: t('22 días', '22 天'),

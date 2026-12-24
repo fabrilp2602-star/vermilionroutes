@@ -1,12 +1,12 @@
 import { NextRequest } from 'next/server';
 import { buildPDFForTour } from '@/scripts/generate-all-pdfs';
 import { prepareStudyPdfTour } from '@/scripts/estudios/prepare-study-pdf';
-import { TOUR_ESTUDIOS_ECONOMICO } from '@/data/estudios/ecuador-2023-economico';
-import { TOUR_ESTUDIOS_LUJO } from '@/data/estudios/ecuador-2023-lujo';
-import { TOUR_ESTUDIOS_VALOR } from '@/data/estudios/ecuador-2023-valor';
-import enEconomico from '@/data/estudios/ecuador-2023/en-economico.json';
-import enLujo from '@/data/estudios/ecuador-2023/en-lujo.json';
-import enValor from '@/data/estudios/ecuador-2023/en-valor.json';
+import { TOUR_ESTUDIOS_ECONOMICO } from '@/data/estudios/ecuador-economico';
+import { TOUR_ESTUDIOS_LUJO } from '@/data/estudios/ecuador-lujo';
+import { TOUR_ESTUDIOS_VALOR } from '@/data/estudios/ecuador-valor';
+import enEconomico from '@/data/estudios/ecuador/en-economico.json';
+import enLujo from '@/data/estudios/ecuador/en-lujo.json';
+import enValor from '@/data/estudios/ecuador/en-valor.json';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

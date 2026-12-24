@@ -1,13 +1,13 @@
-// Datos del estudio Ecuador 2023
-import diasLujo from '@/data/estudios/ecuador-2023/dias-lujo.json';
-import diasValor from '@/data/estudios/ecuador-2023/dias-valor.json';
-import diasEconomico from '@/data/estudios/ecuador-2023/dias-economico.json';
-import lujo from '@/data/estudios/ecuador-2023/lujo.json';
-import valor from '@/data/estudios/ecuador-2023/valor.json';
-import economico from '@/data/estudios/ecuador-2023/economico.json';
-import enLujo from '@/data/estudios/ecuador-2023/en-lujo.json';
-import enValor from '@/data/estudios/ecuador-2023/en-valor.json';
-import enEconomico from '@/data/estudios/ecuador-2023/en-economico.json';
+// Datos del estudio Ecuador
+import diasLujo from '@/data/estudios/ecuador/dias-lujo.json';
+import diasValor from '@/data/estudios/ecuador/dias-valor.json';
+import diasEconomico from '@/data/estudios/ecuador/dias-economico.json';
+import lujo from '@/data/estudios/ecuador/lujo.json';
+import valor from '@/data/estudios/ecuador/valor.json';
+import economico from '@/data/estudios/ecuador/economico.json';
+import enLujo from '@/data/estudios/ecuador/en-lujo.json';
+import enValor from '@/data/estudios/ecuador/en-valor.json';
+import enEconomico from '@/data/estudios/ecuador/en-economico.json';
 import type { Dia, Modalidad } from './types';
 
 /** Datos de una modalidad en un idioma: nombre, resumen, crucero, inclusiones y dias (texto literal del PDF). */
