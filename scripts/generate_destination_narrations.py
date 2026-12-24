@@ -1,8 +1,11 @@
 import asyncio
 import json
 import subprocess
+import sys
 from pathlib import Path
 import edge_tts
+
+from narration_voice import narrate
 
 ROOT = Path(r"C:\dev\proyectos\vermilion")
 OUT_AUDIO = ROOT / "public" / "audio" / "destinations"
@@ -12,9 +15,8 @@ TMP.mkdir(parents=True, exist_ok=True)
 
 PAUSE_SEC = 0.42
 
-# Deep, calm documentary-style male neural voice for each of the 8 site locales
+# Spanish uses the shared video voice (narration_voice.py). Usage: py -3.12 generate_destination_narrations.py [es en ...]
 VOICES = {
-    "es": ("es-US-AlonsoNeural", "-6%", "-5Hz"),
     "en": ("en-US-GuyNeural", "-5%", "-3Hz"),
     "fr": ("fr-FR-HenriNeural", "-6%", "-4Hz"),
     "de": ("de-DE-ConradNeural", "-6%", "-4Hz"),
@@ -274,9 +276,18 @@ async def main() -> None:
         check=True,
     )
 
-    manifest = {}
-    for lang, (voice, rate, pitch) in VOICES.items():
+    manifest_path = ROOT / "data" / "destinationNarrationsI18n.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    for lang in sys.argv[1:] or SCRIPTS:
         manifest[lang] = {}
+        if lang == "es":
+            for card_id, lines in SCRIPTS[lang].items():
+                out_mp3 = OUT_AUDIO / f"{card_id}-{lang}.mp3"
+                entry = await narrate(lines, lang, out_mp3, TMP)
+                manifest[lang][card_id] = {"audio": f"/audio/destinations/{out_mp3.name}", **entry}
+                print(f"[{lang}] {card_id}: {entry['duration']:.1f}s")
+            continue
+        voice, rate, pitch = VOICES[lang]
         for card_id, lines in SCRIPTS[lang].items():
             parts = []
             slides_meta = []
@@ -311,10 +322,7 @@ async def main() -> None:
             }
             print(f"[{lang}] {card_id}: {total:.1f}s | {kb} KB")
 
-    (ROOT / "data" / "destinationNarrationsI18n.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    print("ALL 24 AUDIO FILES + MANIFEST READY!")
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

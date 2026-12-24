@@ -2,90 +2,90 @@
   "es": {
     "ecuador": {
       "audio": "/audio/destinations/ecuador-es.mp3",
-      "duration": 45.37,
+      "duration": 33.47,
       "slides": [
         {
           "start": 0.0,
           "caption": "En lo alto de los Andes, Quito guarda siglos de historia, arte y oro en cada iglesia."
         },
         {
-          "start": 7.36,
+          "start": 5.42,
           "caption": "A pocos kilómetros, la Avenida de los Volcanes despierta frente al Cotopaxi."
         },
         {
-          "start": 13.8,
+          "start": 9.87,
           "caption": "En lo profundo de un cráter volcánico, la laguna de Quilotoa cambia de color con el cielo."
         },
         {
-          "start": 20.87,
+          "start": 15.22,
           "caption": "El agua ruge con fuerza al caer por el Pailón del Diablo, entre neblina y selva nublada."
         },
         {
-          "start": 28.08,
+          "start": 20.4,
           "caption": "Y más allá de la cordillera, el río se abre paso hacia la Amazonía viva."
         },
         {
-          "start": 34.48,
+          "start": 25.14,
           "caption": "Un país de cuatro mundos, con atención directa y respaldo ante emergencias. Escríbenos por WhatsApp o explora las rutas aquí abajo."
         }
       ]
     },
     "galapagos": {
       "audio": "/audio/destinations/galapagos-es.mp3",
-      "duration": 40.95,
+      "duration": 29.79,
       "slides": [
         {
           "start": 0.0,
           "caption": "En medio del océano Pacífico, la naturaleza sigue escribiendo sus propias reglas."
         },
         {
-          "start": 7.07,
+          "start": 5.16,
           "caption": "Islotes volcánicos y aguas turquesa rodean las costas de Isabela."
         },
         {
-          "start": 12.89,
+          "start": 9.12,
           "caption": "Aquí, los lobos marinos descansan en la arena, sin temor al ser humano."
         },
         {
-          "start": 19.28,
+          "start": 13.89,
           "caption": "Y el piquero de patas azules habita las rocas como dueño del paisaje."
         },
         {
-          "start": 25.13,
+          "start": 17.94,
           "caption": "Bajo la superficie, cada inmersión revela un ecosistema irrepetible."
         },
         {
-          "start": 31.12,
+          "start": 22.34,
           "caption": "Galápagos se vive con tranquilidad y respaldo ante emergencias. Escríbenos por WhatsApp o explora las rutas aquí abajo."
         }
       ]
     },
     "combined": {
       "audio": "/audio/destinations/combined-es.mp3",
-      "duration": 43.14,
+      "duration": 31.5,
       "slides": [
         {
           "start": 0.0,
           "caption": "Todo comienza en el corazón colonial de Quito, a dos mil ochocientos metros de altura."
         },
         {
-          "start": 6.85,
+          "start": 5.01,
           "caption": "Asciende hacia el Chimborazo, el punto más cercano al sol desde el centro de la Tierra."
         },
         {
-          "start": 13.63,
+          "start": 9.73,
           "caption": "Recorre tradiciones vivas entre los telares y mercados de los Andes."
         },
         {
-          "start": 19.28,
+          "start": 13.87,
           "caption": "Desciende hasta la Amazonía, donde el bosque late con vida en cada esquina."
         },
         {
-          "start": 25.39,
+          "start": 18.12,
           "caption": "Y cruza hacia las islas encantadas para encontrarte con fauna única en libertad."
         },
         {
-          "start": 31.88,
+          "start": 22.88,
           "caption": "De la cordillera al archipiélago, con atención directa y respaldo ante emergencias. Escríbenos por WhatsApp o explora las rutas aquí abajo."
         }
       ]

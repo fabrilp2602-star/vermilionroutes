@@ -1,8 +1,8 @@
 import asyncio
 import json
-import subprocess
 from pathlib import Path
-import edge_tts
+
+from narration_voice import narrate
 
 ROOT = Path(r"C:\dev\proyectos\vermilion")
 OUT_AUDIO = ROOT / "public" / "audio" / "estudios"
@@ -10,33 +10,25 @@ OUT_AUDIO.mkdir(parents=True, exist_ok=True)
 TMP = ROOT / "output" / "tmp_estudios_audio"
 TMP.mkdir(parents=True, exist_ok=True)
 
-PAUSE_SEC = 0.42
-
-VOICES = {
-    "es": ("es-US-AlonsoNeural", "-6%", "-4Hz"),
-    "en": ("en-US-GuyNeural", "-5%", "-3Hz"),
-    "zh": ("zh-CN-YunyangNeural", "-6%", "-4Hz"),
-}
-
 # 5 escenas por modalidad — sin precios en el audio, tono documental + cierre de confianza
 SCRIPTS = {
     "es": {
         "lujo": [
-            "En la modalidad Lujo, el aprendizaje comienza en el corazón histórico de Quito, con hoteles de categoría superior.",
+            "En la modalidad VIP, el aprendizaje comienza en el corazón histórico de Quito, con hoteles de categoría superior.",
             "Continúa entre las comunidades de Otavalo y los volcanes de los Andes, con acompañamiento privado en cada etapa.",
             "En la Amazonía, la selva se convierte en un aula viva junto a guías expertos.",
             "Luego, el viaje navega siete días por Galápagos a bordo del crucero ECO Galaxy.",
             "Una experiencia académica de primer nivel, con atención directa y respaldo ante emergencias. Descarga el PDF o reserva con nuestro equipo.",
         ],
         "valor": [
-            "La modalidad Relación calidad-precio equilibra comodidad, cultura y ciencia en veintidós días de expedición.",
+            "La modalidad Premium equilibra comodidad, cultura y ciencia en veintidós días de expedición.",
             "Desde el Quito colonial hasta los mercados de Otavalo, cada encuentro conecta teoría y vida real.",
             "Atraviesa los Andes y desciende hacia la Amazonía para descubrir su biodiversidad junto a comunidades locales.",
             "En Galápagos, cinco días de crucero en el NEMO I acercan a los estudiantes a la fauna en libertad.",
             "Todo organizado con atención directa y respaldo ante emergencias. Descarga el PDF o escríbenos por WhatsApp.",
         ],
         "economico": [
-            "La modalidad Económico mantiene la ruta completa de veintidós días por Ecuador, cuidando cada detalle del aprendizaje.",
+            "La modalidad Económica mantiene la ruta completa de veintidós días por Ecuador, cuidando cada detalle del aprendizaje.",
             "Recorre Quito, Otavalo, los Andes y la Amazonía con actividades educativas, culturales y comunitarias.",
             "Explora cascadas y montañas en Baños antes de volar hacia el archipiélago.",
             "En Galápagos, una estancia terrestre de siete días en Santa Cruz e Isabela permite explorar las islas con mayor flexibilidad.",
@@ -45,14 +37,14 @@ SCRIPTS = {
     },
     "en": {
         "lujo": [
-            "In the Luxury edition, learning begins in historic Quito with upscale boutique accommodations.",
+            "In the VIP edition, learning begins in historic Quito with upscale boutique accommodations.",
             "Continue through Otavalo communities and the Avenue of the Volcanoes with private support at every step.",
             "In the Amazon, the rainforest becomes a living classroom guided by local specialists.",
             "Then sail for seven days through the Galápagos aboard the ECO Galaxy cruise.",
             "A premier academic expedition with direct support and emergency backing. Download the PDF or speak with our team.",
         ],
         "valor": [
-            "The Best Value edition balances comfort, culture, and field science across twenty-two days.",
+            "The Premium edition balances comfort, culture, and field science across twenty-two days.",
             "From colonial Quito to the markets of Otavalo, every stop connects classroom ideas to real life.",
             "Cross the Andes and descend into the Amazon to explore biodiversity alongside local communities.",
             "In the Galápagos, a five-day NEMO I cruise brings students close to wildlife roaming free.",
@@ -92,83 +84,19 @@ SCRIPTS = {
 }
 
 
-def get_duration(path: Path) -> float:
-    out = subprocess.check_output(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
-        text=True,
-    ).strip()
-    return float(out)
-
-
-async def synth(text: str, out_path: Path, voice: str, rate: str, pitch: str) -> None:
-    if out_path.exists() and out_path.stat().st_size > 1000:
-        return
-    for attempt in range(1, 5):
-        try:
-            use_pitch = pitch if attempt <= 2 else "+0Hz"
-            await edge_tts.Communicate(text, voice, rate=rate, pitch=use_pitch).save(str(out_path))
-            return
-        except Exception:
-            if attempt == 4:
-                raise
-            await asyncio.sleep(1.5 * attempt)
-
-
 async def main() -> None:
-    silence = TMP / "silence.mp3"
-    subprocess.run(
-        ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
-         "-t", str(PAUSE_SEC), "-q:a", "9", "-acodec", "libmp3lame", str(silence)],
-        check=True,
-    )
-    tail = TMP / "tail.mp3"
-    subprocess.run(
-        ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
-         "-t", "0.5", "-q:a", "9", "-acodec", "libmp3lame", str(tail)],
-        check=True,
-    )
-
     manifest = {}
-    for lang, (voice, rate, pitch) in VOICES.items():
+    for lang, plans in SCRIPTS.items():
         manifest[lang] = {}
-        for mod_key, lines in SCRIPTS[lang].items():
-            parts = []
-            slides_meta = []
-            cursor = 0.0
-            for idx, text in enumerate(lines):
-                p = TMP / f"{mod_key}_{lang}_{idx}.mp3"
-                await synth(text, p, voice, rate, pitch)
-                dur = get_duration(p)
-                slides_meta.append({"start": round(cursor, 2), "caption": text})
-                parts.append(p)
-                cursor += dur
-                if idx < len(lines) - 1:
-                    parts.append(silence)
-                    cursor += PAUSE_SEC
-            parts.append(tail)
-
-            lst = TMP / f"{mod_key}_{lang}.txt"
-            lst.write_text("\n".join(f"file '{x.resolve().as_posix()}'" for x in parts), encoding="utf-8")
+        for mod_key, lines in plans.items():
             out_mp3 = OUT_AUDIO / f"{mod_key}-{lang}.mp3"
-            subprocess.run(
-                ["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
-                 "-ar", "24000", "-ac", "1", "-b:a", "40k", str(out_mp3)],
-                check=True,
-            )
-            total = get_duration(out_mp3)
-            kb = round(out_mp3.stat().st_size / 1024)
-            manifest[lang][mod_key] = {
-                "audio": f"/audio/estudios/{mod_key}-{lang}.mp3",
-                "duration": round(total, 2),
-                "slides": slides_meta,
-            }
-            print(f"[{lang}] {mod_key}: {total:.1f}s | {kb} KB")
+            entry = await narrate(lines, lang, out_mp3, TMP)
+            manifest[lang][mod_key] = {"audio": f"/audio/estudios/{out_mp3.name}", **entry}
+            print(f"[{lang}] {mod_key}: {entry['duration']:.1f}s | {round(out_mp3.stat().st_size / 1024)} KB")
 
     (ROOT / "data" / "estudiosNarrationsI18n.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    print("ALL 9 ESTUDIOS AUDIO FILES + MANIFEST READY!")
 
 
 if __name__ == "__main__":

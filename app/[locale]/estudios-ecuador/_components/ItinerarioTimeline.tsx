@@ -120,7 +120,7 @@ export function ItinerarioTimeline({ modalidad, lang, ui }: Props) {
             transition={{ duration: 0.6, ease: 'easeOut' }}
             className="relative grid grid-cols-1 gap-4 pl-10 pt-5 md:grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)] md:items-center md:gap-0 md:pl-0 md:pt-0"
           >
-            <span aria-hidden="true" className="absolute left-0 top-5 z-10 flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#0A0A0F] bg-[#C9A84C] text-[10px] font-black text-[#0A0A0F] md:left-1/2 md:top-6 md:h-8 md:w-8 md:-translate-x-1/2 md:text-xs">
+            <span aria-hidden="true" className="absolute left-0 top-5 z-10 flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#0A0A0F] bg-[#C9A84C] text-[10px] font-black text-[#0A0A0F] md:left-1/2 md:top-1/2 md:h-10 md:w-10 md:-translate-x-1/2 md:-translate-y-1/2 md:text-sm">
               {day.day}
             </span>
             <div className={`hidden w-full self-center md:row-start-1 md:block ${imageSlot}`}>

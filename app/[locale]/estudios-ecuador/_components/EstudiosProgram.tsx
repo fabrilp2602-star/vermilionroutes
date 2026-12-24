@@ -1,9 +1,10 @@
 'use client';
 
 import { useState, useEffect, type ReactNode } from 'react';
-import { Gem, Compass, Leaf } from 'lucide-react';
+import { Check, Gem, Compass, Leaf } from 'lucide-react';
 import type { Modalidad } from '../_lib/types';
 import type { PageLang, UiStrings } from '../_lib/ui';
+import { formatUsd } from '../_lib/format';
 import { ItinerarioDias } from './ItinerarioDias';
 import { ItinerarioResumen } from './ItinerarioResumen';
 import { ServiciosLista } from './ServiciosLista';
@@ -12,10 +13,10 @@ import { ReservaEstudioModal } from './ReservaEstudioModal';
 
 /* ── Colores por modalidad para los botones del selector ── */
 const MINI_COLOR: Record<Modalidad['archivo'], {
-  grad: string; badge: string; ring: string; activeBg: string; inactiveBg: string; border: string;
+  text: string; badge: string; ring: string; activeBg: string; inactiveBg: string; border: string;
 }> = {
   lujo: {
-    grad:       'from-[#F5D78A] via-[#C9A84C] to-[#B8860B]',
+    text:       'text-[#F5D78A]',
     badge:      'border-[#C9A84C]/60 bg-[#C9A84C]/20 text-[#F5D78A]',
     ring:       'ring-[#D4AF37]/80',
     activeBg:   'bg-gradient-to-r from-[#F5D78A] via-[#C9A84C] to-[#B8860B]',
@@ -23,7 +24,7 @@ const MINI_COLOR: Record<Modalidad['archivo'], {
     border:     'border-[#C9A84C]/50',
   },
   valor: {
-    grad:       'from-[#A7F3D0] via-[#10B981] to-[#064E3B]',
+    text:       'text-[#A7F3D0]',
     badge:      'border-[#10B981]/50 bg-[#10B981]/10 text-[#A7F3D0]',
     ring:       'ring-[#10B981]/60',
     activeBg:   'bg-[#F7F7F2]',
@@ -31,7 +32,7 @@ const MINI_COLOR: Record<Modalidad['archivo'], {
     border:     'border-white/10',
   },
   economico: {
-    grad:       'from-[#86EFAC] via-[#22C55E] to-[#166534]',
+    text:       'text-[#86EFAC]',
     badge:      'border-[#4ADE80]/40 bg-[#4ADE80]/10 text-[#86EFAC]',
     ring:       'ring-[#4ADE80]/50',
     activeBg:   'bg-gradient-to-b from-[#22C55E]/20 via-[#16A34A]/12 to-[#166534]/6',
@@ -77,32 +78,40 @@ export function EstudiosProgram({ modalidades, lang, ui, notice }: Props) {
             <p className="text-xs text-[#A9A9A9] md:text-sm">{ui.itineraryHint}</p>
           </div>
 
-          {/* Selector: tres botones compactos, sin precios ni tarjetas agrupadas */}
+          {/* Selector: en celular cada fila explica la modalidad; en escritorio, tres botones compactos */}
           <div className="grid w-full shrink-0 grid-cols-1 gap-2 md:w-auto md:grid-cols-3 md:gap-3">
             {modalidades.map((m) => {
               const mc = MINI_COLOR[m.archivo];
               const active = m.id === selectedId;
               const isLuxury = m.archivo === 'lujo';
               const isPremium = m.archivo === 'valor';
+              const darkText = active && (isLuxury || isPremium);
               return (
                 <button
                   key={m.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setSelectedId(m.id)}
-                  className={`group flex min-h-12 w-full min-w-0 items-center justify-center gap-1 rounded-xl border px-3 py-2.5 text-center transition-all duration-200 md:min-w-[112px] md:w-auto md:gap-2 md:px-4 md:py-3
+                  className={`group flex min-h-[72px] w-full min-w-0 cursor-pointer items-center gap-3.5 rounded-2xl border px-4 py-3 text-left transition-all duration-200 md:min-h-12 md:min-w-[112px] md:justify-center md:rounded-xl md:text-center md:w-auto md:gap-2 md:px-4 md:py-3
                     ${mc.border}
                     ${active ? `${mc.activeBg} ring-2 ring-offset-1 ring-offset-[#0A0A0F] ${mc.ring}` : mc.inactiveBg}`}
                 >
                   {isLuxury ? (
-                    <Gem className={`h-5 w-5 shrink-0 ${active ? 'text-[#0A0A0F]' : 'text-[#F5D78A]'}`} aria-hidden="true" />
+                    <Gem className={`mx-2 h-6 w-6 shrink-0 md:mx-0 md:h-5 md:w-5 ${active ? 'text-[#0A0A0F]' : 'text-[#F5D78A]'}`} aria-hidden="true" />
                   ) : (
-                    <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${mc.badge} ${active && isPremium ? 'border-[#0A0A0F]/25 bg-black/5 text-[#0A0A0F]' : ''}`}>
+                    <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${mc.badge} ${active && isPremium ? 'border-[#0A0A0F]/25 bg-black/5 text-[#0A0A0F]' : ''}`}>
                       {ICON_MAP[m.archivo]}
                     </span>
                   )}
-                  <span className={`text-[9px] font-black uppercase tracking-[0.08em] md:text-[10px] md:tracking-[0.14em] ${active && (isLuxury || isPremium) ? 'text-[#0A0A0F]' : `bg-gradient-to-r ${mc.grad} bg-clip-text text-transparent`}`}>
-                    {m.nombre[lang]}
+                  <span className="min-w-0 flex-1 md:flex-none">
+                    <span className={`block text-lg font-black leading-tight md:text-xs md:uppercase md:tracking-[0.12em] ${darkText ? 'text-[#0A0A0F]' : mc.text}`}>
+                      {m.nombre[lang]}
+                    </span>
+                    <span className={`mt-0.5 block text-[13px] leading-snug md:hidden ${darkText ? 'text-[#0A0A0F]/80' : 'text-[#C4C4C4]'}`}>
+                      {ui.priceFrom} {formatUsd(m.precioUSD)}
+                    </span>
                   </span>
+                  {active && <Check className={`h-5 w-5 shrink-0 md:hidden ${darkText ? 'text-[#0A0A0F]' : mc.text}`} aria-hidden="true" />}
                 </button>
               );
             })}

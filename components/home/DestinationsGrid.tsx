@@ -15,30 +15,11 @@ import {
   AUDIO_BUTTON_LABELS,
   getDestinationNarration,
 } from '@/data/destinationNarrations';
+import { FROM_LABELS, JOURNEYS_LABELS } from './destinationLabels';
 
 const DESTINATION_PRICES = DESTINATION_STARTING_PRICES;
-
-const FROM_LABELS: Record<string, string> = {
-  es: 'Desde',
-  en: 'From',
-  fr: 'À partir de',
-  de: 'Ab',
-  it: 'Da',
-  pt: 'A partir de',
-  ja: '料金',
-  zh: '起价',
-};
-
-const JOURNEYS_LABELS: Record<string, string> = {
-  en: 'Tours',
-  es: 'Rutas',
-  fr: 'Circuits',
-  de: 'Touren',
-  it: 'Tour',
-  pt: 'Roteiros',
-  ja: 'ツアー',
-  zh: '条路线',
-};
+/** Referencia estable: si se recalculara en cada render, el carrusel volvería al inicio. */
+const displayedDestinations = mockDestinations.slice(0, 3);
 
 function formatTime(sec: number): string {
   const s = Math.max(0, Math.floor(sec));
@@ -47,7 +28,6 @@ function formatTime(sec: number): string {
 
 export function DestinationsGrid() {
   const destinations = mockDestinations;
-  const displayedDestinations = destinations.slice(0, 3);
   const t = useTranslations('destinations');
   const locale = useLocale();
   const router = useRouter();
@@ -83,6 +63,13 @@ export function DestinationsGrid() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const visibleMobileCardIdRef = useRef<string>('ecuador');
+  const playingIdRef = useRef<string | null>(null);
+  const isCenteringRef = useRef(false);
+  const settleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    playingIdRef.current = playingId;
+  }, [playingId]);
 
   const setSlide = useCallback((cardId: string, nextIdx: number) => {
     setCardImageIndices((prev) => {
@@ -102,6 +89,18 @@ export function DestinationsGrid() {
     }
     setAudioProgress((prev) => ({ ...prev, [cardId]: 0 }));
     setPlayingId((curr) => (curr === cardId ? null : curr));
+  }, []);
+
+  /** En celular, lleva al centro la tarjeta cuyo audio se acaba de activar. */
+  const centerCard = useCallback((card: Element | null) => {
+    const rail = scrollContainerRef.current;
+    if (!rail || !card || window.innerWidth >= 768) return;
+    const railBox = rail.getBoundingClientRect();
+    const cardBox = card.getBoundingClientRect();
+    const delta = cardBox.left + cardBox.width / 2 - (railBox.left + railBox.width / 2);
+    if (Math.abs(delta) < 8) return;
+    isCenteringRef.current = true;
+    rail.scrollBy({ left: delta, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   }, []);
 
   const handleToggleAudio = useCallback(
@@ -151,6 +150,7 @@ export function DestinationsGrid() {
         });
       }
 
+      centerCard(e.currentTarget.closest('[data-dest-id]'));
       audio.currentTime = 0;
       setPlayingId(cardId);
       trackEngagement('destination_audio_play', 'home_destinations', cardId);
@@ -158,7 +158,7 @@ export function DestinationsGrid() {
         stopAudio(cardId);
       });
     },
-    [locale, playingId, setSlide, stopAudio]
+    [centerCard, locale, playingId, setSlide, stopAudio]
   );
 
   // Stop & mute automatically when leaving the #destinations section
@@ -199,27 +199,47 @@ export function DestinationsGrid() {
     const real = cardRefs.current[firstId];
     if (!clone || !real) return 0;
     return real.getBoundingClientRect().left - clone.getBoundingClientRect().left;
-  }, [displayedDestinations]);
+  }, []);
 
   const handleScroll = useCallback(() => {
     const el = scrollContainerRef.current;
     if (!el || (typeof window !== 'undefined' && window.innerWidth >= 768)) return;
 
-    const copyWidth = getCopyWidth();
-    if (copyWidth > 0) {
-      if (el.scrollLeft < copyWidth * 0.5) {
-        el.scrollLeft += copyWidth;
-      } else if (el.scrollLeft > copyWidth * 1.5) {
-        el.scrollLeft -= copyWidth;
+    const railBox = el.getBoundingClientRect();
+    const railCenter = railBox.left + railBox.width / 2;
+    let centeredId: string | undefined;
+    let nearest = Infinity;
+    for (const card of Object.values(cardRefs.current)) {
+      if (!card) continue;
+      const box = card.getBoundingClientRect();
+      const distance = Math.abs(box.left + box.width / 2 - railCenter);
+      if (distance < nearest) {
+        nearest = distance;
+        centeredId = card.dataset.destId;
       }
     }
 
-    const cardWidth = 300;
-    const cardOrder = ['ecuador', 'galapagos', 'combined'];
-    const scrollIndex = Math.round(el.scrollLeft / cardWidth);
-    const activeId = cardOrder[((scrollIndex % cardOrder.length) + cardOrder.length) % cardOrder.length];
-    if (activeId) visibleMobileCardIdRef.current = activeId;
-  }, [getCopyWidth]);
+    if (centeredId) {
+      visibleMobileCardIdRef.current = centeredId;
+      // El visitante deslizó a otra tarjeta: se calla la anterior y se muestra la nueva.
+      const playing = playingIdRef.current;
+      if (playing && playing !== centeredId && !isCenteringRef.current) stopAudio(playing);
+    }
+
+    // El salto del bucle infinito espera a que el dedo termine, para no cortar el gesto.
+    if (settleTimerRef.current) clearTimeout(settleTimerRef.current);
+    settleTimerRef.current = setTimeout(() => {
+      isCenteringRef.current = false;
+      const copyWidth = getCopyWidth();
+      if (copyWidth <= 0) return;
+      if (el.scrollLeft < copyWidth * 0.5) el.scrollLeft += copyWidth;
+      else if (el.scrollLeft > copyWidth * 1.5) el.scrollLeft -= copyWidth;
+    }, 140);
+  }, [getCopyWidth, stopAudio]);
+
+  useEffect(() => () => {
+    if (settleTimerRef.current) clearTimeout(settleTimerRef.current);
+  }, []);
 
   useEffect(() => {
     const el = scrollContainerRef.current;
@@ -229,7 +249,7 @@ export function DestinationsGrid() {
       if (copyWidth > 0) el.scrollLeft = copyWidth;
     });
     return () => cancelAnimationFrame(raf);
-  }, [destinations, getCopyWidth]);
+  }, [getCopyWidth]);
 
   // Idle auto-rotation (skips whichever card is actively playing narration)
   useEffect(() => {

@@ -3,10 +3,7 @@
 import { MessageCircle, ChevronDown, CalendarCheck, CalendarClock } from 'lucide-react';
 import { CALL_BOOKING_URL } from '@/data/planTrip';
 import type { UiStrings } from '../_lib/ui';
-
-const WA_NUMBER = '593960039156';
-const WA_MSG = encodeURIComponent('Hola, me interesa el programa de Viaje de Estudios a Ecuador y Galápagos. ¿Podrían darme más información?');
-const WA_URL = `https://wa.me/${WA_NUMBER}?text=${WA_MSG}`;
+import { STUDY_WHATSAPP_URL } from '../_lib/whatsapp';
 
 function scrollToPrograma() {
   document.getElementById('programa')?.scrollIntoView({ behavior: 'smooth' });
@@ -47,7 +44,7 @@ export function EstudiosHero({ ui }: { ui: UiStrings }) {
             <button
               type="button"
               onClick={openReservaModal}
-              className="group flex min-w-0 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#F5D78A] via-[#C9A84C] to-[#B8860B] px-3 py-3 text-[11px] font-black uppercase tracking-[0.1em] text-[#0A0A0F] shadow-lg shadow-[#C9A84C]/30 transition-all duration-200 hover:shadow-[#C9A84C]/50 hover:brightness-110 md:gap-2.5 md:px-4 md:py-3.5 md:text-sm md:tracking-[0.12em]"
+              className="group flex min-w-0 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#F5D78A] via-[#C9A84C] to-[#B8860B] min-h-[52px] px-4 py-3 text-[15px] font-black uppercase tracking-[0.1em] text-[#0A0A0F] shadow-lg shadow-[#C9A84C]/30 transition-all duration-200 hover:shadow-[#C9A84C]/50 hover:brightness-110 md:gap-2.5 md:px-4 md:py-3.5 md:text-sm md:tracking-[0.12em]"
             >
               <CalendarCheck className="h-4 w-4 shrink-0" />
               {ui.heroCta3}
@@ -55,10 +52,10 @@ export function EstudiosHero({ ui }: { ui: UiStrings }) {
 
             {/* WhatsApp — verde */}
             <a
-              href={WA_URL}
+              href={STUDY_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-w-0 w-full items-center justify-center gap-2 rounded-xl border border-[#25D366]/50 bg-[#25D366]/10 px-3 py-3 text-[11px] font-bold tracking-wide text-[#25D366] shadow-md transition-all duration-200 hover:border-[#25D366]/80 hover:bg-[#25D366]/20 md:gap-2.5 md:px-4 md:py-3.5 md:text-sm"
+              className="flex min-w-0 w-full items-center justify-center gap-2 rounded-xl border border-[#25D366]/50 bg-[#25D366]/10 min-h-[52px] px-4 py-3 text-[15px] font-bold tracking-wide text-[#25D366] shadow-md transition-all duration-200 hover:border-[#25D366]/80 hover:bg-[#25D366]/20 md:gap-2.5 md:px-4 md:py-3.5 md:text-sm"
             >
               <MessageCircle className="h-4 w-4 shrink-0" />
               {ui.heroCta2}
@@ -68,7 +65,7 @@ export function EstudiosHero({ ui }: { ui: UiStrings }) {
             <button
               type="button"
               onClick={scrollToPrograma}
-              className="flex min-w-0 w-full items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/[0.06] px-3 py-3 text-[11px] font-semibold tracking-wide text-white/90 backdrop-blur-sm transition-all duration-200 hover:border-white/50 hover:bg-white/[0.12] md:px-4 md:py-3.5 md:text-sm"
+              className="flex min-w-0 w-full items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/[0.06] min-h-[52px] px-4 py-3 text-[15px] font-semibold tracking-wide text-white/90 backdrop-blur-sm transition-all duration-200 hover:border-white/50 hover:bg-white/[0.12] md:px-4 md:py-3.5 md:text-sm"
             >
               {ui.heroCta1}
               <ChevronDown className="h-4 w-4 shrink-0 animate-bounce" />
@@ -79,7 +76,7 @@ export function EstudiosHero({ ui }: { ui: UiStrings }) {
               href={CALL_BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-w-0 w-full items-center justify-center gap-2 rounded-xl border border-[#F5D78A]/60 bg-[#0A0A0F]/45 px-3 py-3 text-[11px] font-bold tracking-wide text-[#F5D78A] shadow-md backdrop-blur-sm transition-all duration-200 hover:border-[#F5D78A] hover:bg-[#F5D78A]/15 md:gap-2.5 md:px-4 md:py-3.5 md:text-sm"
+              className="flex min-w-0 w-full items-center justify-center gap-2 rounded-xl border border-[#F5D78A]/60 bg-[#0A0A0F]/45 min-h-[52px] px-4 py-3 text-[15px] font-bold tracking-wide text-[#F5D78A] shadow-md backdrop-blur-sm transition-all duration-200 hover:border-[#F5D78A] hover:bg-[#F5D78A]/15 md:gap-2.5 md:px-4 md:py-3.5 md:text-sm"
             >
               <CalendarClock className="h-4 w-4 shrink-0" />
               {ui.heroCta4}

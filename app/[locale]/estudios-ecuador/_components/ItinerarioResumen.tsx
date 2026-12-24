@@ -68,7 +68,7 @@ export function ItinerarioResumen({ modalidad: m, lang, ui }: Props) {
               <Star className="h-2.5 w-2.5 fill-[#C9A84C]/50 text-[#C9A84C]/50" />
               {ui.priceValidity}
             </span>
-            <EstudiosAudioShowcase modalidad={m} lang={lang} badgeClass={c.badge} />
+            <EstudiosAudioShowcase modalidad={m} lang={lang} ui={ui} badgeClass={c.badge} />
           </div>
 
           {/* Tagline principal */}

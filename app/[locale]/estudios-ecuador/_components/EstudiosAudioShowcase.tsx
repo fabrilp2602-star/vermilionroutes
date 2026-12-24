@@ -2,9 +2,11 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Image from 'next/image';
-import { Volume2, Pause, X } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { CalendarCheck, Download, MessageCircle, Pause, Volume2, X } from 'lucide-react';
 import type { Modalidad } from '../_lib/types';
-import type { PageLang } from '../_lib/ui';
+import type { PageLang, UiStrings } from '../_lib/ui';
+import { STUDY_WHATSAPP_URL } from '../_lib/whatsapp';
 import narrationsI18n from '@/data/estudiosNarrationsI18n.json';
 
 type Manifest = Record<
@@ -45,10 +47,15 @@ const MODALIDAD_IMAGES: Record<Modalidad['archivo'], string[]> = {
   ],
 };
 
-const LABELS: Record<string, { trigger: string; play: string; pause: string; close: string }> = {
-  es: { trigger: 'Escuchar audio', play: 'Reproducir', pause: 'Pausar', close: 'Cerrar' },
-  en: { trigger: 'Listen', play: 'Play', pause: 'Pause', close: 'Close' },
-  zh: { trigger: '收听语音', play: '播放', pause: '暂停', close: '关闭' },
+const LABELS: Record<PageLang, { trigger: string; play: string; pause: string; progress: string }> = {
+  es: { trigger: 'Escuchar audio', play: 'Reproducir', pause: 'Pausar', progress: 'Progreso del audio' },
+  en: { trigger: 'Listen', play: 'Play', pause: 'Pause', progress: 'Audio progress' },
+  fr: { trigger: 'Écouter l’audio', play: 'Lire', pause: 'Pause', progress: 'Progression de l’audio' },
+  de: { trigger: 'Audio anhören', play: 'Abspielen', pause: 'Pause', progress: 'Audiofortschritt' },
+  it: { trigger: 'Ascolta l’audio', play: 'Riproduci', pause: 'Pausa', progress: 'Avanzamento audio' },
+  pt: { trigger: 'Ouvir áudio', play: 'Reproduzir', pause: 'Pausar', progress: 'Progresso do áudio' },
+  ja: { trigger: '音声を聴く', play: '再生', pause: '一時停止', progress: '音声の進行状況' },
+  zh: { trigger: '收听语音', play: '播放', pause: '暂停', progress: '语音进度' },
 };
 
 function fmtTime(sec: number): string {
@@ -59,19 +66,20 @@ function fmtTime(sec: number): string {
 interface Props {
   modalidad: Modalidad;
   lang: PageLang;
+  ui: UiStrings;
   badgeClass: string;
 }
 
 /**
  * Botón compacto de audio dentro de la tarjeta de resumen.
- * Al pulsarlo abre un modal elegante (backdrop-blur) con la tarjeta fotográfica 16:9,
- * narración sincronizada, subtítulos, barra de progreso y cierre con Esc / clic fuera.
+ * Al pulsarlo abre un modal en este orden: título y cierre, foto limpia, texto narrado,
+ * controles y botones de reserva, PDF y WhatsApp. Se cierra con Esc o clic fuera.
  */
-export function EstudiosAudioShowcase({ modalidad, lang, badgeClass }: Props) {
+export function EstudiosAudioShowcase({ modalidad, lang, ui, badgeClass }: Props) {
   const audioLang = MANIFEST[lang] ? lang : 'en';
   const entry = MANIFEST[audioLang]?.[modalidad.archivo] ?? MANIFEST.es?.[modalidad.archivo];
   const images = MODALIDAD_IMAGES[modalidad.archivo];
-  const labels = LABELS[audioLang] || LABELS.en;
+  const labels = LABELS[lang];
 
   const [open, setOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -80,6 +88,7 @@ export function EstudiosAudioShowcase({ modalidad, lang, badgeClass }: Props) {
   const [currentSec, setCurrentSec] = useState(0);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const closeRef = useRef<HTMLButtonElement | null>(null);
 
   const changeSlide = useCallback((next: number) => {
     setSlideIdx((curr) => {
@@ -121,8 +130,14 @@ export function EstudiosAudioShowcase({ modalidad, lang, badgeClass }: Props) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') stopAndClose();
     };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeRef.current?.focus();
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [open, stopAndClose]);
 
   useEffect(() => {
@@ -190,55 +205,57 @@ export function EstudiosAudioShowcase({ modalidad, lang, badgeClass }: Props) {
     }
   };
 
+  const handleReserve = () => {
+    stopAndClose();
+    window.dispatchEvent(new CustomEvent('estudios:openReserva'));
+  };
+
   return (
     <>
       {/* Sleek compact trigger button inside the summary card */}
       <button
         type="button"
         onClick={handleOpen}
-        className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-bold transition-all duration-200 hover:brightness-110 active:scale-95 cursor-pointer ${badgeClass}`}
+        className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-bold transition-all duration-200 hover:brightness-110 md:px-3.5 md:py-1.5 md:text-xs active:scale-95 cursor-pointer ${badgeClass}`}
       >
-        <Volume2 className="h-3.5 w-3.5 shrink-0" />
+        <Volume2 className="h-4 w-4 shrink-0" />
         <span>{labels.trigger}</span>
-        <span className="font-mono text-[10px] opacity-80">{fmtTime(duration)}</span>
+        <span className="font-mono text-xs opacity-80">{fmtTime(duration)}</span>
       </button>
 
-      {/* Luxury dark popup modal with backdrop blur */}
-      {open && (
+      {open && createPortal(
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={modalidad.nombre[lang]}
+          aria-labelledby="estudios-audio-titulo"
           onClick={stopAndClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/85 p-3 backdrop-blur-md sm:p-6"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl overflow-hidden rounded-3xl border border-[#C9A84C]/35 bg-[#131a20] shadow-2xl shadow-black/70"
+            className="flex max-h-[94dvh] w-full max-w-md flex-col overflow-y-auto scrollbar-none rounded-3xl border border-[#C9A84C]/35 bg-[#131a20] shadow-2xl shadow-black/70 sm:max-w-[min(48rem,calc((94dvh-20.5rem)*16/9))]"
           >
-            {/* Close button */}
-            <button
-              type="button"
-              onClick={stopAndClose}
-              aria-label={labels.close}
-              className="absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-md transition-all hover:bg-black/85 active:scale-95 cursor-pointer"
-            >
-              <X className="h-4 w-4" />
-            </button>
+            <div className="flex items-center justify-between gap-4 px-5 py-3.5 sm:px-6">
+              <p id="estudios-audio-titulo" className="font-serif text-xl font-bold leading-tight text-[#F5D78A] sm:text-2xl">
+                {modalidad.nombre[lang]}
+              </p>
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={stopAndClose}
+                aria-label={ui.reserveClose}
+                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-all hover:bg-white/20 active:scale-95"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
 
-            {/* 16:9 Photo Stage inside popup with elegant bottom caption */}
-            <div className="relative aspect-video w-full overflow-hidden bg-zinc-950">
+            <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-zinc-950 sm:aspect-video">
               {images.map((src, i) => {
                 const isCurrent = i === slideIdx;
-                const isPrev = i === prevIdx;
-                if (!isCurrent && !isPrev) return null;
+                if (!isCurrent && i !== prevIdx) return null;
                 return (
-                  <div
-                    key={`${modalidad.archivo}-modal-${i}-${src}`}
-                    className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-                      isCurrent ? 'opacity-100 z-[1]' : 'opacity-100 z-0'
-                    }`}
-                  >
+                  <div key={src} className={`absolute inset-0 ${isCurrent ? 'z-[1]' : 'z-0'}`}>
                     <Image
                       src={src}
                       alt={modalidad.nombre[lang]}
@@ -252,59 +269,66 @@ export function EstudiosAudioShowcase({ modalidad, lang, badgeClass }: Props) {
                   </div>
                 );
               })}
-
-              {/* Gradient & readable caption inside popup */}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-1/2 bg-gradient-to-t from-black/90 via-black/45 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 z-10 space-y-1.5 px-6 pb-5 text-white">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F5D78A]">
-                  {modalidad.nombre[lang]}
-                </p>
-                <p className="font-serif text-base font-medium leading-snug text-white drop-shadow sm:text-lg">
-                  {activeCaption}
-                </p>
-              </div>
             </div>
 
-            {/* Popup bottom control bar */}
-            <div className="space-y-3 bg-[#19222a] px-5 py-4 sm:px-6">
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/15">
-                <progress
-                  value={progressPct}
-                  max={100}
-                  aria-label="Progreso de audio"
-                  className="block h-full w-full appearance-none [&::-webkit-progress-bar]:bg-transparent [&::-webkit-progress-value]:bg-[#C9A84C] [&::-moz-progress-bar]:bg-[#C9A84C]"
-                />
-              </div>
+            <div className="space-y-4 px-5 py-4 sm:px-6">
+              <p className="min-h-[7.5rem] font-serif text-[17px] font-medium leading-snug text-white sm:min-h-[3.25rem] sm:text-lg">
+                {activeCaption}
+              </p>
+
+              <progress
+                value={progressPct}
+                max={100}
+                aria-label={labels.progress}
+                className="block h-1.5 w-full appearance-none overflow-hidden rounded-full bg-white/15 [&::-webkit-progress-bar]:bg-white/15 [&::-webkit-progress-value]:bg-[#C9A84C] [&::-moz-progress-bar]:bg-[#C9A84C]"
+              />
 
               <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={handleTogglePlay}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#F5D78A]/60 bg-[#C9A84C] px-4 py-2 text-xs font-bold text-[#0A0A0F] transition-all hover:brightness-110 active:scale-95 cursor-pointer"
-                  >
-                    {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
-                    <span>{isPlaying ? labels.pause : labels.play}</span>
-                  </button>
-                  <span className="font-mono text-xs text-zinc-200 tabular-nums">
-                    {fmtTime(currentSec)} / {fmtTime(duration)}
-                  </span>
-                </div>
+                <button
+                  type="button"
+                  onClick={handleTogglePlay}
+                  className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 text-sm font-bold text-white transition-all hover:bg-white/20 active:scale-95"
+                >
+                  {isPlaying ? <Pause className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+                  <span>{isPlaying ? labels.pause : labels.play}</span>
+                </button>
+                <span className="font-mono text-sm text-zinc-200 tabular-nums">
+                  {fmtTime(currentSec)} / {fmtTime(duration)}
+                </span>
+              </div>
 
-                <div className="flex items-center gap-1.5">
-                  {images.map((_, i) => (
-                    <span
-                      key={`mdot-${i}`}
-                      className={`h-1.5 rounded-full transition-all duration-300 ${
-                        i === slideIdx ? 'w-5 bg-[#C9A84C]' : 'w-1.5 bg-white/25'
-                      }`}
-                    />
-                  ))}
-                </div>
+              <div className="grid grid-cols-2 gap-2.5 border-t border-white/10 pt-4 sm:grid-cols-3">
+                <button
+                  type="button"
+                  onClick={handleReserve}
+                  className="col-span-2 inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#F5D78A] via-[#C9A84C] to-[#B8860B] px-4 text-[15px] font-black text-[#0A0A0F] transition-all hover:brightness-110 active:scale-[0.98] sm:col-span-1"
+                >
+                  <CalendarCheck className="h-4 w-4 shrink-0" />
+                  {ui.heroCta3}
+                </button>
+                <a
+                  href={`/api/estudios-pdf/${modalidad.archivo}?lang=${lang}`}
+                  download
+                  className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-[#F5D78A]/50 px-2 text-center text-sm font-bold leading-tight text-[#F5D78A] transition-all hover:bg-[#F5D78A]/10"
+                >
+                  <Download className="h-4 w-4 shrink-0" />
+                  {ui.downloadLabel}
+                </a>
+                <a
+                  href={STUDY_WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={ui.heroCta2}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[#25D366]/60 px-3 text-sm font-bold text-[#4ADE80] transition-all hover:bg-[#25D366]/10"
+                >
+                  <MessageCircle className="h-4 w-4 shrink-0" />
+                  WhatsApp
+                </a>
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
